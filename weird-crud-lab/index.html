@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weird CRUD Lab — Six Unusual Paradigms Built &amp; Evolved by AI Agents</title>
+  <meta name="description" content="A didactic walkthrough of building and evolving the exact same web app in six unusual programming paradigms — Lamdera/Elm, Electric Clojure, Phoenix LiveView, SWI-Prolog + htmx, Postgres + PostgREST + htmx, and a Gleam DSL generator — and what it reveals about AI coding agents.">
+  <link rel="canonical" href="https://danielsiegle.com/weird-crud-lab/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://danielsiegle.com/weird-crud-lab/">
+  <meta property="og:title" content="Weird CRUD Lab — Six Unusual Paradigms Built &amp; Evolved by AI Agents">
+  <meta property="og:description" content="Same app. Same 7 maintenance mutations. Six radically different web architectures. Here is what actually happened — and why Phoenix LiveView beat everything else.">
+  <meta property="og:image" content="https://danielsiegle.com/images/profile_photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="../">
+        <span class="dot-mark" aria-hidden="true"></span>
+        <span>Daniel Siegle</span>
+      </a>
+      <nav aria-label="Site navigation">
+        <a href="../#projects">Projects</a>
+        <a href="../apl/">APL, Out Loud</a>
+        <a href="../old-jobs/">Old Jobs</a>
+        <a href="../hire/">Hire</a>
+      </nav>
+    </header>
+
+    <nav class="toc-bar" aria-label="Page sections">
+      <a href="#primer">1. The Seam Problem</a>
+      <a href="#experiment">2. The Benchmark</a>
+      <a href="#scoreboard">3. Live Scoreboard</a>
+      <a href="#walkthroughs">4. Six Walkthroughs</a>
+      <a href="#compare">5. Side-by-Side Diff</a>
+      <a href="#verdict">6. Verdict vs. Mainstream</a>
+    </nav>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="eyebrow">Field Study &middot; Programming Paradigms &times; AI Coding Agents</div>
+        <h1>Six Weird Ways to Build the Same Web App</h1>
+        <p class="lead">
+          Almost every modern web app splits your brain across a browser framework, a JSON API, an ORM, and a database. What happens when you hand an AI coding agent six paradigms that <em>collapse, invert, or compile away</em> those layers &mdash; and then force it through seven brutal day-2 maintenance changes?
+        </p>
+        <div class="hero-meta">
+          <span><strong>App:</strong> Project Pulse (Projects &amp; Tasks CRUD)</span>
+          <span><strong>Environment:</strong> Isolated 3 GiB Incus VM (Ubuntu 26.04)</span>
+          <span><strong>Protocol:</strong> 10 Baseline Tests + 7 Evolution Challenges per stack</span>
+        </div>
+
+        <div class="hero-ledger" aria-label="Headline results">
+          <div class="ledger-card">
+            <div class="ledger-num">6 &times; 8</div>
+            <div class="ledger-label"><strong>48/48 milestones passed</strong> &mdash; every baseline (B01&ndash;B10) and every evolution (C1&ndash;C7) compiled, ran, and passed tests.</div>
+          </div>
+          <div class="ledger-card winner">
+            <div class="ledger-num">28.7 min</div>
+            <div class="ledger-label"><strong>Fastest total stack: Phoenix LiveView</strong> (13.2m baseline + 15.5m across all 7 evolutions, just 4 repair loops).</div>
+          </div>
+          <div class="ledger-card">
+            <div class="ledger-num">0 loops</div>
+            <div class="ledger-label"><strong>Gleam DSL baseline</strong> compiled &amp; passed all 10 acceptance criteria on the first try; C2 needed 0 view edits.</div>
+          </div>
+          <div class="ledger-card">
+            <div class="ledger-num">2.4&times;</div>
+            <div class="ledger-label"><strong>Slowest vs. fastest spread</strong> &mdash; Electric Clojure v3 took 67.7 min, proving tooling stability beats clever alpha magic.</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: PRIMER FOR THE UNFAMILIAR -->
+      <section class="band" id="primer">
+        <div class="section-kicker">Section 01 &middot; Primer for the Unfamiliar</div>
+        <h2>What Actually Happens When You Click &ldquo;Save&rdquo;?</h2>
+        <p class="sub">
+          If you have never built a web application, here is the secret behind 90% of software complexity: almost every interactive site is a <strong>CRUD app</strong> (Create, Read, Update, Delete), and modern teams usually split it into <strong>five separate worlds</strong> that must constantly translate into one another.
+        </p>
+
+        <div class="diagram-frame">
+          <svg viewBox="0 0 920 205" role="img" aria-labelledby="mainstream-diag-title mainstream-diag-desc">
+            <title id="mainstream-diag-title">The Conventional 5-Layer Mainstream Web Stack</title>
+            <desc id="mainstream-diag-desc">Browser React UI communicates via JSON REST API to a Backend Server, through an ORM, to a SQL Database, creating four translation seams where bugs and AI drift occur.</desc>
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#151821"/>
+              </marker>
+            </defs>
+            <text x="16" y="22" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6c7385">MAINSTREAM ARCHITECTURE (E.G. REACT + REST + ORM + SQL)</text>
+
+            <!-- Boxes -->
+            <rect x="16" y="42" width="152" height="84" rx="6" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+            <text x="92" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#151821">1. Browser UI</text>
+            <text x="92" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#4b5263">React / Client State</text>
+            <text x="92" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6c7385">Forms, cache, JSX</text>
+
+            <rect x="200" y="42" width="152" height="84" rx="6" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+            <text x="276" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#151821">2. HTTP / JSON</text>
+            <text x="276" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#4b5263">REST Routes &amp; DTOs</text>
+            <text x="276" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6c7385">fetch(), OpenAPI</text>
+
+            <rect x="384" y="42" width="152" height="84" rx="6" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+            <text x="460" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#151821">3. App Server</text>
+            <text x="460" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#4b5263">Validators &amp; Auth</text>
+            <text x="460" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6c7385">Node / FastAPI / Go</text>
+
+            <rect x="568" y="42" width="152" height="84" rx="6" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+            <text x="644" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#151821">4. ORM Layer</text>
+            <text x="644" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#4b5263">Models &amp; Queries</text>
+            <text x="644" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6c7385">Prisma / SQLAlchemy</text>
+
+            <rect x="752" y="42" width="152" height="84" rx="6" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+            <text x="828" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#151821">5. Database</text>
+            <text x="828" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#4b5263">Tables &amp; Constraints</text>
+            <text x="828" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6c7385">Postgres / SQLite</text>
+
+            <!-- Arrows -->
+            <line x1="168" y1="84" x2="196" y2="84" stroke="#151821" stroke-width="1.6" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+            <line x1="352" y1="84" x2="380" y2="84" stroke="#151821" stroke-width="1.6" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+            <line x1="536" y1="84" x2="564" y2="84" stroke="#151821" stroke-width="1.6" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+            <line x1="720" y1="84" x2="748" y2="84" stroke="#151821" stroke-width="1.6" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+
+            <!-- Seam markers -->
+            <g font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#c23b22">
+              <circle cx="184" cy="146" r="10" fill="#f6dcd4" stroke="#c23b22"/>
+              <text x="184" y="150" text-anchor="middle">S1</text>
+              <circle cx="368" cy="146" r="10" fill="#f6dcd4" stroke="#c23b22"/>
+              <text x="368" y="150" text-anchor="middle">S2</text>
+              <circle cx="552" cy="146" r="10" fill="#f6dcd4" stroke="#c23b22"/>
+              <text x="552" y="150" text-anchor="middle">S3</text>
+              <circle cx="736" cy="146" r="10" fill="#f6dcd4" stroke="#c23b22"/>
+              <text x="736" y="150" text-anchor="middle">S4</text>
+            </g>
+            <text x="460" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#c23b22" font-weight="600">
+              Every red seam (S1&ndash;S4) is a translation layer where human &amp; AI changes silently drift out of sync.
+            </text>
+          </svg>
+          <div class="diagram-caption">
+            <strong>Why this matters for AI agents:</strong> When you add a single field like <code>due_date</code> or a status like <code>blocked</code> in a mainstream stack, an agent has to update SQL migrations, ORM models, backend validators, JSON serializers, TypeScript types, client cache invalidation, and form dropdowns in lockstep. Forget one seam and the app compiles cleanly &mdash; then quietly breaks in production.
+          </div>
+        </div>
+
+        <p>
+          Each of our six &ldquo;weird&rdquo; paradigms asks a provocative question: <strong>what if we delete one or more of those boxes entirely?</strong> Click any card below to jump straight to its deep walkthrough:
+        </p>
+
+        <div class="seam-grid">
+          <a class="seam-card" href="#paradigm-lamdera" style="--p-color:var(--c-lamdera)">
+            <span class="seam-num">01 &middot; Lamdera / Elm</span>
+            <h3>Delete the API &amp; the Database</h3>
+            <p>One pure functional language for frontend, backend, and persistence. The compiler generates every network codec for you.</p>
+          </a>
+          <a class="seam-card" href="#paradigm-electric" style="--p-color:var(--c-electric)">
+            <span class="seam-num">02 &middot; Electric Clojure v3</span>
+            <h3>Let the Compiler Cross the Wire</h3>
+            <p>Write browser DOM and server SQL queries inside the <em>same function</em>. The compiler splits it across a WebSocket.</p>
+          </a>
+          <a class="seam-card" href="#paradigm-phoenix" style="--p-color:var(--c-phoenix)">
+            <span class="seam-num">03 &middot; Phoenix LiveView</span>
+            <h3>Keep All UI State on the Server</h3>
+            <p>Each browser tab gets a tiny stateful Elixir process on the server that diffs HTML and streams minimal patches live.</p>
+          </a>
+          <a class="seam-card" href="#paradigm-prolog" style="--p-color:var(--c-prolog)">
+            <span class="seam-num">04 &middot; SWI-Prolog + htmx</span>
+            <h3>Make Business Rules Executable Logic</h3>
+            <p>Store projects and tasks as logical facts; write filtering, progress, and permissions as math-like axioms; swap tiny HTML fragments.</p>
+          </a>
+          <a class="seam-card" href="#paradigm-postgrest" style="--p-color:var(--c-postgrest)">
+            <span class="seam-num">05 &middot; Postgres + PostgREST + htmx</span>
+            <h3>Delete the Application Server</h3>
+            <p>No Python, Node, Ruby, or Go. PostgreSQL SQL functions validate writes, enforce auth, and return raw HTML directly over HTTP.</p>
+          </a>
+          <a class="seam-card" href="#paradigm-gleam" style="--p-color:var(--c-gleam)">
+            <span class="seam-num">06 &middot; Gleam DSL Generator</span>
+            <h3>Compile a 17-Line Spec into an App</h3>
+            <p>Write a tiny custom schema language (<code>app.pulse</code>) and let a typed Gleam compiler emit SQL, validators, forms, and tests.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE CONTROLLED EXPERIMENT -->
+      <section class="band" id="experiment">
+        <div class="section-kicker">Section 02 &middot; Methodology</div>
+        <h2>Same App, Same Rules, Seven Real-World Mutations</h2>
+        <p class="sub">
+          To compare paradigms fairly &mdash; without letting the agent cheat by quietly dropping React or a REST API in the back door &mdash; every experiment lived in its own isolated Git repository inside a single 3 GiB VM and followed a frozen specification called <strong>Project Pulse</strong>.
+        </p>
+
+        <div class="didactic-box">
+          <div class="box-title">The Frozen Baseline Contract (B01&ndash;B10)</div>
+          <p>
+            <strong>Project Pulse</strong> is a project-and-task tracker small enough to inspect completely, yet rich enough to stress every architectural seam: projects have validated names/descriptions and cascade-delete their tasks with confirmation; tasks have titles, enums (<code>status</code>, <code>priority</code>), cross-project moves, combined filters, live <code>done / total</code> progress (including <code>0 / 0</code> empty states), idempotent seed data across server restarts, non-reusable IDs, and strict HTML escaping against XSS (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>).
+          </p>
+        </div>
+
+        <p>
+          Generating a greenfield CRUD app is easy for modern LLMs. What separates a genuinely agent-friendly architecture from a demo is <strong>day-2 evolution</strong>: changing a live system without breaking existing tests or wiping user data. After committing each passing baseline to <code>main</code>, the agent received <strong>seven evolution challenges one at a time</strong>, committing after each:
+        </p>
+
+        <div class="challenge-grid">
+          <div class="challenge-card">
+            <span class="challenge-badge">C1 &middot; Schema Evolution</span>
+            <h3>Optional Due Dates</h3>
+            <p>Add ISO <code>YYYY-MM-DD</code> due dates with local-date overdue/upcoming/none filters; reject calendar-invalid dates like <code>2026-02-30</code>.</p>
+            <div class="why"><strong>Tests:</strong> Data-preserving migrations without resetting existing records.</div>
+          </div>
+          <div class="challenge-card">
+            <span class="challenge-badge">C2 &middot; Changed Invariant</span>
+            <h3>Blocked Status</h3>
+            <p>Add <code>blocked</code> to all forms and filters while ensuring blocked tasks <em>never</em> count as done in progress calculations.</p>
+            <div class="why"><strong>Tests:</strong> Whether enums, DB constraints, and UI dropdowns stay synchronized.</div>
+          </div>
+          <div class="challenge-card">
+            <span class="challenge-badge">C3 &middot; Atomicity</span>
+            <h3>Duplicate Project</h3>
+            <p>Clone a project as <code>Original (copy)</code> plus 0, 1, or many tasks with new IDs &mdash; all-or-nothing with zero partial clones on failure.</p>
+            <div class="why"><strong>Tests:</strong> Multi-record transactions and rollback ergonomics.</div>
+          </div>
+          <div class="challenge-card">
+            <span class="challenge-badge">C4 &middot; Derived Query</span>
+            <h3>Live Project Dashboard</h3>
+            <p>Show total, done, blocked, and % complete (<code>0%</code> if empty) per project, staying fresh after every move or delete.</p>
+            <div class="why"><strong>Tests:</strong> Derived state, SQL views/aggregates, and UI synchronization.</div>
+          </div>
+          <div class="challenge-card">
+            <span class="challenge-badge">C5 &middot; Hard Mode</span>
+            <h3>Authorization Boundary</h3>
+            <p>Add local demo accounts <code>alice</code> and <code>bob</code>. Crafted requests must never read, edit, move, or delete another owner&rsquo;s records.</p>
+            <div class="why"><strong>Tests:</strong> Real server-side trust boundaries vs. fake client-side filtering.</div>
+          </div>
+          <div class="challenge-card">
+            <span class="challenge-badge">C6 &middot; Operational Stress</span>
+            <h3>Malformed &amp; Concurrent Storms</h3>
+            <p>Harden against duplicate rapid submits, huge/invalid IDs, and overlapping moves/deletes under real parallel load.</p>
+            <div class="why"><strong>Tests:</strong> Idempotency, optimistic locks, and runtime concurrency limits.</div>
+          </div>
+          <div class="challenge-card">
+            <span class="challenge-badge">C7 &middot; Product Polish</span>
+            <h3>Accessibility &amp; Footprint</h3>
+            <p>Full keyboard nav, ARIA live error announcements, focus management, and 375px mobile layout &mdash; without adding an SPA framework.</p>
+            <div class="why"><strong>Tests:</strong> Whether the paradigm stays pleasant under routine UX polish.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTERACTIVE VISUAL SCOREBOARD -->
+      <section class="band" id="scoreboard">
+        <div class="section-kicker">Section 03 &middot; Empirical Results</div>
+        <h2>The Interactive Scoreboard</h2>
+        <p class="sub">
+          Every single stack achieved <strong>10/10 baseline acceptance tests</strong> and <strong>7/7 evolution challenges</strong>. The real story is in <em>how long each architecture fought back</em> &mdash; measured by wall-clock minutes and compile/test repair loops.
+        </p>
+
+        <!-- Interactive Bar Chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>End-to-End Effort Comparison</h3>
+            <div class="segmented" role="group" aria-label="Choose chart metric">
+              <button type="button" data-metric="total" aria-pressed="true">Total Wall Time</button>
+              <button type="button" data-metric="evo" aria-pressed="false">Evolution (C1&ndash;C7)</button>
+              <button type="button" data-metric="base" aria-pressed="false">Baseline Only</button>
+              <button type="button" data-metric="loops" aria-pressed="false">Repair Loops</button>
+            </div>
+          </div>
+          <div id="telemetry-chart" class="bar-rows" aria-live="polite"></div>
+          <div id="chart-legend" class="chart-legend"></div>
+        </div>
+
+        <!-- Interactive 6x7 Evolution Heatmap -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Evolution Heatmap: 6 Paradigms &times; 7 Challenges</h3>
+            <span style="font-size:0.84rem;color:var(--ink-muted)">
+              Click any of the 42 cells to inspect exact notes &middot; <code>m</code> = minutes, <code>L</code> = repair loops
+            </span>
+          </div>
+          <div class="heatmap-wrap">
+            <table class="heatmap" aria-label="Evolution challenge duration and repair loops matrix">
+              <thead>
+                <tr>
+                  <th scope="col" class="row-head">Paradigm</th>
+                  <th scope="col">C1<br><span style="font-weight:400">Due Date</span></th>
+                  <th scope="col">C2<br><span style="font-weight:400">Blocked</span></th>
+                  <th scope="col">C3<br><span style="font-weight:400">Duplicate</span></th>
+                  <th scope="col">C4<br><span style="font-weight:400">Dashboard</span></th>
+                  <th scope="col">C5<br><span style="font-weight:400">Auth</span></th>
+                  <th scope="col">C6<br><span style="font-weight:400">Storms</span></th>
+                  <th scope="col">C7<br><span style="font-weight:400">A11y</span></th>
+                </tr>
+              </thead>
+              <tbody id="heatmap-body"></tbody>
+            </table>
+          </div>
+          <div id="heatmap-inspector" class="inspector-drawer" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SIX DIDACTIC WALKTHROUGHS -->
+      <section class="band" id="walkthroughs">
+        <div class="section-kicker">Section 04 &middot; Deep Walkthroughs</div>
+        <h2>Inside All Six Approaches</h2>
+        <p class="sub">
+          Each dossier explains the paradigm from first principles, diagrams how data moves across the wire, shows real code lifted straight from our finished repositories, and highlights what surprised us during evolution.
+        </p>
+
+        <div class="paradigm-nav" aria-label="Jump to paradigm dossier">
+          <a class="paradigm-pill" href="#paradigm-phoenix"><span class="swatch" style="background:var(--c-phoenix)"></span>#1 Phoenix LiveView</a>
+          <a class="paradigm-pill" href="#paradigm-prolog"><span class="swatch" style="background:var(--c-prolog)"></span>#2 SWI-Prolog + htmx</a>
+          <a class="paradigm-pill" href="#paradigm-postgrest"><span class="swatch" style="background:var(--c-postgrest)"></span>#3 PostgREST + htmx</a>
+          <a class="paradigm-pill" href="#paradigm-gleam"><span class="swatch" style="background:var(--c-gleam)"></span>#4 Gleam DSL</a>
+          <a class="paradigm-pill" href="#paradigm-lamdera"><span class="swatch" style="background:var(--c-lamdera)"></span>#5 Lamdera / Elm</a>
+          <a class="paradigm-pill" href="#paradigm-electric"><span class="swatch" style="background:var(--c-electric)"></span>#6 Electric Clojure v3</a>
+        </div>
+
+        <!-- DOSSIER 1: PHOENIX LIVEVIEW -->
+        <article class="dossier" id="paradigm-phoenix" style="--p-color:var(--c-phoenix)">
+          <div class="dossier-head">
+            <div>
+              <div class="dossier-tag">Rank #1 Overall &middot; Experiment 03 &middot; Elixir + PostgreSQL</div>
+              <h3>Phoenix LiveView: The Server Owns the UI</h3>
+              <p class="dossier-tagline">&ldquo;What if interactive apps felt like SPAs, but the browser only received tiny HTML diffs?&rdquo;</p>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-chip"><span class="k">Total Time</span><span class="v">28.7 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">15.5 min</span></div>
+              <div class="stat-chip"><span class="k">Loops</span><span class="v">2 + 2</span></div>
+              <div class="stat-chip"><span class="k">Test Suite</span><span class="v">59 in 0.4s</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-prose">
+              <h4>How it works (for the unfamiliar)</h4>
+              <p>
+                Normally, rich web interfaces run a giant JavaScript program inside your browser that talks to a backend via JSON. <strong>Phoenix LiveView</strong> flips that around: when you open the page, the server spawns a lightweight Erlang/Elixir process (costing a few kilobytes of RAM) dedicated to your browser tab, connected over a persistent WebSocket. When you click a button or type in a filter, the browser sends a tiny event; the server runs Elixir, updates PostgreSQL, computes only the changed parts of the HTML template, and ships a surgical patch back to the DOM.
+              </p>
+
+              <div class="mini-arch">
+                <svg viewBox="0 0 480 86" role="img" aria-label="Phoenix LiveView architecture: Browser thin DOM over WebSocket to Stateful Elixir LiveView Process and PostgreSQL">
+                  <rect x="6" y="16" width="124" height="54" rx="5" fill="#fdfcf9" stroke="#c23b22" stroke-width="1.5"/>
+                  <text x="68" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">Browser DOM</text>
+                  <text x="68" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">0 custom JS (base)</text>
+
+                  <rect x="176" y="16" width="144" height="54" rx="5" fill="#fdfcf9" stroke="#c23b22" stroke-width="1.5"/>
+                  <text x="248" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">LiveView Process</text>
+                  <text x="248" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">HEEx + Ecto + PubSub</text>
+
+                  <rect x="360" y="16" width="114" height="54" rx="5" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+                  <text x="417" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">PostgreSQL</text>
+                  <text x="417" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">CHECK + Locks</text>
+
+                  <line x1="130" y1="36" x2="174" y2="36" stroke="#c23b22" stroke-width="1.4"/>
+                  <line x1="174" y1="50" x2="130" y2="50" stroke="#c23b22" stroke-width="1.4" stroke-dasharray="3 2"/>
+                  <text x="152" y="29" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#c23b22">events</text>
+                  <text x="152" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#c23b22">diffs</text>
+
+                  <line x1="320" y1="43" x2="358" y2="43" stroke="#151821" stroke-width="1.4"/>
+                </svg>
+              </div>
+
+              <h4>What happened under evolution</h4>
+              <ul>
+                <li><strong>Fastest evolution in the lab:</strong> C2 (<code>blocked</code>) took 47 seconds, C3 (<code>duplicate</code>) took 43 seconds, and C1&ndash;C5 had <strong>zero repair loops</strong>.</li>
+                <li><strong>Sub-second full-UI tests:</strong> <code>Phoenix.LiveViewTest</code> clicks buttons, submits forms, tests auth denial, and verifies PubSub multi-tab sync in <strong>0.4 seconds</strong> without booting a browser.</li>
+                <li><strong>Real database muscle:</strong> Ecto migrations, <code>Ecto.Multi</code> atomic rollbacks, <code>optimistic_lock</code>, and ordered <code>SELECT ... FOR UPDATE</code> locks survived real multi-connection <code>Task.async</code> deadlock tests.</li>
+                <li><strong>Minimal JS footprint:</strong> Baseline used 0 lines of custom JS; C7 added just 45 lines of vanilla JS for focus trapping (<code>+1.4 KB</code>).</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="code-plate">
+                <div class="code-bar">
+                  <span class="file-tag">03-phoenix/lib/project_pulse/tracker/task.ex</span>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="tok-kw">defmodule</span> <span class="tok-ty">ProjectPulse.Tracker.Task</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">use</span> Ecto.Schema
+  <span class="tok-kw">import</span> Ecto.Changeset
+
+  @statuses [<span class="tok-str">:todo</span>, <span class="tok-str">:doing</span>, <span class="tok-str">:blocked</span>, <span class="tok-str">:done</span>]
+  @priorities [<span class="tok-str">:low</span>, <span class="tok-str">:medium</span>, <span class="tok-str">:high</span>]
+
+  schema <span class="tok-str">"tasks"</span> <span class="tok-kw">do</span>
+    field <span class="tok-str">:title</span>, <span class="tok-str">:string</span>
+    field <span class="tok-str">:status</span>, Ecto.Enum, values: @statuses, default: <span class="tok-str">:todo</span>
+    field <span class="tok-str">:priority</span>, Ecto.Enum, values: @priorities, default: <span class="tok-str">:medium</span>
+    field <span class="tok-str">:due_date</span>, <span class="tok-str">:date</span>
+    field <span class="tok-str">:lock_version</span>, <span class="tok-str">:integer</span>, default: <span class="tok-num">1</span>
+    field <span class="tok-str">:client_request_id</span>, <span class="tok-str">:string</span>
+    belongs_to <span class="tok-str">:project</span>, Project
+  <span class="tok-kw">end</span>
+
+  <span class="tok-kw">def</span> <span class="tok-fn">changeset</span>(task, attrs) <span class="tok-kw">do</span>
+    task
+    |&gt; cast(attrs, [<span class="tok-str">:title</span>, <span class="tok-str">:status</span>, <span class="tok-str">:priority</span>, <span class="tok-str">:project_id</span>,
+                    <span class="tok-str">:due_date</span>, <span class="tok-str">:client_request_id</span>])
+    |&gt; validate_strict_iso_due_date()
+    |&gt; validate_length(<span class="tok-str">:title</span>, min: <span class="tok-num">1</span>, max: <span class="tok-num">120</span>)
+    |&gt; unique_constraint(<span class="tok-str">:client_request_id</span>)
+    |&gt; foreign_key_constraint(<span class="tok-str">:project_id</span>)
+  <span class="tok-kw">end</span>
+<span class="tok-kw">end</span></code></pre>
+                <div class="code-note">
+                  <strong>Why agents crush this:</strong> Schema, enum, validation, optimistic lock version, and idempotency key live in one crisp pipeline &mdash; and <code>mix compile --warnings-as-errors</code> catches typos before a test even starts.
+                </div>
+              </div>
+              <div class="steal-bar">
+                <strong>Implication for teams:</strong> If you are building SaaS, internal tools, or dashboards with AI agents today, Phoenix LiveView gives you real-time UX and PostgreSQL rigor without paying the React + REST split-brain tax.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOSSIER 2: SWI-PROLOG + HTMX -->
+        <article class="dossier" id="paradigm-prolog" style="--p-color:var(--c-prolog)">
+          <div class="dossier-head">
+            <div>
+              <div class="dossier-tag">Rank #2 Overall &middot; Experiment 04 &middot; Logic Programming + Hypermedia</div>
+              <h3>SWI-Prolog + htmx: Business Rules as Executable Logic</h3>
+              <p class="dossier-tagline">&ldquo;Don&rsquo;t write if-statements &mdash; declare what must be true and let the engine prove it.&rdquo;</p>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-chip"><span class="k">Total Time</span><span class="v">32.6 min</span></div>
+              <div class="stat-chip"><span class="k">Baseline</span><span class="v">9.8 min</span></div>
+              <div class="stat-chip"><span class="k">Loops</span><span class="v">5 + 2</span></div>
+              <div class="stat-chip"><span class="k">Assets</span><span class="v">20.4 KB gz</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-prose">
+              <h4>How it works (for the unfamiliar)</h4>
+              <p>
+                <strong>Prolog</strong> (1972) is a <em>logic programming</em> language: instead of giving step-by-step instructions, you state facts (<em>&ldquo;Task 4 belongs to Project 1&rdquo;</em>) and logical rules (<em>&ldquo;Alice can move Task T to Project P if Alice owns T&rsquo;s current project AND Alice owns P&rdquo;</em>). Paired with <strong>htmx</strong> &mdash; a tiny 16 KB library that lets HTML buttons swap fragments of the page directly from server responses &mdash; you get an interactive app with no ORM, no SQL, no JSON API, and no bundler.
+              </p>
+
+              <div class="mini-arch">
+                <svg viewBox="0 0 480 86" role="img" aria-label="SWI-Prolog and htmx architecture: Browser sends htmx HTTP requests to SWI-Prolog rules engine backed by append-only persistent facts">
+                  <rect x="6" y="16" width="124" height="54" rx="5" fill="#fdfcf9" stroke="#3b4699" stroke-width="1.5"/>
+                  <text x="68" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">HTML + htmx</text>
+                  <text x="68" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">hx-post / OOB swap</text>
+
+                  <rect x="176" y="16" width="144" height="54" rx="5" fill="#fdfcf9" stroke="#3b4699" stroke-width="1.5"/>
+                  <text x="248" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">SWI-Prolog Engine</text>
+                  <text x="248" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">rules.pl + html_write</text>
+
+                  <rect x="360" y="16" width="114" height="54" rx="5" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+                  <text x="417" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">Fact Journal</text>
+                  <text x="417" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">persistency + mutex</text>
+
+                  <line x1="130" y1="36" x2="174" y2="36" stroke="#3b4699" stroke-width="1.4"/>
+                  <line x1="174" y1="50" x2="130" y2="50" stroke="#3b4699" stroke-width="1.4" stroke-dasharray="3 2"/>
+                  <text x="152" y="29" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#3b4699">form</text>
+                  <text x="152" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#3b4699">HTML</text>
+
+                  <line x1="320" y1="43" x2="358" y2="43" stroke="#151821" stroke-width="1.4"/>
+                </svg>
+              </div>
+
+              <h4>What happened under evolution</h4>
+              <ul>
+                <li><strong>Fastest baseline (9.8 min) &amp; only 2 evolution repair loops:</strong> Zero build pipeline meant instant edit-and-test cycles.</li>
+                <li><strong>Effortless additive schema evolution:</strong> Instead of altering old records in C1, C5, and C6, Prolog simply added new persisted predicates (<code>task_due_date_fact/2</code>, <code>project_owner_fact/2</code>, <code>entity_version_fact/3</code>). Pre-C1 journals replayed cleanly with zero migration script.</li>
+                <li><strong>The real ceiling:</strong> SWI-Prolog&rsquo;s built-in <code>library(persistency)</code> journals one fact at a time &mdash; it has no crash-safe WAL rollback on abrupt <code>SIGKILL</code> or multi-process locking, so we had to wrap mutations in an explicit <code>pulse_db</code> mutex and be honest about single-process limits.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="code-plate">
+                <div class="code-bar">
+                  <span class="file-tag">04-prolog/src/rules.pl</span>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="tok-cm">% Additive schema: old journals replay intact without rewriting task_fact/5</span>
+:- <span class="tok-kw">persistent</span>
+    project_fact(id:positive_integer, name:string, description:string),
+    task_fact(id:positive_integer, project_id:positive_integer,
+              title:string, status:atom, priority:atom),
+    task_due_date_fact(task_id:positive_integer, due_date:string),
+    project_owner_fact(project_id:positive_integer, owner:atom).
+
+<span class="tok-cm">% Authorization &amp; invariant checks read like English specifications</span>
+<span class="tok-fn">can_access_task</span>(User, TaskId) :-
+    valid_demo_user(User),
+    task_fact(TaskId, ProjectId, _, _, _),
+    can_access_project(User, ProjectId).
+
+<span class="tok-fn">can_move_task</span>(User, TaskId, TargetProjectId) :-
+    can_access_task(User, TaskId),
+    can_access_project(User, TargetProjectId).
+
+<span class="tok-fn">orphan_project_owner</span>(ProjectId) :-
+    project_owner_fact(ProjectId, _),
+    \+ project_fact(ProjectId, _, _).</code></pre>
+                <div class="code-note">
+                  <strong>Look at <code>orphan_project_owner/1</code>:</strong> Because Prolog is relational, you can write negative invariants as executable queries and assert in tests that no orphan solution exists.
+                </div>
+              </div>
+              <div class="steal-bar">
+                <strong>Implication for teams:</strong> Even if you never deploy Prolog in production, pairing <em>declarative policy rules</em> (like OPA/Cedar/Datalog) with <em>server-rendered htmx fragments</em> eliminates huge amounts of glue code.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOSSIER 3: POSTGRES + POSTGREST + HTMX -->
+        <article class="dossier" id="paradigm-postgrest" style="--p-color:var(--c-postgrest)">
+          <div class="dossier-head">
+            <div>
+              <div class="dossier-tag">Rank #3 Overall &middot; Experiment 05 &middot; Database-as-Web-Server</div>
+              <h3>Postgres + PostgREST + htmx: SQL Renders the UI</h3>
+              <p class="dossier-tagline">&ldquo;Wait &mdash; why do we even have an application server between HTTP and PostgreSQL?&rdquo;</p>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-chip"><span class="k">Total Time</span><span class="v">40.8 min</span></div>
+              <div class="stat-chip"><span class="k">Baseline</span><span class="v">13.0 min</span></div>
+              <div class="stat-chip"><span class="k">Loops</span><span class="v">1 + 3</span></div>
+              <div class="stat-chip"><span class="k">Payload</span><span class="v">25 KB gz</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-prose">
+              <h4>How it works (for the unfamiliar)</h4>
+              <p>
+                <strong>PostgREST</strong> is a lightweight standalone binary that turns a PostgreSQL database directly into an HTTP API. Most people use it to serve JSON &mdash; but PostgREST also supports custom media types. By defining a PostgreSQL domain literally named <code>api."text/html"</code>, our SQL functions returned full HTML pages and htmx fragments directly from inside the database. There is <strong>no Python, no Node, no Go, and not even a separate static file server</strong>.
+              </p>
+
+              <div class="mini-arch">
+                <svg viewBox="0 0 480 86" role="img" aria-label="PostgREST architecture: Browser connects via thin PostgREST gateway directly to PostgreSQL SQL RPCs that return text/html">
+                  <rect x="6" y="16" width="124" height="54" rx="5" fill="#fdfcf9" stroke="#1a5d8a" stroke-width="1.5"/>
+                  <text x="68" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">Browser + htmx</text>
+                  <text x="68" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">inlined in api.index</text>
+
+                  <rect x="172" y="21" width="96" height="44" rx="5" fill="#efece3" stroke="#1a5d8a" stroke-width="1.5" stroke-dasharray="4 2"/>
+                  <text x="220" y="41" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#151821">PostgREST</text>
+                  <text x="220" y="55" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#4b5263">HTTP &harr; SQL</text>
+
+                  <rect x="308" y="12" width="166" height="62" rx="5" fill="#fdfcf9" stroke="#1a5d8a" stroke-width="2"/>
+                  <text x="391" y="34" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">PostgreSQL 18.6</text>
+                  <text x="391" y="50" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.2" fill="#4b5263">Tables + Views + Auth</text>
+                  <text x="391" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.2" fill="#1a5d8a">+ HTML Rendering RPCs</text>
+
+                  <line x1="130" y1="43" x2="170" y2="43" stroke="#1a5d8a" stroke-width="1.5"/>
+                  <line x1="268" y1="43" x2="306" y2="43" stroke="#1a5d8a" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <h4>What happened under evolution</h4>
+              <ul>
+                <li><strong>Shockingly clean baseline (1 repair loop):</strong> Because data invariants, foreign keys, cascades, and transactions all live in PostgreSQL natively, C1&ndash;C5 had <strong>zero repair loops</strong>.</li>
+                <li><strong>Zero-drift transactions:</strong> Every PostgREST RPC executes inside a single PostgreSQL transaction &mdash; so updating a task and rendering its updated OOB dashboard view happen atomically on the exact same snapshot.</li>
+                <li><strong>Where it got weird:</strong> Browsers send <code>Accept: */*</code> for <code>&lt;script src&gt;</code>, which made PostgREST return JSON-quoted JavaScript. We solved it by inlining vendored <code>htmx.min.js</code> into <code>api.index()</code>. And by C7, HTML-in-SQL grew to 3,859 lines of PL/pgSQL &mdash; powerful, but painful to format and maintain visually.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="code-plate">
+                <div class="code-bar">
+                  <span class="file-tag">05-postgrest/sql/002_api.sql &amp; 007_c4_dashboard.sql</span>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="tok-cm">-- Derived dashboard view — zero app-server math</span>
+<span class="tok-kw">CREATE OR REPLACE VIEW</span> private.project_dashboard <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span> p.id, p.name,
+  count(t.id)::int <span class="tok-kw">AS</span> total_tasks,
+  count(t.id) <span class="tok-kw">FILTER</span> (<span class="tok-kw">WHERE</span> t.status = <span class="tok-str">'done'</span>)::int <span class="tok-kw">AS</span> done_tasks,
+  count(t.id) <span class="tok-kw">FILTER</span> (<span class="tok-kw">WHERE</span> t.status = <span class="tok-str">'blocked'</span>)::int <span class="tok-kw">AS</span> blocked_tasks,
+  <span class="tok-kw">CASE WHEN</span> count(t.id) &gt; <span class="tok-num">0</span>
+    <span class="tok-kw">THEN</span> round((count(t.id) <span class="tok-kw">FILTER</span> (<span class="tok-kw">WHERE</span> t.status = <span class="tok-str">'done'</span>)::numeric
+               / count(t.id)::numeric) * <span class="tok-num">100</span>)::int
+    <span class="tok-kw">ELSE</span> <span class="tok-num">0</span> <span class="tok-kw">END AS</span> percent_complete
+<span class="tok-kw">FROM</span> private.projects p
+<span class="tok-kw">LEFT JOIN</span> private.tasks t <span class="tok-kw">ON</span> t.project_id = p.id
+<span class="tok-kw">GROUP BY</span> p.id, p.name <span class="tok-kw">ORDER BY</span> p.id <span class="tok-kw">ASC</span>;
+
+<span class="tok-cm">-- SQL itself sets HTTP status &amp; htmx headers!</span>
+<span class="tok-kw">PERFORM</span> set_config(<span class="tok-str">'response.status'</span>, p_status::text, <span class="tok-kw">true</span>);
+<span class="tok-kw">PERFORM</span> set_config(<span class="tok-str">'response.headers'</span>,
+  jsonb_build_array(jsonb_build_object(<span class="tok-str">'HX-Retarget'</span>, <span class="tok-str">'#feedback-banner'</span>))::text, <span class="tok-kw">true</span>);</code></pre>
+                <div class="code-note">
+                  <strong>Look closely:</strong> PostgreSQL sets <code>HX-Retarget</code> HTTP headers and returns <code>api."text/html"</code> straight to the browser, while <code>REVOKE ALL</code> keeps raw tables unreachable via HTTP.
+                </div>
+              </div>
+              <div class="steal-bar">
+                <strong>Implication for teams:</strong> Don&rsquo;t render HTML inside PL/pgSQL for real apps &mdash; <em>do</em> push constraints, views, <code>ON DELETE CASCADE</code>, and atomic invariants down into PostgreSQL instead of duplicating them weakly in app code.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOSSIER 4: GLEAM DSL GENERATOR -->
+        <article class="dossier" id="paradigm-gleam" style="--p-color:var(--c-gleam)">
+          <div class="dossier-head">
+            <div>
+              <div class="dossier-tag">Rank #4 Overall &middot; Experiment 06 &middot; Language-Oriented Programming</div>
+              <h3>Gleam DSL Generator: Make the Spec Executable</h3>
+              <p class="dossier-tagline">&ldquo;Don&rsquo;t write CRUD boilerplate six times &mdash; write a tiny schema language that generates it deterministically.&rdquo;</p>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-chip"><span class="k">Total Time</span><span class="v">~43.2 min</span></div>
+              <div class="stat-chip"><span class="k">Base Loops</span><span class="v">0 loops</span></div>
+              <div class="stat-chip"><span class="k">C2 View Edits</span><span class="v">0 edits</span></div>
+              <div class="stat-chip"><span class="k">Test Suite</span><span class="v">41 in 0.3s</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-prose">
+              <h4>How it works (for the unfamiliar)</h4>
+              <p>
+                <strong>Gleam</strong> is a friendly, statically typed functional language that compiles to the Erlang VM (BEAM). Rather than hand-coding Project Pulse directly, this experiment asked the agent to invent a miniature <strong>Domain-Specific Language (DSL)</strong> called <code>app.pulse</code> &mdash; just 17 lines long &mdash; plus a real lexer, parser, validator, and code generator that compiles those 17 lines into SQLite DDL, Gleam domain types, repositories, Lustre HTML views, Wisp HTTP handlers, and unit tests.
+              </p>
+
+              <div class="mini-arch">
+                <svg viewBox="0 0 480 86" role="img" aria-label="Gleam DSL architecture: 17-line app.pulse file feeds a Gleam DSL compiler that emits SQLite DDL, Gleam domain/repo, Lustre views, and tests">
+                  <rect x="6" y="18" width="96" height="50" rx="5" fill="#fdfcf9" stroke="#8b2c68" stroke-width="2"/>
+                  <text x="54" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#8b2c68">app.pulse</text>
+                  <text x="54" y="56" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#4b5263">17 lines total</text>
+
+                  <rect x="134" y="18" width="136" height="50" rx="5" fill="#fdfcf9" stroke="#8b2c68" stroke-width="1.5"/>
+                  <text x="202" y="40" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#151821">Gleam DSL Compiler</text>
+                  <text x="202" y="56" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#4b5263">Lexer &rarr; AST &rarr; Codegen</text>
+
+                  <rect x="304" y="10" width="170" height="66" rx="5" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+                  <text x="389" y="29" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#151821">Generated App (0-diff)</text>
+                  <text x="389" y="45" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#4b5263">schema.sql + domain.gleam</text>
+                  <text x="389" y="60" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#4b5263">repo + views + handlers + tests</text>
+
+                  <line x1="102" y1="43" x2="132" y2="43" stroke="#8b2c68" stroke-width="1.5"/>
+                  <line x1="270" y1="43" x2="302" y2="43" stroke="#8b2c68" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <h4>What happened under evolution</h4>
+              <ul>
+                <li><strong>Zero baseline repair loops:</strong> Gleam&rsquo;s clean, small syntax and strict type checker let the agent build a working compiler + generator + web app with <strong>0 compiler or test loops</strong>.</li>
+                <li><strong>The C2 magic moment:</strong> Adding <code>blocked</code> was a 1-word edit in <code>app.pulse</code>; running codegen updated SQL, domain, and repo with <strong>zero manual edits to any view file</strong>. In C5, adding a <code>server_managed</code> keyword to the DSL automatically kept <code>owner</code> out of generated client forms!</li>
+                <li><strong>The hidden cost:</strong> Building a bespoke compiler for just two entities meant maintaining ~3,900 lines of generator code, and SQLite&rsquo;s inability to alter <code>CHECK</code> constraints in-place required explicit table-rebuild migrations (and even exposed SQLite&rsquo;s sneaky 3-valued <code>CHECK(NULL)</code> trap on invalid dates!).</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="code-plate">
+                <div class="code-bar">
+                  <span class="file-tag">06-gleam/app.pulse (the entire executable schema!)</span>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="tok-kw">app</span> <span class="tok-ty">ProjectPulse</span>
+
+<span class="tok-kw">entity</span> <span class="tok-ty">Project</span> {
+  owner: <span class="tok-fn">enum</span>(alice, bob) <span class="tok-kw">default</span> alice <span class="tok-kw">server_managed</span>
+  name: <span class="tok-fn">text</span>(<span class="tok-num">1</span>..<span class="tok-num">80</span>) <span class="tok-kw">required</span>
+  description: <span class="tok-fn">text</span>(<span class="tok-num">0</span>..<span class="tok-num">280</span>) <span class="tok-kw">default</span> <span class="tok-str">""</span>
+  version: <span class="tok-fn">int</span> <span class="tok-kw">default</span> <span class="tok-num">1</span> <span class="tok-kw">server_managed</span>
+}
+
+<span class="tok-kw">entity</span> <span class="tok-ty">Task</span> {
+  project: <span class="tok-fn">ref</span>(<span class="tok-ty">Project</span>) <span class="tok-kw">on_delete</span> cascade
+  title: <span class="tok-fn">text</span>(<span class="tok-num">1</span>..<span class="tok-num">120</span>) <span class="tok-kw">required</span>
+  status: <span class="tok-fn">enum</span>(todo, doing, blocked, done) <span class="tok-kw">default</span> todo
+  priority: <span class="tok-fn">enum</span>(low, medium, high) <span class="tok-kw">default</span> medium
+  due_date: <span class="tok-kw">optional</span> <span class="tok-fn">date</span>
+  version: <span class="tok-fn">int</span> <span class="tok-kw">default</span> <span class="tok-num">1</span> <span class="tok-kw">server_managed</span>
+}</code></pre>
+                <div class="code-note">
+                  <strong>17 lines &rarr; 1,659 lines of verified code:</strong> Running <code>gleam run -m project_pulse/codegen</code> twice produces <code>0</code> bytes of git diff &mdash; guaranteeing the spec and the running app can never disagree.
+                </div>
+              </div>
+              <div class="steal-bar">
+                <strong>Implication for teams:</strong> Don&rsquo;t invent a custom DSL for a 2-table app &mdash; <em>do</em> adopt schema-first codegen (SQLc, Prisma, Drizzle, OpenAPI, Protobuf) whenever you have 10+ entities, because AI agents excel when one canonical schema drives everything else.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOSSIER 5: LAMDERA / ELM -->
+        <article class="dossier" id="paradigm-lamdera" style="--p-color:var(--c-lamdera)">
+          <div class="dossier-head">
+            <div>
+              <div class="dossier-tag">Rank #5 Overall (#2 in Evolution!) &middot; Experiment 01 &middot; Pure Functional Full-Stack</div>
+              <h3>Lamdera / Elm: One Typed Universe, Zero Glue</h3>
+              <p class="dossier-tagline">&ldquo;What if frontend, backend, network wire, and database were all just Elm types?&rdquo;</p>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-chip"><span class="k">Total Time</span><span class="v">~45.5 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">16.5 min</span></div>
+              <div class="stat-chip"><span class="k">Loops</span><span class="v">9 + 4</span></div>
+              <div class="stat-chip"><span class="k">JS Ports</span><span class="v">0 lines</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-prose">
+              <h4>How it works (for the unfamiliar)</h4>
+              <p>
+                <strong>Elm</strong> is famous for &ldquo;no runtime exceptions in practice&rdquo; &mdash; its compiler forces you to handle every single possible state, edge case, and error explicitly. <strong>Lamdera</strong> extends Elm across the network: you define four types (<code>FrontendModel</code>, <code>BackendModel</code>, <code>ToBackend</code>, <code>ToFrontend</code>), and Lamdera automatically persists your <code>BackendModel</code> to disk and auto-generates binary serializers for every message. No JSON, no REST endpoints, no SQL, no ORM.
+              </p>
+
+              <div class="mini-arch">
+                <svg viewBox="0 0 480 86" role="img" aria-label="Lamdera architecture: Elm Frontend sends typed ToBackend messages over auto-generated Wire3 codecs to Elm Backend whose BackendModel persists directly">
+                  <rect x="6" y="16" width="132" height="54" rx="5" fill="#fdfcf9" stroke="#1b6e53" stroke-width="1.5"/>
+                  <text x="72" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">Elm Frontend</text>
+                  <text x="72" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">FrontendModel + TEA</text>
+
+                  <rect x="176" y="21" width="114" height="44" rx="5" fill="#e2f2ea" stroke="#1b6e53" stroke-width="1.5"/>
+                  <text x="233" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#114b36">Auto Wire3</text>
+                  <text x="233" y="54" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.8" fill="#114b36">ToBackend / ToFrontend</text>
+
+                  <rect x="328" y="16" width="146" height="54" rx="5" fill="#fdfcf9" stroke="#1b6e53" stroke-width="1.5"/>
+                  <text x="401" y="40" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#151821">Elm Backend</text>
+                  <text x="401" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#4b5263">Persisted Dict Model</text>
+
+                  <line x1="138" y1="43" x2="174" y2="43" stroke="#1b6e53" stroke-width="1.5"/>
+                  <line x1="290" y1="43" x2="326" y2="43" stroke="#1b6e53" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <h4>What happened under evolution</h4>
+              <ul>
+                <li><strong>Nearly tied Phoenix on evolution (16.5 min, 4 loops!):</strong> Once the baseline harness was up, the Elm compiler acted like a laser-guided checklist. C2 (<code>blocked</code>) took 54s; C4 (<code>dashboard</code>) took 52s; C5 (<code>auth</code>) took 2.2m &mdash; all with <strong>0 repair loops</strong>.</li>
+                <li><strong>Compiled migrations:</strong> Instead of fragile SQL scripts, schema changes are pure Elm functions (<code>V1BackendModel -&gt; V2BackendModel</code>) &mdash; if you forget to migrate a field, the code refuses to compile.</li>
+                <li><strong>The catches:</strong> Baseline setup was painful (~29m, 9 loops with Codex, mostly fighting headless Chromium/Playwright on Ubuntu 26.04), production hosted Evergreen verification requires Lamdera&rsquo;s cloud remote, and an in-memory backend model doesn&rsquo;t fit billion-row analytics workloads.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="code-plate">
+                <div class="code-bar">
+                  <span class="file-tag">01-lamdera/src/Types.elm &amp; src/Migrations.elm</span>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="tok-kw">type</span> <span class="tok-ty">Status</span> = <span class="tok-ty">Todo</span> | <span class="tok-ty">Doing</span> | <span class="tok-ty">Done</span> | <span class="tok-ty">Blocked</span>
+<span class="tok-kw">type</span> <span class="tok-ty">Owner</span>  = <span class="tok-ty">Alice</span> | <span class="tok-ty">Bob</span>
+
+<span class="tok-cm">-- Your entire server "database" &amp; session store is one typed record:</span>
+<span class="tok-kw">type alias</span> <span class="tok-ty">BackendModel</span> =
+    { projects : <span class="tok-ty">Dict</span> <span class="tok-ty">Int</span> <span class="tok-ty">Project</span>
+    , tasks : <span class="tok-ty">Dict</span> <span class="tok-ty">Int</span> <span class="tok-ty">Task</span>
+    , nextProjectId : <span class="tok-ty">Int</span>
+    , nextTaskId : <span class="tok-ty">Int</span>
+    , sessions : <span class="tok-ty">Dict</span> <span class="tok-ty">SessionId</span> <span class="tok-ty">Owner</span>
+    , seenRequests : <span class="tok-ty">Dict</span> <span class="tok-ty">SessionId</span> (<span class="tok-ty">List</span> <span class="tok-ty">String</span>)
+    }
+
+<span class="tok-cm">-- Schema migration is a compiler-verified pure function:</span>
+<span class="tok-fn">migrateV1ToV2</span> : <span class="tok-ty">V1BackendModel</span> -&gt; <span class="tok-ty">V2BackendModel</span></code></pre>
+                <div class="code-note">
+                  <strong>Why agents love Elm during maintenance:</strong> Zero runtime <code>undefined is not a function</code>, zero hand-written JSON codecs, and exhaustive <code>case</code> checking turns every requirement change into exact compiler diagnostics.
+                </div>
+              </div>
+              <div class="steal-bar">
+                <strong>Implication for teams:</strong> Pure domain cores + exhaustive sum types (in Elm, Gleam, Rust, or strict TypeScript) are the strongest anti-hallucination guardrail you can give an AI coding agent.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DOSSIER 6: ELECTRIC CLOJURE V3 -->
+        <article class="dossier" id="paradigm-electric" style="--p-color:var(--c-electric)">
+          <div class="dossier-head">
+            <div>
+              <div class="dossier-tag">Rank #6 Overall &middot; Experiment 02 &middot; Multi-Tier Reactive Compilation</div>
+              <h3>Electric Clojure v3: The Compiler Crosses the Network</h3>
+              <p class="dossier-tagline">&ldquo;Write browser buttons and server database calls inside the same lexical scope.&rdquo;</p>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-chip"><span class="k">Total Time</span><span class="v">67.7 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">41.8 min</span></div>
+              <div class="stat-chip"><span class="k">Loops</span><span class="v">3 + 8</span></div>
+              <div class="stat-chip"><span class="k">JS Bundle</span><span class="v">230 KB gz</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-prose">
+              <h4>How it works (for the unfamiliar)</h4>
+              <p>
+                <strong>Electric Clojure</strong> is the most mind-bending paradigm of the six. Inside a single <code>.cljc</code> file, you tag expressions with <code>(e/client ...)</code> and <code>(e/server ...)</code>. You can literally nest a server SQLite write <em>inside a browser button&rsquo;s click handler</em>. At compile time, Electric&rsquo;s macro compiler slices your program into a reactive client half (ClojureScript) and server half (JVM Clojure), automatically wiring up streaming WebSocket diffs between them.
+              </p>
+
+              <div class="mini-arch">
+                <svg viewBox="0 0 480 86" role="img" aria-label="Electric Clojure architecture: Single reactive e/defn program sliced by macro compiler into Browser ClojureScript and JVM Clojure server synced via WebSocket">
+                  <rect x="6" y="10" width="468" height="66" rx="6" fill="#f8eed4" fill-opacity="0.35" stroke="#b56812" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <text x="240" y="24" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#8a4e08">ONE LEXICAL PROGRAM (app.cljc)</text>
+
+                  <rect x="18" y="31" width="136" height="36" rx="4" fill="#fdfcf9" stroke="#b56812" stroke-width="1.5"/>
+                  <text x="86" y="53" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#151821">(e/client DOM)</text>
+
+                  <rect x="190" y="31" width="136" height="36" rx="4" fill="#fdfcf9" stroke="#b56812" stroke-width="1.5"/>
+                  <text x="258" y="53" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#151821">(e/server JVM)</text>
+
+                  <rect x="356" y="31" width="106" height="36" rx="4" fill="#fdfcf9" stroke="#151821" stroke-width="1.5"/>
+                  <text x="409" y="53" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#151821">SQLite WAL</text>
+
+                  <line x1="154" y1="49" x2="188" y2="49" stroke="#b56812" stroke-width="1.5"/>
+                  <line x1="326" y1="49" x2="354" y2="49" stroke="#151821" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <h4>Why it was the hardest for an agent</h4>
+              <ul>
+                <li><strong>Genuine magic when it worked:</strong> Watching one server atom <code>(e/watch store/!db-version)</code> gave automatic multi-tab realtime push with zero REST routes, zero JSON, and zero <code>fetch()</code>.</li>
+                <li><strong>Alpha &amp; macro friction multiplied every step:</strong> Electric v3&rsquo;s <code>:dev</code> mode blocked on an interactive Hyperfiddle email activation prompt, forcing 20&ndash;27s <code>:prod</code> release rebuilds on every single edit.</li>
+                <li><strong>Non-standard semantics tripped agent intuition:</strong> Sibling expressions inside Electric&rsquo;s <code>do</code> run <em>concurrently</em>; deep DOM trees overflowed the macroexpander stack (needing <code>-Xss4m</code>); and unmounting a delete dialog canceled its own in-flight click handler in C6!</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="code-plate">
+                <div class="code-bar">
+                  <span class="file-tag">02-electric/src/project_pulse/app.cljc</span>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="tok-cm">;; Server-only reactive binding from HttpOnly cookie — never sent to browser</span>
+(e/declare session-token)
+
+<span class="tok-cm">;; Browser &lt;select&gt; directly invokes a server SQLite transaction inline!</span>
+(dom/select (dom/props {:class <span class="tok-str">"quick-status-select"</span> :value (:status task)})
+  (e/for-by identity [st domain/valid-statuses]
+    (dom/option (dom/props {:value st}) (dom/text st)))
+  (e/for [[t new-st] (dom/On-all <span class="tok-str">"change"</span> #(<span class="tok-fn">..</span> % -target -value))]
+    (<span class="tok-kw">let</span> [res (<span class="tok-fn">e/server</span>
+                (<span class="tok-kw">let</span> [tok session-token]
+                  (<span class="tok-fn">e/Offload</span> #(store/update-task-for-session! tok tid {:status new-st}))))]
+      (<span class="tok-fn">e/client</span> (finish-inline-task-op! t !ui res <span class="tok-str">"Updated."</span>)))))</code></pre>
+                <div class="code-note">
+                  <strong>Look at lines 9&ndash;12:</strong> No URL, no HTTP verb, no JSON serializer. The client <code>change</code> event flows across the network directly into a Clojure database call, and the return value flows straight back into client UI state.
+                </div>
+              </div>
+              <div class="steal-bar">
+                <strong>Implication for teams:</strong> Brilliant ideas still lose to boring execution when an agent faces slow rebuilds (25s vs 0.3s), dynamic typing, alpha API drift, and non-obvious macro semantics.
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 5: SIDE-BY-SIDE INTERACTIVE DIFF COMPARATOR -->
+      <section class="band" id="compare">
+        <div class="section-kicker">Section 05 &middot; Interactive Comparison</div>
+        <h2>Same Change, Six Worlds</h2>
+        <p class="sub">
+          The fastest way to feel the difference between programming paradigms is to look at <strong>the exact same requirement</strong> implemented in two different worlds side-by-side. Pick a challenge and choose any two stacks below:
+        </p>
+
+        <div class="panel">
+          <div class="compare-controls">
+            <div class="segmented" role="group" aria-label="Select challenge to compare">
+              <button type="button" data-compare="C2" aria-pressed="true">C2: Add &ldquo;blocked&rdquo;</button>
+              <button type="button" data-compare="C4" aria-pressed="false">C4: Dashboard</button>
+              <button type="button" data-compare="C5" aria-pressed="false">C5: Auth Boundary</button>
+              <button type="button" data-compare="C1" aria-pressed="false">C1: Schema Migration</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-left:auto">
+              <label class="compare-select-group">
+                <span>Left:</span>
+                <select id="compare-left" aria-label="Left paradigm">
+                  <option value="phoenix" selected>Phoenix LiveView</option>
+                  <option value="gleam">Gleam DSL</option>
+                  <option value="lamdera">Lamdera / Elm</option>
+                  <option value="prolog">SWI-Prolog + htmx</option>
+                  <option value="postgrest">Postgres + PostgREST</option>
+                  <option value="electric">Electric Clojure v3</option>
+                </select>
+              </label>
+              <label class="compare-select-group">
+                <span>Right:</span>
+                <select id="compare-right" aria-label="Right paradigm">
+                  <option value="phoenix">Phoenix LiveView</option>
+                  <option value="gleam" selected>Gleam DSL</option>
+                  <option value="lamdera">Lamdera / Elm</option>
+                  <option value="prolog">SWI-Prolog + htmx</option>
+                  <option value="postgrest">Postgres + PostgREST</option>
+                  <option value="electric">Electric Clojure v3</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="compare-meta" style="margin-bottom:1.1rem"></div>
+          <div id="compare-grid" class="compare-cols"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: VERDICT VS MAINSTREAM -->
+      <section class="band" id="verdict">
+        <div class="section-kicker">Section 06 &middot; Synthesis &amp; Implications</div>
+        <h2>Which Is Best for AI Agents &mdash; and How Do They Beat Mainstream Stacks?</h2>
+        <p class="sub">
+          Everyone assumes AI coding agents work best in whatever language has the most GitHub stars (React + TypeScript + Python/Node REST). Our experiment showed something sharper: <strong>architecture beats popularity</strong>.
+        </p>
+
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th>Sync Seams</th>
+                <th>UI Test Speed</th>
+                <th>Compiler Guardrail</th>
+                <th>Tooling Stability</th>
+                <th>Best Fit for Agents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>Phoenix LiveView + Postgres</strong><br><span style="font-size:0.8rem;color:var(--c-phoenix)">Lab Winner &middot; 28.7m &middot; 4 loops</span></td>
+                <td><strong>Low (1&ndash;2)</strong><br>Server owns state + SQL</td>
+                <td><strong>0.4s</strong><br>Full interactive <code>LiveViewTest</code></td>
+                <td><strong>High</strong><br><code>--warnings-as-errors</code> + Ecto</td>
+                <td><strong>Rock-solid</strong></td>
+                <td>SaaS, dashboards, realtime collaborative CRUD apps.</td>
+              </tr>
+              <tr>
+                <td><strong>Mainstream SPA (React + REST + ORM)</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">Reference Baseline</span></td>
+                <td><strong>High (5&ndash;7)</strong><br>SQL &harr; ORM &harr; API &harr; Cache &harr; UI</td>
+                <td><strong>Slow (20&ndash;60s)</strong><br>Needs live browser + mocks</td>
+                <td><strong>Split</strong><br>TS types stop at HTTP boundary</td>
+                <td><strong>Maximum</strong><br>Deepest training data</td>
+                <td>Offline-first, canvas/editors, rich client-heavy apps.</td>
+              </tr>
+              <tr>
+                <td><strong>Lamdera / Elm</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">16.5m evolution &middot; 4 evo loops</span></td>
+                <td><strong>Zero</strong><br>Single typed universe</td>
+                <td><strong>Instant</strong> (pure) + Playwright</td>
+                <td><strong>Maximum</strong><br>Exhaustive types + migrations</td>
+                <td><strong>Niche</strong><br>Hosted cloud check</td>
+                <td>High-correctness interactive tools with modest data size.</td>
+              </tr>
+              <tr>
+                <td><strong>Gleam DSL Generator</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">0 baseline loops &middot; 0 C2 view edits</span></td>
+                <td><strong>Compiled away</strong><br>17-line canonical spec</td>
+                <td><strong>0.3s</strong><br><code>gleeunit</code> + HTTP</td>
+                <td><strong>Maximum</strong><br>Strict ML types + 0-diff gen</td>
+                <td><strong>Clean</strong><br>High upfront codegen cost</td>
+                <td>Large 10&ndash;50 entity domains where schema drift hurts most.</td>
+              </tr>
+              <tr>
+                <td><strong>SWI-Prolog / PostgREST + htmx</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">9.8m &amp; 13.0m baselines</span></td>
+                <td><strong>Very Low (1)</strong><br>Server HTML fragments</td>
+                <td><strong>&lt; 2s</strong><br>Pure HTTP/SQL/<code>plunit</code></td>
+                <td><strong>Medium</strong><br>SQL CHECK / Prolog lint</td>
+                <td><strong>Mature</strong><br>Unusual for web UI</td>
+                <td>Rule-heavy policy engines (Prolog) or DB-centric prototypes.</td>
+              </tr>
+              <tr>
+                <td><strong>Electric Clojure v3</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">67.7m total &middot; 11 loops</span></td>
+                <td><strong>Zero (conceptual)</strong><br>Compiler-sliced WebSocket</td>
+                <td><strong>Slow (25s build)</strong><br>+ Playwright waits</td>
+                <td><strong>Low</strong><br>Dynamic + macro-heavy</td>
+                <td><strong>Alpha</strong><br>License gate &amp; API drift</td>
+                <td>Research / adventurous Clojure teams willing to ride v3 alpha.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1.55rem;margin-top:2.5rem">The Four Laws of Agent-Friendly Architecture</h3>
+        <p style="color:var(--ink-soft);max-width:66ch;margin-top:0.4rem">
+          Even if your team writes TypeScript or Python every day, you can steal the exact properties that made Phoenix, Elm, and Gleam fly for AI agents:
+        </p>
+
+        <div class="laws-grid">
+          <div class="law-card">
+            <div class="law-num">Law 01 &middot; Collapse the Seams</div>
+            <h3>Every serialization boundary is an AI drift tax</h3>
+            <p>When adding <code>blocked</code> took 47 seconds in Phoenix and 54 seconds in Elm, it wasn&rsquo;t because Elixir is magic &mdash; it was because there was no separate REST DTO, Redux store, or React Query cache to forget. Prefer server-first stacks (LiveView, htmx, Remix, Next.js Server Actions) over split SPA + REST repos unless the UI truly requires it.</p>
+          </div>
+          <div class="law-card">
+            <div class="law-num">Law 02 &middot; Compiler as Checklist</div>
+            <h3>Strict exhaustive types beat runtime guesses</h3>
+            <p>In Elm and Gleam, adding an enum variant made the compiler hand the agent a line-by-line to-do list of every switch statement to update. In dynamic Clojure, a missed branch or parenthesis only surfaced after a 25-second rebuild and browser test. Turn on strict typechecking and <code>--warnings-as-errors</code> everywhere.</p>
+          </div>
+          <div class="law-card">
+            <div class="law-num">Law 03 &middot; Sub-Second Feedback</div>
+            <h3>Browser-free full-stack tests multiply agent speed</h3>
+            <p>Agents iterate in tight loops. Running 59 full interactive LiveView tests in <strong>0.4 seconds</strong> or 41 Gleam tests in <strong>0.3 seconds</strong> meant the agent caught subtle bugs immediately. Needing a 25-second release build plus Playwright waits made every mistake 10&times; more expensive.</p>
+          </div>
+          <div class="law-card">
+            <div class="law-num">Law 04 &middot; Boring Beats Clever</div>
+            <h3>Tooling stability trumps paradigm elegance</h3>
+            <p>Electric Clojure v3 has arguably the coolest technical vision in this lineup, yet took more than twice as long as Phoenix. Why? Alpha API drift, an interactive dev-build license prompt, and unusual concurrent macro semantics. Give agents stable, non-interactive CLIs with clear error messages.</p>
+          </div>
+        </div>
+
+        <div class="caveats">
+          <h3>Methodological Honesty &amp; Caveats</h3>
+          <ul>
+            <li><strong>Agent transition:</strong> Experiment 01 (<code>01-lamdera</code>) had its baseline built earlier with Codex (~29m, including initial Playwright/Chromium OS library setup on Ubuntu 26.04) before quota ran out; its evolution challenges (C1&ndash;C7) and all of Experiments 02&ndash;06 (both baseline and C1&ndash;C7) were built sequentially by Antigravity in fresh isolated subagent sessions.</li>
+            <li><strong>Gleam C6 timing note:</strong> Raw wall time for Gleam&rsquo;s C6 was 39.1m because a bare <code>wait</code> command in the agent&rsquo;s bash HTTP-storm harness accidentally waited ~31 minutes on the background server PID; active coding/testing time (~8.0m) is plotted in the charts above.</li>
+            <li><strong>Local-only scope:</strong> Lamdera&rsquo;s hosted cloud <code>lamdera check</code> (production Evergreen deployment) was not connected in this offline lab VM; instead, schema migrations were verified via compiled pure <code>Migrations.elm</code> functions and unit tests. All C5 demo account pickers are explicitly labeled as local-only demonstrations, never production authentication.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Built from verified lab artifacts in <code>crud-lab</code> (6 repos &times; 8 commits on <code>main</code>) &middot; &copy; Daniel Siegle 2026</div>
+      <div>
+        <a href="../">&larr; danielsiegle.com</a> &middot;
+        <a href="../apl/">APL, Out Loud</a> &middot;
+        <a href="../old-jobs/">Old Jobs Tour</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
