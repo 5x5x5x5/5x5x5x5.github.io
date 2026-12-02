@@ -291,7 +291,64 @@
   wireCopyButtons(document);
 
   /* -------------------------------------------------------------
-     5. Sticky TOC Active Link Highlighting
+     5. Screenshot Lightbox (click-to-zoom + prev/next filmstrip)
+     ------------------------------------------------------------- */
+  const lightbox = document.getElementById("shot-lightbox");
+  const shotTriggers = Array.from(document.querySelectorAll(".shot-trigger"));
+  let activeShotIndex = 0;
+
+  if (lightbox && shotTriggers.length) {
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbCap = document.getElementById("lightbox-caption");
+    const lbCounter = document.getElementById("lightbox-counter");
+    const lbPrev = document.getElementById("lightbox-prev");
+    const lbNext = document.getElementById("lightbox-next");
+    const lbClose = document.getElementById("lightbox-close");
+
+    function showShot(index) {
+      activeShotIndex = (index + shotTriggers.length) % shotTriggers.length;
+      const trig = shotTriggers[activeShotIndex];
+      const img = trig.querySelector("img");
+      if (lbImg && img) {
+        lbImg.src = img.getAttribute("src");
+        lbImg.alt = img.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = trig.dataset.title || "";
+      if (lbCap) lbCap.textContent = trig.dataset.caption || "";
+      if (lbCounter) lbCounter.textContent = `${activeShotIndex + 1} / ${shotTriggers.length}`;
+    }
+
+    shotTriggers.forEach((trig, idx) => {
+      trig.addEventListener("click", () => {
+        showShot(idx);
+        if (typeof lightbox.showModal === "function") {
+          lightbox.showModal();
+        }
+      });
+    });
+
+    if (lbPrev) lbPrev.addEventListener("click", () => showShot(activeShotIndex - 1));
+    if (lbNext) lbNext.addEventListener("click", () => showShot(activeShotIndex + 1));
+    if (lbClose) lbClose.addEventListener("click", () => lightbox.close());
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showShot(activeShotIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        showShot(activeShotIndex + 1);
+      }
+    });
+  }
+
+  /* -------------------------------------------------------------
+     6. Sticky TOC Active Link Highlighting
      ------------------------------------------------------------- */
   const tocLinks = Array.from(document.querySelectorAll(".toc-bar a"));
   const sections = tocLinks
