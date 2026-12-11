@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weird CRUD Lab — Six Unusual Paradigms vs. Two Mainstream Controls</title>
-  <meta name="description" content="A didactic walkthrough and controlled benchmark of building and evolving the exact same web app across six unusual programming paradigms and two measured mainstream controls (FastAPI + React/TS and Next.js + Drizzle) with AI coding agents.">
+  <title>Weird CRUD Lab — Eight Ways to Build the Same Web App</title>
+  <meta name="description" content="A didactic walkthrough of building and evolving the exact same web app across eight architectures — Lamdera/Elm, Electric Clojure v3, Phoenix LiveView, SWI-Prolog + htmx, Postgres + PostgREST + htmx, a Gleam DSL generator, FastAPI + React/TS, and Next.js + Drizzle — with AI coding agents.">
   <link rel="canonical" href="https://danielsiegle.com/weird-crud-lab/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://danielsiegle.com/weird-crud-lab/">
-  <meta property="og:title" content="Weird CRUD Lab — Six Unusual Paradigms vs. Two Mainstream Controls">
-  <meta property="og:description" content="Same app. Same 7 maintenance mutations. Six unusual architectures plus two measured mainstream controls (FastAPI+React and Next.js+Drizzle). Here is what actually happened.">
+  <meta property="og:title" content="Weird CRUD Lab — Eight Ways to Build the Same Web App">
+  <meta property="og:description" content="Same app. Same 7 day-2 maintenance mutations. Eight different web architectures — from Prolog and SQL-only HTML to Phoenix LiveView, FastAPI + React, and Next.js + Drizzle.">
   <meta property="og:image" content="https://danielsiegle.com/images/profile_photo.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
@@ -37,16 +37,16 @@
       <a href="#scoreboard">3. Live Scoreboard</a>
       <a href="#walkthroughs">4. Eight Walkthroughs</a>
       <a href="#compare">5. Side-by-Side Diff</a>
-      <a href="#verdict">6. Verdict vs. Mainstream</a>
+      <a href="#verdict">6. Takeaways</a>
     </nav>
 
     <main id="main-content">
       <!-- HERO -->
       <header class="hero">
-        <div class="eyebrow">Controlled Field Study &middot; 6 Weird Paradigms + 2 Mainstream Controls &times; AI Agents</div>
-        <h1>Six Weird Ways to Build a Web App &mdash; Benchmarked Against Mainstream</h1>
+        <div class="eyebrow">Field Study &middot; Programming Paradigms &times; AI Coding Agents</div>
+        <h1>Eight Ways to Build the Same Web App</h1>
         <p class="lead">
-          Almost every modern web app splits your brain across a browser framework, a JSON API, an ORM, and a database. What happens when you hand an AI coding agent six paradigms that <em>collapse, invert, or compile away</em> those layers &mdash; then benchmark them head-to-head against <strong>FastAPI + React/TS</strong> and <strong>Next.js + Drizzle</strong> through seven brutal day-2 maintenance changes?
+          Almost every modern web app splits your brain across a browser framework, a JSON API, an ORM, and a database. What happens when you hand an AI coding agent six paradigms that <em>collapse, invert, or compile away</em> those layers &mdash; alongside <strong>FastAPI + React/TS</strong> and <strong>Next.js + Drizzle</strong> &mdash; and put every one through seven day-2 maintenance changes?
         </p>
         <div class="hero-meta">
           <span><strong>App:</strong> Project Pulse (Projects &amp; Tasks CRUD)</span>
@@ -57,11 +57,11 @@
         <div class="hero-ledger" aria-label="Headline results">
           <div class="ledger-card">
             <div class="ledger-num">8 &times; 8</div>
-            <div class="ledger-label"><strong>64/64 milestones passed</strong> &mdash; every baseline (B01&ndash;B10) and evolution (C1&ndash;C7) across 6 weird + 2 mainstream stacks.</div>
+            <div class="ledger-label"><strong>64/64 milestones passed</strong> &mdash; every baseline (B01&ndash;B10) and evolution (C1&ndash;C7) across all eight architectures.</div>
           </div>
           <div class="ledger-card" style="border-top-color:var(--c-fastapi)">
             <div class="ledger-num" style="color:var(--c-fastapi)">23.9 min</div>
-            <div class="ledger-label"><strong>Fastest wall time: FastAPI + React/TS</strong> (Control A: 9.7m base + 14.2m evo) &mdash; <em>but 10 repair loops &amp; 17&ndash;22 files touched.</em></div>
+            <div class="ledger-label"><strong>Fastest wall time: FastAPI + React/TS</strong> (9.7m base + 14.2m evo) &mdash; <em>with 10 repair loops &amp; 17&ndash;22 files touched.</em></div>
           </div>
           <div class="ledger-card winner">
             <div class="ledger-num">4 loops</div>
@@ -69,7 +69,7 @@
           </div>
           <div class="ledger-card">
             <div class="ledger-num">2.8&times;</div>
-            <div class="ledger-label"><strong>Slowest vs. fastest spread</strong> &mdash; Electric Clojure v3 took 67.7 min, proving tooling stability beats clever alpha magic.</div>
+            <div class="ledger-label"><strong>Slowest vs. fastest spread</strong> &mdash; Electric Clojure v3 took 67.7 min, showing how much tooling stability matters.</div>
           </div>
         </div>
       </header>
@@ -253,13 +253,13 @@
         <div class="section-kicker">Section 03 &middot; Empirical Results</div>
         <h2>The Interactive Scoreboard</h2>
         <p class="sub">
-          Every single stack &mdash; all 6 weird paradigms <em>and</em> both measured mainstream controls &mdash; passed <strong>10/10 baseline acceptance tests</strong> and <strong>7/7 evolution challenges</strong>. Measuring real mainstream controls produced our sharpest finding: <strong>training-data familiarity wins raw typing speed, while collapsing architectural seams cuts repair loops by 60%.</strong>
+          Every stack passed <strong>10/10 baseline acceptance tests</strong> and <strong>7/7 evolution challenges</strong>. Across all eight runs, two clear axes emerged: <strong>training-data familiarity drove raw typing speed, while collapsing architectural seams cut repair loops by 60%.</strong>
         </p>
 
         <div class="didactic-box warm">
-          <div class="box-title">The Surprise From Adding Real Mainstream Controls</div>
+          <div class="box-title">Speed vs. Friction: Reading the Numbers</div>
           <p>
-            Before measuring controls, it was tempting to assume Phoenix LiveView would crush React + FastAPI on every metric. Reality was subtler &mdash; and way more interesting: <strong>FastAPI + React/TS (Control A) actually finished fastest in raw wall time (23.9 min)</strong> thanks to deep LLM fluency and 1-second Vite/pytest cycles. <strong>Yet the split-stack &ldquo;seam tax&rdquo; showed up unmistakably in friction:</strong> FastAPI + React needed <strong>2.5&times; more repair loops (10 vs. 4)</strong> than Phoenix LiveView or Next.js + Drizzle, and forced the agent to synchronize <strong>17&ndash;22 files across 7 layers</strong> for a single schema or auth change. Meanwhile, <strong>Phoenix LiveView beat Next.js + Drizzle</strong> on both total time (28.7m vs. 31.4m) and evolution speed (15.5m vs. 21.2m) with <code>1.4 KB</code> of custom JS vs. Next.js&rsquo;s <code>609 KB</code> of static JS chunks.
+            <strong>FastAPI + React/TS finished fastest in raw wall time (23.9 min)</strong> thanks to deep model fluency and 1-second Vite/pytest cycles, yet paid the split-stack seam tax in friction: <strong>2.5&times; more repair loops (10 vs. 4)</strong> than Phoenix LiveView or Next.js + Drizzle, and <strong>17&ndash;22 files touched</strong> for a single schema or auth change. Meanwhile, <strong>Phoenix LiveView beat Next.js + Drizzle</strong> on both total time (28.7m vs. 31.4m) and evolution speed (15.5m vs. 21.2m) with <code>1.4 KB</code> of custom JS vs. Next.js&rsquo;s <code>609 KB</code> of static JS chunks.
           </p>
         </div>
 
@@ -316,9 +316,9 @@
         </p>
 
         <div class="paradigm-nav" aria-label="Jump to paradigm dossier">
-          <a class="paradigm-pill" href="#paradigm-fastapi"><span class="swatch" style="background:var(--c-fastapi)"></span>Control A: FastAPI + React</a>
+          <a class="paradigm-pill" href="#paradigm-fastapi"><span class="swatch" style="background:var(--c-fastapi)"></span>FastAPI + React</a>
           <a class="paradigm-pill" href="#paradigm-phoenix"><span class="swatch" style="background:var(--c-phoenix)"></span>Phoenix LiveView</a>
-          <a class="paradigm-pill" href="#paradigm-nextjs"><span class="swatch" style="background:var(--c-nextjs)"></span>Control B: Next.js + Drizzle</a>
+          <a class="paradigm-pill" href="#paradigm-nextjs"><span class="swatch" style="background:var(--c-nextjs)"></span>Next.js + Drizzle</a>
           <a class="paradigm-pill" href="#paradigm-prolog"><span class="swatch" style="background:var(--c-prolog)"></span>SWI-Prolog + htmx</a>
           <a class="paradigm-pill" href="#paradigm-postgrest"><span class="swatch" style="background:var(--c-postgrest)"></span>PostgREST + htmx</a>
           <a class="paradigm-pill" href="#paradigm-gleam"><span class="swatch" style="background:var(--c-gleam)"></span>Gleam DSL</a>
@@ -326,11 +326,11 @@
           <a class="paradigm-pill" href="#paradigm-electric"><span class="swatch" style="background:var(--c-electric)"></span>Electric Clojure v3</a>
         </div>
 
-        <!-- DOSSIER A: FASTAPI + REACT/TS (CONTROL A) -->
+        <!-- DOSSIER A: FASTAPI + REACT/TS -->
         <article class="dossier" id="paradigm-fastapi" style="--p-color:var(--c-fastapi)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Mainstream Control A &middot; Experiment 07 &middot; Fastest Wall Time (#1) &middot; Split-Stack SPA</div>
+              <div class="dossier-tag">Experiment 07 &middot; Conventional Split-Stack SPA &middot; Fastest Wall Time (#1)</div>
               <h3>FastAPI + React/TS: Maximum Fluency, Maximum Seams</h3>
               <p class="dossier-tagline">&ldquo;The industry default: Python backend, JSON REST API, TypeScript React SPA, and PostgreSQL.&rdquo;</p>
             </div>
@@ -344,9 +344,9 @@
 
           <div class="dossier-grid">
             <div class="dossier-prose">
-              <h4>How it works (the mainstream split-stack baseline)</h4>
+              <h4>How it works</h4>
               <p>
-                This is the exact 5-layer architecture from Section 1 built cleanly without shortcuts: <strong>FastAPI + Pydantic v2 + SQLAlchemy 2 + Alembic + PostgreSQL 18</strong> exposing an explicit <code>/api/*</code> JSON REST API, consumed by a strict-mode <strong>React 19 + TypeScript (Vite)</strong> single-page app via <code>fetch()</code>. FastAPI serves both <code>/api/*</code> and the production Vite bundle on loopback port <code>4107</code>.
+                This is the 5-layer architecture from Section 1 built cleanly without shortcuts: <strong>FastAPI + Pydantic v2 + SQLAlchemy 2 + Alembic + PostgreSQL 18</strong> exposing an explicit <code>/api/*</code> JSON REST API, consumed by a strict-mode <strong>React 19 + TypeScript (Vite)</strong> single-page app via <code>fetch()</code>. FastAPI serves both <code>/api/*</code> and the production Vite bundle on loopback port <code>4107</code>.
               </p>
 
               <div class="mini-arch">
@@ -372,7 +372,7 @@
                 </svg>
               </div>
 
-              <h4>What the control actually proved</h4>
+              <h4>What happened under evolution</h4>
               <ul>
                 <li><strong>Fastest raw clock (23.9 min):</strong> Deep training-data fluency plus sub-second <code>pytest</code> (<code>0.64s</code>) and <code>1.1s</code> Vite builds let the agent type and verify changes remarkably quickly.</li>
                 <li><strong>Highest repair churn among fast stacks (10 loops, 2.5&times; Phoenix):</strong> Every cross-cutting feature hit the two-language boundary &mdash; C1 touched <strong>17 files</strong>, C5 touched <strong>22 files</strong>, and C6 touched <strong>19 files</strong> (plus Alembic&rsquo;s <code>VARCHAR(32)</code> revision-ID limit).</li>
@@ -411,22 +411,22 @@
           <figure class="app-shot">
             <div class="app-shot-bar">
               <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="shot-url">http://127.0.0.1:4107 &mdash; Control A: React 19 + TypeScript (Vite) + FastAPI + PostgreSQL 18</span>
+              <span class="shot-url">http://127.0.0.1:4107 &mdash; React 19 + TypeScript (Vite) + FastAPI + PostgreSQL 18</span>
               <span class="shot-zoom-hint">Click to zoom &amp; compare</span>
             </div>
-            <button type="button" class="shot-trigger" data-title="Control A: FastAPI + React/TS — Project Pulse (127.0.0.1:4107)" data-caption="Idiomatic split-stack mainstream SPA: Vite-built React 19 + strict TypeScript talking to FastAPI + Pydantic v2 + SQLAlchemy + Alembic + PostgreSQL 18 over JSON REST.">
+            <button type="button" class="shot-trigger" data-title="FastAPI + React/TS — Project Pulse (127.0.0.1:4107)" data-caption="Idiomatic split-stack SPA: Vite-built React 19 + strict TypeScript talking to FastAPI + Pydantic v2 + SQLAlchemy + Alembic + PostgreSQL 18 over JSON REST.">
               <img src="screenshots/07-fastapi-react.png" alt="Live screenshot of Project Pulse running on FastAPI, React, TypeScript, and PostgreSQL showing the dark demo header, Project Dashboard, sidebar, Add Task form, and task rows" width="2560" height="1720" loading="lazy">
             </button>
-            <figcaption><strong>Live capture (Control A &mdash; FastAPI + React/TS):</strong> Clean React 19 SPA talking to JSON REST endpoints; <code>77 KB</code> gzipped JS bundle and <code>24 pytest</code> + Chromium E2E tests.</figcaption>
+            <figcaption><strong>Live capture (FastAPI + React/TS):</strong> Clean React 19 SPA talking to JSON REST endpoints; <code>77 KB</code> gzipped JS bundle and <code>24 pytest</code> + Chromium E2E tests.</figcaption>
           </figure>
         </article>
 
-        <!-- DOSSIER B: NEXT.JS + DRIZZLE (CONTROL B) -->
+        <!-- DOSSIER B: NEXT.JS + DRIZZLE -->
         <article class="dossier" id="paradigm-nextjs" style="--p-color:var(--c-nextjs)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Mainstream Control B &middot; Experiment 08 &middot; Tied Fewest Repairs (4) &middot; Unified TypeScript</div>
-              <h3>Next.js + Drizzle: Collapsing REST Inside Mainstream React</h3>
+              <div class="dossier-tag">Experiment 08 &middot; Unified TypeScript &middot; Tied Fewest Repairs (4)</div>
+              <h3>Next.js + Drizzle: Collapsing REST Inside React</h3>
               <p class="dossier-tagline">&ldquo;Stay in TypeScript + React, delete the REST layer with Server Actions, and keep Drizzle SQL migrations.&rdquo;</p>
             </div>
             <div class="stat-strip">
@@ -439,9 +439,9 @@
 
           <div class="dossier-grid">
             <div class="dossier-prose">
-              <h4>How it works (the unified mainstream control)</h4>
+              <h4>How it works</h4>
               <p>
-                <strong>Next.js App Router</strong> tries to get the best of both worlds inside mainstream JavaScript: <strong>Server Components</strong> query PostgreSQL directly via <strong>Drizzle ORM</strong> (sending zero query code to the browser), while <code>'use server'</code> <strong>Server Actions</strong> validate inputs with <strong>Zod</strong>, mutate PostgreSQL, and call <code>revalidatePath("/")</code> to refresh the tree automatically &mdash; eliminating separate REST routes and manual dashboard refetches.
+                <strong>Next.js App Router</strong> tries to get the best of both worlds inside JavaScript: <strong>Server Components</strong> query PostgreSQL directly via <strong>Drizzle ORM</strong> (sending zero query code to the browser), while <code>'use server'</code> <strong>Server Actions</strong> validate inputs with <strong>Zod</strong>, mutate PostgreSQL, and call <code>revalidatePath("/")</code> to refresh the tree automatically &mdash; eliminating separate REST routes and manual dashboard refetches.
               </p>
 
               <div class="mini-arch">
@@ -467,7 +467,7 @@
                 </svg>
               </div>
 
-              <h4>What the control actually proved</h4>
+              <h4>What happened under evolution</h4>
               <ul>
                 <li><strong>Cut repair loops by 60% vs. FastAPI + React (4 vs. 10):</strong> Single-language TypeScript + Drizzle + Server Actions delivered <strong>0 baseline repair loops</strong> and <strong>0 loops on C2, C6, and C7</strong> &mdash; tying Phoenix LiveView and PostgREST for lowest error rate.</li>
                 <li><strong>Zero-JS dashboard &amp; tiny growth:</strong> Because Server Components, Drizzle, Zod, and locks stay server-only, <code>.next/static</code> grew only <code>+2.1%</code> (<code>+12.7 KiB</code>) across all 7 evolution challenges.</li>
@@ -494,7 +494,7 @@
 <span class="tok-kw">await</span> <span class="tok-fn">setDemoSessionCookie</span>(session.token, session.expiresAt);
 <span class="tok-fn">revalidatePath</span>(<span class="tok-str">"/"</span>);</code></pre>
                 <div class="code-note">
-                  <strong>Collapsing REST really works:</strong> Dropping the separate API cut total repair loops from <code>10</code> (Control A) down to <code>4</code> (Control B), matching Phoenix LiveView&rsquo;s reliability while staying 100% mainstream TypeScript.
+                  <strong>Collapsing REST really works:</strong> Dropping the separate API cut total repair loops from <code>10</code> (FastAPI + React) down to <code>4</code>, matching Phoenix LiveView&rsquo;s reliability while staying 100% TypeScript.
                 </div>
               </div>
               <div class="steal-bar">
@@ -506,13 +506,13 @@
           <figure class="app-shot">
             <div class="app-shot-bar">
               <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="shot-url">http://127.0.0.1:4108 &mdash; Control B: Next.js 16 App Router + Drizzle + PostgreSQL 18</span>
+              <span class="shot-url">http://127.0.0.1:4108 &mdash; Next.js 16 App Router + Drizzle + PostgreSQL 18</span>
               <span class="shot-zoom-hint">Click to zoom &amp; compare</span>
             </div>
-            <button type="button" class="shot-trigger" data-title="Control B: Next.js + Drizzle — Project Pulse (127.0.0.1:4108)" data-caption="Unified mainstream TypeScript stack: Server Components + Server Actions + Drizzle ORM + PostgreSQL 18. Notice all 8 projects created across C1–C7 tests survived every in-place Drizzle migration intact!">
+            <button type="button" class="shot-trigger" data-title="Next.js + Drizzle — Project Pulse (127.0.0.1:4108)" data-caption="Unified TypeScript stack: Server Components + Server Actions + Drizzle ORM + PostgreSQL 18. Notice all 8 projects created across C1–C7 tests survived every in-place Drizzle migration intact!">
               <img src="screenshots/08-nextjs.png" alt="Live screenshot of Project Pulse running on Next.js App Router, Drizzle, and PostgreSQL showing the Project Dashboard cards with 8 surviving projects, Projects sidebar, and Research workspace" width="2560" height="1720" loading="lazy">
             </button>
-            <figcaption><strong>Live capture (Control B &mdash; Next.js + Drizzle):</strong> Server Component dashboard showing live projects that survived all 5 in-place Drizzle SQL migrations untouched.</figcaption>
+            <figcaption><strong>Live capture (Next.js + Drizzle):</strong> Server Component dashboard showing live projects that survived all 5 in-place Drizzle SQL migrations untouched.</figcaption>
           </figure>
         </article>
 
@@ -520,7 +520,7 @@
         <article class="dossier" id="paradigm-phoenix" style="--p-color:var(--c-phoenix)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Weird Paradigm Winner (#2 Overall, Tied Fewest Repairs) &middot; Experiment 03 &middot; Elixir + PostgreSQL</div>
+              <div class="dossier-tag">Experiment 03 &middot; Elixir + PostgreSQL &middot; Tied Fewest Repairs (4)</div>
               <h3>Phoenix LiveView: The Server Owns the UI</h3>
               <p class="dossier-tagline">&ldquo;What if interactive apps felt like SPAs, but the browser only received tiny HTML diffs?&rdquo;</p>
             </div>
@@ -631,7 +631,7 @@
         <article class="dossier" id="paradigm-prolog" style="--p-color:var(--c-prolog)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Weird Paradigm #2 (#4 Overall) &middot; Experiment 04 &middot; Logic Programming + Hypermedia</div>
+              <div class="dossier-tag">Experiment 04 &middot; Logic Programming + Hypermedia</div>
               <h3>SWI-Prolog + htmx: Business Rules as Executable Logic</h3>
               <p class="dossier-tagline">&ldquo;Don&rsquo;t write if-statements &mdash; declare what must be true and let the engine prove it.&rdquo;</p>
             </div>
@@ -735,7 +735,7 @@
         <article class="dossier" id="paradigm-postgrest" style="--p-color:var(--c-postgrest)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Weird Paradigm #3 (#5 Overall, Tied Fewest Repairs) &middot; Experiment 05 &middot; Database-as-Web-Server</div>
+              <div class="dossier-tag">Experiment 05 &middot; Database-as-Web-Server &middot; Tied Fewest Repairs (4)</div>
               <h3>Postgres + PostgREST + htmx: SQL Renders the UI</h3>
               <p class="dossier-tagline">&ldquo;Wait &mdash; why do we even have an application server between HTTP and PostgreSQL?&rdquo;</p>
             </div>
@@ -833,7 +833,7 @@
         <article class="dossier" id="paradigm-gleam" style="--p-color:var(--c-gleam)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Weird Paradigm #4 (#6 Overall) &middot; Experiment 06 &middot; Language-Oriented Programming</div>
+              <div class="dossier-tag">Experiment 06 &middot; Language-Oriented Programming &middot; 0 Baseline Loops</div>
               <h3>Gleam DSL Generator: Make the Spec Executable</h3>
               <p class="dossier-tagline">&ldquo;Don&rsquo;t write CRUD boilerplate six times &mdash; write a tiny schema language that generates it deterministically.&rdquo;</p>
             </div>
@@ -930,7 +930,7 @@
         <article class="dossier" id="paradigm-lamdera" style="--p-color:var(--c-lamdera)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Weird Paradigm #5 (#3 in Evolution!) &middot; Experiment 01 &middot; Pure Functional Full-Stack</div>
+              <div class="dossier-tag">Experiment 01 &middot; Pure Functional Full-Stack &middot; #3 Fastest Evolution</div>
               <h3>Lamdera / Elm: One Typed Universe, Zero Glue</h3>
               <p class="dossier-tagline">&ldquo;What if frontend, backend, network wire, and database were all just Elm types?&rdquo;</p>
             </div>
@@ -1024,7 +1024,7 @@
         <article class="dossier" id="paradigm-electric" style="--p-color:var(--c-electric)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Weird Paradigm #6 (#8 Overall) &middot; Experiment 02 &middot; Multi-Tier Reactive Compilation</div>
+              <div class="dossier-tag">Experiment 02 &middot; Multi-Tier Reactive Compilation</div>
               <h3>Electric Clojure v3: The Compiler Crosses the Network</h3>
               <p class="dossier-tagline">&ldquo;Write browser buttons and server database calls inside the same lexical scope.&rdquo;</p>
             </div>
@@ -1117,7 +1117,7 @@
         <div class="section-kicker">Section 05 &middot; Interactive Comparison</div>
         <h2>Same Change, Eight Worlds</h2>
         <p class="sub">
-          The fastest way to feel the difference between mainstream and unusual paradigms is to look at <strong>the exact same requirement</strong> implemented in two different worlds side-by-side. Pick a challenge and choose any two stacks below:
+          The fastest way to feel the difference between architectures is to look at <strong>the exact same requirement</strong> implemented in two different worlds side-by-side. Pick a challenge and choose any two stacks below:
         </p>
 
         <div class="panel">
@@ -1133,8 +1133,8 @@
               <label class="compare-select-group">
                 <span>Left:</span>
                 <select id="compare-left" aria-label="Left paradigm">
-                  <option value="fastapi" selected>FastAPI + React/TS (Control A)</option>
-                  <option value="nextjs">Next.js + Drizzle (Control B)</option>
+                  <option value="fastapi" selected>FastAPI + React/TS</option>
+                  <option value="nextjs">Next.js + Drizzle</option>
                   <option value="phoenix">Phoenix LiveView</option>
                   <option value="gleam">Gleam DSL</option>
                   <option value="lamdera">Lamdera / Elm</option>
@@ -1146,8 +1146,8 @@
               <label class="compare-select-group">
                 <span>Right:</span>
                 <select id="compare-right" aria-label="Right paradigm">
-                  <option value="fastapi">FastAPI + React/TS (Control A)</option>
-                  <option value="nextjs">Next.js + Drizzle (Control B)</option>
+                  <option value="fastapi">FastAPI + React/TS</option>
+                  <option value="nextjs">Next.js + Drizzle</option>
                   <option value="phoenix" selected>Phoenix LiveView</option>
                   <option value="gleam">Gleam DSL</option>
                   <option value="lamdera">Lamdera / Elm</option>
@@ -1167,16 +1167,16 @@
       <!-- SECTION 6: VERDICT VS MAINSTREAM -->
       <section class="band" id="verdict">
         <div class="section-kicker">Section 06 &middot; Synthesis &amp; Implications</div>
-        <h2>Which Is Best for AI Agents? Measured Data Across All Eight Stacks</h2>
+        <h2>Which Architectures Work Best for AI Agents?</h2>
         <p class="sub">
-          Adding two real mainstream controls killed the easy hot take &mdash; and replaced it with a much sharper truth: <strong>LLM training familiarity wins raw typing speed, while collapsing seams wins reliability and diff size.</strong>
+          Across all eight stacks, two forces pulled in opposite directions: <strong>LLM training familiarity won raw typing speed, while collapsing seams won reliability and smaller diffs.</strong>
         </p>
 
         <div class="table-scroll">
           <table class="editorial-table">
             <thead>
               <tr>
-                <th>Stack (All Measured)</th>
+                <th>Stack</th>
                 <th>Total Time<br><span style="font-weight:400">(Base + Evo)</span></th>
                 <th>Repair Loops<br><span style="font-weight:400">(Base + Evo)</span></th>
                 <th>Sync Seams</th>
@@ -1186,7 +1186,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>FastAPI + React/TS</strong> <span class="control-tag">Control A</span><br><span style="font-size:0.8rem;color:var(--c-fastapi)">#1 Wall Time</span></td>
+                <td><strong>FastAPI + React/TS</strong> <span class="control-tag">Conventional</span><br><span style="font-size:0.8rem;color:var(--c-fastapi)">#1 Wall Time</span></td>
                 <td><strong>23.9m</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">9.7m + 14.2m</span></td>
                 <td><strong>10</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">2 + 8 (17&ndash;22 files)</span></td>
                 <td><strong>High (5 layers)</strong><br>Python &harr; JSON &harr; TS</td>
@@ -1202,12 +1202,12 @@
                 <td><code>1.4 KB</code> custom JS &middot; Best mix of speed, reliability, and tiny footprint.</td>
               </tr>
               <tr>
-                <td><strong>Next.js + Drizzle + PG</strong> <span class="control-tag">Control B</span><br><span style="font-size:0.8rem;color:var(--c-nextjs)">Best Mainstream Reliability &middot; Tied Fewest Repairs</span></td>
+                <td><strong>Next.js + Drizzle + PG</strong> <span class="control-tag">Conventional</span><br><span style="font-size:0.8rem;color:var(--c-nextjs)">0 Base Loops &middot; Tied Fewest Repairs</span></td>
                 <td><strong>31.4m</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">10.2m + 21.2m</span></td>
                 <td><strong>4</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">0 + 4</span></td>
                 <td><strong>Low-Med (2)</strong><br>Shared TS + 5 client islands</td>
                 <td><code>1.1s</code> Vitest + <code>4.2s</code> build + <code>9s</code> E2E</td>
-                <td><code>609 KB</code> static JS &middot; Cuts FastAPI&rsquo;s repair loops by 60% inside mainstream TS.</td>
+                <td><code>609 KB</code> static JS &middot; Cuts FastAPI&rsquo;s repair loops by 60% inside TypeScript.</td>
               </tr>
               <tr>
                 <td><strong>SWI-Prolog + htmx</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">Fastest Weird Baseline</span></td>
@@ -1253,7 +1253,7 @@
           </table>
         </div>
 
-        <h3 style="font-size:1.55rem;margin-top:2.5rem">The Four Laws of Agent-Friendly Architecture (Updated With Control Data)</h3>
+        <h3 style="font-size:1.55rem;margin-top:2.5rem">The Four Laws of Agent-Friendly Architecture</h3>
         <p style="color:var(--ink-soft);max-width:66ch;margin-top:0.4rem">
           Comparing six weird stacks against two measured mainstream controls gives concrete engineering guidance you can apply tomorrow:
         </p>
@@ -1284,8 +1284,7 @@
         <div class="caveats">
           <h3>Methodological Honesty &amp; Caveats</h3>
           <ul>
-            <li><strong>Two measured mainstream controls added:</strong> Controls A (<code>07-fastapi-react</code>) and B (<code>08-nextjs</code>) were run afterward in the same <code>crud-lab</code> VM, using the exact same Project Pulse baseline contract (<code>B01&ndash;B10</code>) and 7 evolution prompts (<code>C1&ndash;C7</code>), by fresh isolated Antigravity subagents. <code>07-fastapi-react</code>&rsquo;s timer was reset after an initial host firewall pause so idle wait time did not inflate its measured <code>9.7m</code> baseline.</li>
-            <li><strong>Agent transition on 01-lamdera:</strong> Experiment 01 (<code>01-lamdera</code>) had its baseline built earlier with Codex (~29m, including initial Playwright/Chromium OS library setup on Ubuntu 26.04) before quota ran out; its evolution challenges (C1&ndash;C7) and all of Experiments 02&ndash;08 (baseline + C1&ndash;C7) were built sequentially by Antigravity.</li>
+            <li><strong>Agent &amp; timing notes:</strong> Experiments 02&ndash;08 (baseline + C1&ndash;C7) and Experiment 01 (C1&ndash;C7) ran sequentially in fresh isolated Antigravity sessions on the same <code>crud-lab</code> VM under the identical Project Pulse contract. Experiment 01&rsquo;s baseline (~29m, including initial Playwright/Chromium OS library setup on Ubuntu 26.04) ran earlier with Codex; Experiment 07&rsquo;s baseline timer was reset after a host firewall pause so idle wait time did not inflate its <code>9.7m</code> run.</li>
             <li><strong>Gleam C6 timing note:</strong> Raw wall time for Gleam&rsquo;s C6 was 39.1m because a bare <code>wait</code> command in the agent&rsquo;s bash HTTP-storm harness accidentally waited ~31 minutes on the background server PID; active coding/testing time (~8.0m) is plotted in the charts above.</li>
             <li><strong>Local-only scope:</strong> Lamdera&rsquo;s hosted cloud <code>lamdera check</code> (production Evergreen deployment) was not connected in this local VM; schema migrations were verified via compiled pure <code>Migrations.elm</code> functions. All C5 demo account pickers across all 8 apps are explicitly labeled as local-only demonstrations, never production authentication.</li>
           </ul>

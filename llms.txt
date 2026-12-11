@@ -58,12 +58,11 @@ Triangle with 400+ past events focused on deep learning and AI.
   Project Gutenberg books (https://danielsiegle.com/gutenberg-typist/)
 - **Fourteen Years of AI Vocabulary**: 78 terms tracked across 625,000 arXiv
   AI papers, 2012-2026 (https://danielsiegle.com/ai-vocabulary/)
-- **Weird CRUD Lab**: Didactic walkthrough and controlled empirical benchmark
-  comparing six unusual web paradigms (Lamdera/Elm, Electric Clojure v3, Phoenix
-  LiveView, SWI-Prolog + htmx, Postgres + PostgREST + htmx, and a Gleam DSL
-  generator) against two measured mainstream controls (FastAPI + React/TS and
-  Next.js App Router + Drizzle) across 10 baseline tests and 7 day-2 evolution
-  challenges each (https://danielsiegle.com/weird-crud-lab/)
+- **Weird CRUD Lab**: Didactic walkthrough comparing eight web architectures
+  (Lamdera/Elm, Electric Clojure v3, Phoenix LiveView, SWI-Prolog + htmx,
+  Postgres + PostgREST + htmx, a Gleam DSL generator, FastAPI + React/TS, and
+  Next.js App Router + Drizzle) built and evolved across 10 baseline tests and
+  7 day-2 challenges each (https://danielsiegle.com/weird-crud-lab/)
 - **APL, Out Loud**: Beginner APL tutorial with a live in-page interpreter and
   voice input (https://danielsiegle.com/apl/)
 - **ELIZA**: The 1966 DOCTOR script in WebAssembly
