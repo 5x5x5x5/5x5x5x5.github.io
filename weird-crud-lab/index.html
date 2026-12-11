@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weird CRUD Lab — Delete the API. Delete the Server. See What Breaks.</title>
-  <meta name="description" content="A didactic walkthrough of building and evolving the exact same web app across eight architectures — Lamdera/Elm, Electric Clojure v3, Phoenix LiveView, SWI-Prolog + htmx, Postgres + PostgREST + htmx, a Gleam DSL generator, FastAPI + React/TS, and Next.js + Drizzle — with AI coding agents.">
+  <title>Weird CRUD Lab — What Happens When AI Agents Build and Maintain the Same App in Eight Paradigms</title>
+  <meta name="description" content="A didactic walkthrough of building and maintaining the exact same web app across eight architectures — Lamdera/Elm, Electric Clojure v3, Phoenix LiveView, SWI-Prolog + htmx, Postgres + PostgREST + htmx, a Gleam DSL generator, FastAPI + React/TS, and Next.js + Drizzle — with AI coding agents.">
   <link rel="canonical" href="https://danielsiegle.com/weird-crud-lab/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://danielsiegle.com/weird-crud-lab/">
-  <meta property="og:title" content="Weird CRUD Lab — Delete the API. Delete the Server. See What Breaks.">
+  <meta property="og:title" content="What Happens When AI Agents Build and Maintain the Same App in Eight Paradigms">
   <meta property="og:description" content="Same app. Same 7 day-2 maintenance mutations. Eight different web architectures — from Prolog and SQL-only HTML to Phoenix LiveView, FastAPI + React, and Next.js + Drizzle.">
   <meta property="og:image" content="https://danielsiegle.com/images/profile_photo.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -44,24 +44,24 @@
       <!-- HERO -->
       <header class="hero">
         <div class="eyebrow">Weird CRUD Lab &middot; Programming Paradigms &times; AI Coding Agents</div>
-        <h1>Delete the API. Delete the Server. See What Breaks.</h1>
+        <h1>What Happens When AI Agents Build and Maintain the Same App in Eight Paradigms</h1>
         <p class="lead">
           Almost every modern web app splits your brain across a browser framework, a JSON API, an ORM, and a database. What happens when you hand an AI coding agent six paradigms that <em>collapse, invert, or compile away</em> those layers &mdash; alongside <strong>FastAPI + React/TS</strong> and <strong>Next.js + Drizzle</strong> &mdash; and put every one through seven day-2 maintenance changes?
         </p>
         <div class="hero-meta">
           <span><strong>App:</strong> Project Pulse (Projects &amp; Tasks CRUD)</span>
           <span><strong>Environment:</strong> Isolated 3 GiB Incus VM (Ubuntu 26.04)</span>
-          <span><strong>Protocol:</strong> 8 Stacks &times; (10 Baseline Tests + 7 Evolution Challenges)</span>
+          <span><strong>Protocol:</strong> 8 Stacks &times; (10 Baseline Tests + 7 Follow-up Changes)</span>
         </div>
 
         <div class="hero-ledger" aria-label="Headline results">
           <div class="ledger-card">
             <div class="ledger-num">8 &times; 8</div>
-            <div class="ledger-label"><strong>64/64 milestones passed</strong> &mdash; every baseline (B01&ndash;B10) and evolution (C1&ndash;C7) across all eight architectures.</div>
+            <div class="ledger-label"><strong>64/64 milestones passed</strong> &mdash; every baseline (B01&ndash;B10) and follow-up change (C1&ndash;C7) across all eight architectures.</div>
           </div>
           <div class="ledger-card" style="border-top-color:var(--c-fastapi)">
             <div class="ledger-num" style="color:var(--c-fastapi)">23.9 min</div>
-            <div class="ledger-label"><strong>Fastest wall time: FastAPI + React/TS</strong> (9.7m base + 14.2m evo) &mdash; <em>with 10 repair loops &amp; 17&ndash;22 files touched.</em></div>
+            <div class="ledger-label"><strong>Fastest wall time: FastAPI + React/TS</strong> (9.7m build + 14.2m C1&ndash;C7) &mdash; <em>with 10 repair loops &amp; 17&ndash;22 files touched.</em></div>
           </div>
           <div class="ledger-card winner">
             <div class="ledger-num">4 loops</div>
@@ -199,7 +199,7 @@
         </div>
 
         <p>
-          Generating a greenfield CRUD app is easy for modern LLMs. What separates a genuinely agent-friendly architecture from a demo is <strong>day-2 evolution</strong>: changing a live system without breaking existing tests or wiping user data. After committing each passing baseline to <code>main</code>, the agent received <strong>seven evolution challenges one at a time</strong>, committing after each:
+          Generating a greenfield CRUD app is easy for modern LLMs. What separates a genuinely agent-friendly architecture from a demo is <strong>day-2 maintenance</strong>: changing a live system without breaking existing tests or wiping user data. After committing each passing baseline to <code>main</code>, the agent received <strong>seven follow-up challenges one at a time</strong>, committing after each:
         </p>
 
         <div class="challenge-grid">
@@ -253,13 +253,13 @@
         <div class="section-kicker">Section 03 &middot; Empirical Results</div>
         <h2>The Interactive Scoreboard</h2>
         <p class="sub">
-          Every stack passed <strong>10/10 baseline acceptance tests</strong> and <strong>7/7 evolution challenges</strong>. Across all eight runs, two clear axes emerged: <strong>training-data familiarity drove raw typing speed, while collapsing architectural seams cut repair loops by 60%.</strong>
+          Every stack passed <strong>10/10 baseline acceptance tests</strong> and <strong>7/7 follow-up challenges</strong>. Across all eight runs, two clear axes emerged: <strong>training-data familiarity drove raw typing speed, while collapsing architectural seams cut repair loops by 60%.</strong>
         </p>
 
         <div class="didactic-box warm">
           <div class="box-title">Speed vs. Friction: Reading the Numbers</div>
           <p>
-            <strong>FastAPI + React/TS finished fastest in raw wall time (23.9 min)</strong> thanks to deep model fluency and 1-second Vite/pytest cycles, yet paid the split-stack seam tax in friction: <strong>2.5&times; more repair loops (10 vs. 4)</strong> than Phoenix LiveView or Next.js + Drizzle, and <strong>17&ndash;22 files touched</strong> for a single schema or auth change. Meanwhile, <strong>Phoenix LiveView beat Next.js + Drizzle</strong> on both total time (28.7m vs. 31.4m) and evolution speed (15.5m vs. 21.2m) with <code>1.4 KB</code> of custom JS vs. Next.js&rsquo;s <code>609 KB</code> of static JS chunks.
+            <strong>FastAPI + React/TS finished fastest in raw wall time (23.9 min)</strong> thanks to deep model fluency and 1-second Vite/pytest cycles, yet paid the split-stack seam tax in friction: <strong>2.5&times; more repair loops (10 vs. 4)</strong> than Phoenix LiveView or Next.js + Drizzle, and <strong>17&ndash;22 files touched</strong> for a single schema or auth change. Meanwhile, <strong>Phoenix LiveView beat Next.js + Drizzle</strong> on both total time (28.7m vs. 31.4m) and day-2 maintenance speed (15.5m vs. 21.2m) with <code>1.4 KB</code> of custom JS vs. Next.js&rsquo;s <code>609 KB</code> of static JS chunks.
           </p>
         </div>
 
@@ -269,7 +269,7 @@
             <h3>End-to-End Effort Comparison</h3>
             <div class="segmented" role="group" aria-label="Choose chart metric">
               <button type="button" data-metric="total" aria-pressed="true">Total Wall Time</button>
-              <button type="button" data-metric="evo" aria-pressed="false">Evolution (C1&ndash;C7)</button>
+              <button type="button" data-metric="evo" aria-pressed="false">Maintenance (C1&ndash;C7)</button>
               <button type="button" data-metric="base" aria-pressed="false">Baseline Only</button>
               <button type="button" data-metric="loops" aria-pressed="false">Repair Loops</button>
             </div>
@@ -278,16 +278,16 @@
           <div id="chart-legend" class="chart-legend"></div>
         </div>
 
-        <!-- Interactive 6x7 Evolution Heatmap -->
+        <!-- Interactive 8x7 Maintenance Heatmap -->
         <div class="panel">
           <div class="panel-header">
-            <h3>Evolution Heatmap: 8 Stacks &times; 7 Challenges</h3>
+            <h3>Day-2 Change Heatmap: 8 Stacks &times; 7 Challenges</h3>
             <span style="font-size:0.84rem;color:var(--ink-muted)">
               Click any of the 56 cells to inspect exact notes &middot; <code>m</code> = minutes, <code>L</code> = repair loops
             </span>
           </div>
           <div class="heatmap-wrap">
-            <table class="heatmap" aria-label="Evolution challenge duration and repair loops matrix">
+            <table class="heatmap" aria-label="Day-2 challenge duration and repair loops matrix">
               <thead>
                 <tr>
                   <th scope="col" class="row-head">Paradigm</th>
@@ -312,7 +312,7 @@
         <div class="section-kicker">Section 04 &middot; Deep Walkthroughs</div>
         <h2>Inside All Eight Approaches</h2>
         <p class="sub">
-          Each dossier explains the architecture from first principles, diagrams how data moves across the wire, shows real code lifted straight from our finished repositories, embeds a live Retina screenshot of the running app, and highlights what surprised us during evolution.
+          Each dossier explains the architecture from first principles, diagrams how data moves across the wire, shows real code lifted straight from our finished repositories, embeds a live Retina screenshot of the running app, and highlights what surprised us during day-2 changes.
         </p>
 
         <div class="paradigm-nav" aria-label="Jump to paradigm dossier">
@@ -336,7 +336,7 @@
             </div>
             <div class="stat-strip">
               <div class="stat-chip"><span class="k">Total Time</span><span class="v">23.9 min</span></div>
-              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">14.2 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Changes</span><span class="v">14.2 min</span></div>
               <div class="stat-chip"><span class="k">Loops</span><span class="v">2 + 8</span></div>
               <div class="stat-chip"><span class="k">JS Bundle</span><span class="v">77 KB gz</span></div>
             </div>
@@ -372,7 +372,7 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
                 <li><strong>Fastest raw clock (23.9 min):</strong> Deep training-data fluency plus sub-second <code>pytest</code> (<code>0.64s</code>) and <code>1.1s</code> Vite builds let the agent type and verify changes remarkably quickly.</li>
                 <li><strong>Highest repair churn among fast stacks (10 loops, 2.5&times; Phoenix):</strong> Every cross-cutting feature hit the two-language boundary &mdash; C1 touched <strong>17 files</strong>, C5 touched <strong>22 files</strong>, and C6 touched <strong>19 files</strong> (plus Alembic&rsquo;s <code>VARCHAR(32)</code> revision-ID limit).</li>
@@ -399,7 +399,7 @@
 <span class="tok-cm">// Manual dashboard cache sync across 7 handlers (frontend/src/App.tsx)</span>
 <span class="tok-kw">await</span> Promise.<span class="tok-fn">all</span>([<span class="tok-fn">fetchProjects</span>(selectedId), <span class="tok-fn">fetchDashboard</span>()]);</code></pre>
                 <div class="code-note">
-                  <strong>The exact split-stack trade-off:</strong> Python + TypeScript has zero compiler bridge across HTTP. The agent was fast because it knows both languages cold, yet paid 8 evolution repair loops keeping 5 layers aligned.
+                  <strong>The exact split-stack trade-off:</strong> Python + TypeScript has zero compiler bridge across HTTP. The agent was fast because it knows both languages cold, yet paid 8 follow-up repair loops keeping 5 layers aligned.
                 </div>
               </div>
               <div class="steal-bar">
@@ -467,11 +467,11 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
                 <li><strong>Cut repair loops by 60% vs. FastAPI + React (4 vs. 10):</strong> Single-language TypeScript + Drizzle + Server Actions delivered <strong>0 baseline repair loops</strong> and <strong>0 loops on C2, C6, and C7</strong> &mdash; tying Phoenix LiveView and PostgREST for lowest error rate.</li>
-                <li><strong>Zero-JS dashboard &amp; tiny growth:</strong> Because Server Components, Drizzle, Zod, and locks stay server-only, <code>.next/static</code> grew only <code>+2.1%</code> (<code>+12.7 KiB</code>) across all 7 evolution challenges.</li>
-                <li><strong>Why Phoenix still beat it on evolution speed (15.5m vs. 21.2m):</strong> Even without REST, Next.js still required 5 <code>'use client'</code> islands, a <code>4.2s</code> production <code>next build</code>, and <code>9s</code> Playwright Chromium runs to verify UI mutations &mdash; vs. Phoenix&rsquo;s <code>0.4s</code> in-process <code>LiveViewTest</code>.</li>
+                <li><strong>Zero-JS dashboard &amp; tiny growth:</strong> Because Server Components, Drizzle, Zod, and locks stay server-only, <code>.next/static</code> grew only <code>+2.1%</code> (<code>+12.7 KiB</code>) across all 7 follow-up challenges.</li>
+                <li><strong>Why Phoenix still beat it on day-2 speed (15.5m vs. 21.2m):</strong> Even without REST, Next.js still required 5 <code>'use client'</code> islands, a <code>4.2s</code> production <code>next build</code>, and <code>9s</code> Playwright Chromium runs to verify UI mutations &mdash; vs. Phoenix&rsquo;s <code>0.4s</code> in-process <code>LiveViewTest</code>.</li>
               </ul>
             </div>
 
@@ -526,7 +526,7 @@
             </div>
             <div class="stat-strip">
               <div class="stat-chip"><span class="k">Total Time</span><span class="v">28.7 min</span></div>
-              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">15.5 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Changes</span><span class="v">15.5 min</span></div>
               <div class="stat-chip"><span class="k">Loops</span><span class="v">2 + 2</span></div>
               <div class="stat-chip"><span class="k">Test Suite</span><span class="v">59 in 0.4s</span></div>
             </div>
@@ -562,9 +562,9 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
-                <li><strong>Fastest evolution in the lab:</strong> C2 (<code>blocked</code>) took 47 seconds, C3 (<code>duplicate</code>) took 43 seconds, and C1&ndash;C5 had <strong>zero repair loops</strong>.</li>
+                <li><strong>Fastest day-2 maintenance in the lab:</strong> C2 (<code>blocked</code>) took 47 seconds, C3 (<code>duplicate</code>) took 43 seconds, and C1&ndash;C5 had <strong>zero repair loops</strong>.</li>
                 <li><strong>Sub-second full-UI tests:</strong> <code>Phoenix.LiveViewTest</code> clicks buttons, submits forms, tests auth denial, and verifies PubSub multi-tab sync in <strong>0.4 seconds</strong> without booting a browser.</li>
                 <li><strong>Real database muscle:</strong> Ecto migrations, <code>Ecto.Multi</code> atomic rollbacks, <code>optimistic_lock</code>, and ordered <code>SELECT ... FOR UPDATE</code> locks survived real multi-connection <code>Task.async</code> deadlock tests.</li>
                 <li><strong>Minimal JS footprint:</strong> Baseline used 0 lines of custom JS; C7 added just 45 lines of vanilla JS for focus trapping (<code>+1.4 KB</code>).</li>
@@ -673,9 +673,9 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
-                <li><strong>Fastest baseline (9.8 min) &amp; only 2 evolution repair loops:</strong> Zero build pipeline meant instant edit-and-test cycles.</li>
+                <li><strong>Fastest baseline (9.8 min) &amp; only 2 follow-up repair loops:</strong> Zero build pipeline meant instant edit-and-test cycles.</li>
                 <li><strong>Effortless additive schema evolution:</strong> Instead of altering old records in C1, C5, and C6, Prolog simply added new persisted predicates (<code>task_due_date_fact/2</code>, <code>project_owner_fact/2</code>, <code>entity_version_fact/3</code>). Pre-C1 journals replayed cleanly with zero migration script.</li>
                 <li><strong>The real ceiling:</strong> SWI-Prolog&rsquo;s built-in <code>library(persistency)</code> journals one fact at a time &mdash; it has no crash-safe WAL rollback on abrupt <code>SIGKILL</code> or multi-process locking, so we had to wrap mutations in an explicit <code>pulse_db</code> mutex and be honest about single-process limits.</li>
               </ul>
@@ -774,7 +774,7 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
                 <li><strong>Shockingly clean baseline (1 repair loop):</strong> Because data invariants, foreign keys, cascades, and transactions all live in PostgreSQL natively, C1&ndash;C5 had <strong>zero repair loops</strong>.</li>
                 <li><strong>Zero-drift transactions:</strong> Every PostgREST RPC executes inside a single PostgreSQL transaction &mdash; so updating a task and rendering its updated OOB dashboard view happen atomically on the exact same snapshot.</li>
@@ -872,7 +872,7 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
                 <li><strong>Zero baseline repair loops:</strong> Gleam&rsquo;s clean, small syntax and strict type checker let the agent build a working compiler + generator + web app with <strong>0 compiler or test loops</strong>.</li>
                 <li><strong>The C2 magic moment:</strong> Adding <code>blocked</code> was a 1-word edit in <code>app.pulse</code>; running codegen updated SQL, domain, and repo with <strong>zero manual edits to any view file</strong>. In C5, adding a <code>server_managed</code> keyword to the DSL automatically kept <code>owner</code> out of generated client forms!</li>
@@ -930,13 +930,13 @@
         <article class="dossier" id="paradigm-lamdera" style="--p-color:var(--c-lamdera)">
           <div class="dossier-head">
             <div>
-              <div class="dossier-tag">Experiment 01 &middot; Pure Functional Full-Stack &middot; #3 Fastest Evolution</div>
+              <div class="dossier-tag">Experiment 01 &middot; Pure Functional Full-Stack &middot; #3 Fastest Maintenance</div>
               <h3>Lamdera / Elm: One Typed Universe, Zero Glue</h3>
               <p class="dossier-tagline">&ldquo;What if frontend, backend, network wire, and database were all just Elm types?&rdquo;</p>
             </div>
             <div class="stat-strip">
               <div class="stat-chip"><span class="k">Total Time</span><span class="v">~45.5 min</span></div>
-              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">16.5 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Changes</span><span class="v">16.5 min</span></div>
               <div class="stat-chip"><span class="k">Loops</span><span class="v">9 + 4</span></div>
               <div class="stat-chip"><span class="k">JS Ports</span><span class="v">0 lines</span></div>
             </div>
@@ -968,9 +968,9 @@
                 </svg>
               </div>
 
-              <h4>What happened under evolution</h4>
+              <h4>What happened under change</h4>
               <ul>
-                <li><strong>Nearly tied Phoenix on evolution (16.5 min, 4 loops!):</strong> Once the baseline harness was up, the Elm compiler acted like a laser-guided checklist. C2 (<code>blocked</code>) took 54s; C4 (<code>dashboard</code>) took 52s; C5 (<code>auth</code>) took 2.2m &mdash; all with <strong>0 repair loops</strong>.</li>
+                <li><strong>Nearly tied Phoenix on maintenance (16.5 min, 4 loops!):</strong> Once the baseline harness was up, the Elm compiler acted like a laser-guided checklist. C2 (<code>blocked</code>) took 54s; C4 (<code>dashboard</code>) took 52s; C5 (<code>auth</code>) took 2.2m &mdash; all with <strong>0 repair loops</strong>.</li>
                 <li><strong>Compiled migrations:</strong> Instead of fragile SQL scripts, schema changes are pure Elm functions (<code>V1BackendModel -&gt; V2BackendModel</code>) &mdash; if you forget to migrate a field, the code refuses to compile.</li>
                 <li><strong>The catches:</strong> Baseline setup was painful (~29m, 9 loops with Codex, mostly fighting headless Chromium/Playwright on Ubuntu 26.04), production hosted Evergreen verification requires Lamdera&rsquo;s cloud remote, and an in-memory backend model doesn&rsquo;t fit billion-row analytics workloads.</li>
               </ul>
@@ -1030,7 +1030,7 @@
             </div>
             <div class="stat-strip">
               <div class="stat-chip"><span class="k">Total Time</span><span class="v">67.7 min</span></div>
-              <div class="stat-chip"><span class="k">C1&ndash;C7 Evo</span><span class="v">41.8 min</span></div>
+              <div class="stat-chip"><span class="k">C1&ndash;C7 Changes</span><span class="v">41.8 min</span></div>
               <div class="stat-chip"><span class="k">Loops</span><span class="v">3 + 8</span></div>
               <div class="stat-chip"><span class="k">JS Bundle</span><span class="v">230 KB gz</span></div>
             </div>
@@ -1177,8 +1177,8 @@
             <thead>
               <tr>
                 <th>Stack</th>
-                <th>Total Time<br><span style="font-weight:400">(Base + Evo)</span></th>
-                <th>Repair Loops<br><span style="font-weight:400">(Base + Evo)</span></th>
+                <th>Total Time<br><span style="font-weight:400">(Base + C1&ndash;C7)</span></th>
+                <th>Repair Loops<br><span style="font-weight:400">(Base + C1&ndash;C7)</span></th>
                 <th>Sync Seams</th>
                 <th>UI Test Speed</th>
                 <th>Client JS / Best Fit</th>
@@ -1191,7 +1191,7 @@
                 <td><strong>10</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">2 + 8 (17&ndash;22 files)</span></td>
                 <td><strong>High (5 layers)</strong><br>Python &harr; JSON &harr; TS</td>
                 <td><code>0.6s</code> pytest + <code>5s</code> E2E</td>
-                <td><code>77 KB</code> gz &middot; Fastest greenfield speed; pays seam tax on evolution.</td>
+                <td><code>77 KB</code> gz &middot; Fastest greenfield speed; pays seam tax on day-2 changes.</td>
               </tr>
               <tr class="highlight-row">
                 <td><strong>Phoenix LiveView + PG</strong><br><span style="font-size:0.8rem;color:var(--c-phoenix)">Best Overall Balance &middot; Tied Fewest Repairs</span></td>
@@ -1234,7 +1234,7 @@
                 <td><code>~1.3 KB</code> JS &middot; Pays off across 10&ndash;50 entities; heavy upfront compiler cost.</td>
               </tr>
               <tr>
-                <td><strong>Lamdera / Elm</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">#3 Fastest Evolution</span></td>
+                <td><strong>Lamdera / Elm</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">#3 Fastest Maintenance</span></td>
                 <td><strong>~45.5m</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">~29m + 16.5m</span></td>
                 <td><strong>13</strong><br><span style="font-size:0.8rem;color:var(--ink-muted)">9 + 4</span></td>
                 <td><strong>Zero</strong><br>Single typed universe</td>

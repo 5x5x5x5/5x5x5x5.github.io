@@ -255,10 +255,10 @@ pre code {
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 6.2vw, 4.4rem);
-  line-height: 1.03;
-  letter-spacing: -0.025em;
-  max-width: 19ch;
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+  line-height: 1.07;
+  letter-spacing: -0.022em;
+  max-width: 24ch;
 }
 
 .hero .lead {

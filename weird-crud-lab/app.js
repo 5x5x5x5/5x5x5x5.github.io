@@ -33,7 +33,7 @@
           evo: p.evoMin,
           total: +(p.baselineMin + p.evoMin).toFixed(1),
           label: `${(p.baselineMin + p.evoMin).toFixed(1)} min`,
-          title: `Baseline ${p.baselineMin}m + Evolution ${p.evoMin}m`
+          title: `Baseline ${p.baselineMin}m + Maintenance ${p.evoMin}m`
         };
       }
       if (metric === "evo") {
@@ -43,7 +43,7 @@
           evo: p.evoMin,
           total: p.evoMin,
           label: `${p.evoMin.toFixed(1)} min`,
-          title: `C1–C7 Evolution: ${p.evoMin}m`
+          title: `C1–C7 Maintenance: ${p.evoMin}m`
         };
       }
       if (metric === "base") {
@@ -62,7 +62,7 @@
         evo: p.evoLoops,
         total: p.baseLoops + p.evoLoops,
         label: `${p.baseLoops + p.evoLoops} loops`,
-        title: `${p.baseLoops} baseline + ${p.evoLoops} evolution repair loops`
+        title: `${p.baseLoops} baseline + ${p.evoLoops} maintenance repair loops`
       };
     });
 
@@ -93,12 +93,11 @@
       if (metric === "loops") {
         chartLegend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch-solid"></span> Baseline repair loops (B01–B10)</span>
-          <span class="legend-item"><span class="legend-swatch-stripe"></span> Evolution repair loops (C1–C7)</span>
-          <span class="legend-item" style="margin-left:auto">Lower is better · Click any row to jump to its walkthrough</span>
+          <span class="legend-item"><span class="legend-swatch-stripe"></span> Maintenance repair loops (C1–C7)</span>
         `;
       } else if (metric === "evo") {
         chartLegend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch-stripe"></span> Evolution wall time across all 7 challenges (C1–C7)</span>
+          <span class="legend-item"><span class="legend-swatch-stripe"></span> Day-2 maintenance wall time across all 7 challenges (C1–C7)</span>
           <span class="legend-item" style="margin-left:auto">Sorted fastest to slowest · Click any row for walkthrough</span>
         `;
       } else if (metric === "base") {
@@ -109,7 +108,7 @@
       } else {
         chartLegend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch-solid"></span> Baseline (B01–B10)</span>
-          <span class="legend-item"><span class="legend-swatch-stripe"></span> Evolution (C1–C7)</span>
+          <span class="legend-item"><span class="legend-swatch-stripe"></span> Maintenance (C1–C7)</span>
           <span class="legend-item" style="margin-left:auto">Sorted fastest to slowest · Click any row to jump to its walkthrough</span>
         `;
       }
