@@ -1,11 +1,38 @@
-/* Empirical dataset from the Weird CRUD Lab experiment (Project Pulse: B01-B10 + C1-C7) */
+/* Empirical dataset from the Weird CRUD Lab experiment (Project Pulse: B01-B10 + C1-C7 across 6 weird paradigms + 2 mainstream controls) */
 
 window.WEIRD_CRUD_DATA = {
   paradigms: [
     {
-      id: "phoenix",
+      id: "fastapi",
       rank: 1,
+      num: "07",
+      isControl: true,
+      controlLabel: "Control A",
+      name: "FastAPI + React/TS",
+      short: "FastAPI + React",
+      lang: "Python + TypeScript SPA + PostgreSQL",
+      color: "#0f766e",
+      baselineMin: 9.7,
+      evoMin: 14.2,
+      baseLoops: 2,
+      evoLoops: 8,
+      tests: "24 pytest + tsc/Vite + 2 Playwright E2E",
+      headCommit: "e4468a7",
+      challenges: {
+        C1: { min: 3.7, loops: 2, note: "Alembic 0002 migration + strict ISO YYYY-MM-DD validation across 17 files / 7 layers; 5 live pre-existing tasks survived with due_date = NULL." },
+        C2: { min: 0.9, loops: 0, note: "55s, 0 loops, 10 files touched. Alembic 0003 widened PG CHECK in-place; shared TASK_STATUSES constants eliminated hardcoded React filter options." },
+        C3: { min: 1.3, loops: 1, note: "POST /api/projects/{id}/duplicate atomic single-tx clone (0/1/12 tasks + injected mid-copy rollback proof); 7 files touched." },
+        C4: { min: 1.3, loops: 1, note: "GET /api/dashboard SQL LEFT JOIN + GROUP BY; required manually wiring fetchDashboard() into all 7 React mutation handlers in App.tsx (11 files)." },
+        C5: { min: 2.7, loops: 2, note: "22 files touched! Alembic 0004 added projects.owner + demo_sessions + HttpOnly cookie; cross-owner REST requests denied with 403/401." },
+        C6: { min: 2.9, loops: 2, note: "19 files touched. Hit Alembic's default VARCHAR(32) rev-ID limit on first try (rolled back cleanly). Added version locks, idempotency_keys, sorted FOR UPDATE locks; verified with live multi-threaded uvicorn HTTP storms." },
+        C7: { min: 1.6, loops: 0, note: "Skip link, aria-live alerts, Escape + focus restoration, 375px zero overflow + >=44px touch targets. Vite JS bundle: 77.0 KB gzip (+3.0 KB vs baseline)." }
+      }
+    },
+    {
+      id: "phoenix",
+      rank: 2,
       num: "03",
+      isControl: false,
       name: "Phoenix LiveView",
       short: "Phoenix",
       lang: "Elixir + PostgreSQL",
@@ -27,9 +54,36 @@ window.WEIRD_CRUD_DATA = {
       }
     },
     {
+      id: "nextjs",
+      rank: 3,
+      num: "08",
+      isControl: true,
+      controlLabel: "Control B",
+      name: "Next.js + Drizzle",
+      short: "Next.js + Drizzle",
+      lang: "TypeScript App Router + Server Actions + PG",
+      color: "#2c3447",
+      baselineMin: 10.2,
+      evoMin: 21.2,
+      baseLoops: 0,
+      evoLoops: 4,
+      tests: "27 Vitest + tsc/next build + 14 Playwright E2E",
+      headCommit: "139925d",
+      challenges: {
+        C1: { min: 4.5, loops: 1, note: "Drizzle SQL migration 0001 + Zod strict ISO date check across 15 files; 6 live tasks preserved with due_date = NULL across migrate & PG restart." },
+        C2: { min: 1.5, loops: 0, note: "Extracted pure-TS src/lib/constants.ts (0 server imports) so Drizzle, Zod, and all client dropdowns share one source of truth (13 files, 0 loops)." },
+        C3: { min: 2.7, loops: 1, note: "Atomic duplicateProjectAction inside db.transaction(...); proved rollback atomicity with a live PG BEFORE INSERT trigger leaving 0 partial rows (7 files)." },
+        C4: { min: 1.4, loops: 1, note: "Zero-JS Server Component ProjectDashboard backed by SQL LEFT JOIN + GROUP BY, auto-refreshed via revalidatePath('/') on every mutation (8 files)." },
+        C5: { min: 5.1, loops: 1, note: "Drizzle migration 0003 added projects.owner + SHA-256 hashed demo_sessions + HttpOnly cookie via Next.js cookies(); 19 files touched." },
+        C6: { min: 3.6, loops: 0, note: "0 loops across 17 files! Added version optimistic locks, idempotency_keys, pg_advisory_xact_lock, and globally sorted FOR UPDATE locks verified under 12x Promise.all storms." },
+        C7: { min: 2.4, loops: 0, note: "Skip link, Escape + focus restoration, ARIA alerts, 375px zero overflow + >=44px targets. .next/static grew only +2.1% (+12.7 KiB; 609 KB total JS chunks)." }
+      }
+    },
+    {
       id: "prolog",
-      rank: 2,
+      rank: 4,
       num: "04",
+      isControl: false,
       name: "SWI-Prolog + htmx",
       short: "SWI-Prolog",
       lang: "Prolog + HTML fragments",
@@ -52,8 +106,9 @@ window.WEIRD_CRUD_DATA = {
     },
     {
       id: "postgrest",
-      rank: 3,
+      rank: 5,
       num: "05",
+      isControl: false,
       name: "Postgres + PostgREST + htmx",
       short: "PostgREST",
       lang: "SQL-only + htmx",
@@ -76,8 +131,9 @@ window.WEIRD_CRUD_DATA = {
     },
     {
       id: "gleam",
-      rank: 4,
+      rank: 6,
       num: "06",
+      isControl: false,
       name: "Gleam DSL Generator",
       short: "Gleam DSL",
       lang: "Gleam + Custom DSL + SQLite",
@@ -100,8 +156,9 @@ window.WEIRD_CRUD_DATA = {
     },
     {
       id: "lamdera",
-      rank: 5,
+      rank: 7,
       num: "01",
+      isControl: false,
       name: "Lamdera / Elm",
       short: "Lamdera / Elm",
       lang: "Elm full-stack (Codex base, agy C1–C7)",
@@ -124,8 +181,9 @@ window.WEIRD_CRUD_DATA = {
     },
     {
       id: "electric",
-      rank: 6,
+      rank: 8,
       num: "02",
+      isControl: false,
       name: "Electric Clojure v3",
       short: "Electric v3",
       lang: "Clojure / ClojureScript + SQLite",
@@ -163,6 +221,33 @@ window.WEIRD_CRUD_DATA = {
       title: "Challenge C2 — Adding a New Task Status ('blocked')",
       subtitle: "How does a 1-word domain change ripple across database constraints, backend validators, and UI dropdowns?",
       items: {
+        fastapi: {
+          metric: "0.9 min · 0 loops · 10 files",
+          summary: "Requires hand-synchronizing TWO languages: Python StrEnum + Alembic PG CHECK + SQLAlchemy on the backend, plus a mirrored TypeScript union & label record on the frontend.",
+          file: "backend/schemas.py + frontend/src/types/index.ts",
+          code: `# Python (backend/schemas.py)
+class TaskStatus(StrEnum):
+    todo = "todo"
+    doing = "doing"
+    blocked = "blocked"
+    done = "done"
+
+// Mirrored TypeScript (frontend/src/types/index.ts)
+export type TaskStatus = "todo" | "doing" | "blocked" | "done";
+export const TASK_STATUSES = ["todo", "doing", "blocked", "done"] as const;`
+        },
+        nextjs: {
+          metric: "1.5 min · 0 loops · 13 files",
+          summary: "Single TypeScript constant (src/lib/constants.ts) imported by Drizzle schema, Zod validator, and React dropdowns — plus Drizzle SQL migration 0002 to widen PG CHECK.",
+          file: "src/db/schema.ts (imports src/lib/constants.ts)",
+          code: `import { TASK_STATUSES } from "../lib/constants";
+
+export const tasks = pgTable("tasks", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  status: text("status", { enum: TASK_STATUSES })
+    .notNull().default("todo"),
+});`
+        },
         phoenix: {
           metric: "0.8 min · 0 loops",
           summary: "Add :blocked to one @statuses module attribute, run one Ecto migration to widen the Postgres CHECK constraint, and every LiveView dropdown updates automatically from Task.status_options/0.",
@@ -171,7 +256,6 @@ window.WEIRD_CRUD_DATA = {
 
 schema "tasks" do
   field :status, Ecto.Enum, values: @statuses, default: :todo
-  # ...
 end
 
 def status_options do
@@ -240,6 +324,27 @@ task_counts_as_done(done).  % blocked excluded cleanly`
       title: "Challenge C4 — Derived Project Dashboard",
       subtitle: "Computing total, done, blocked, and percent complete per project — and keeping it fresh after moves and deletes.",
       items: {
+        fastapi: {
+          metric: "1.3 min · 1 loop · 11 files",
+          summary: "Classic split-stack cache tax: FastAPI serves GET /api/dashboard, and the React client must manually remember to call fetchDashboard() inside all 7 mutation handlers in App.tsx.",
+          file: "frontend/src/App.tsx",
+          code: `const fetchDashboard = useCallback(async () => {
+  const summary = await getDashboard();
+  setDashboard(summary);
+  return summary;
+}, []);
+
+// Must manually coordinate parallel refetches after mutations:
+await Promise.all([fetchProjects(selectedId), fetchDashboard()]);`
+        },
+        nextjs: {
+          metric: "1.4 min · 1 loop · 8 files",
+          summary: "Zero client JS needed for the dashboard! A Server Component queries Drizzle directly, and revalidatePath('/') in Server Actions keeps it automatically synced.",
+          file: "src/app/actions.ts",
+          code: `// Every mutating Server Action triggers a fresh Server Component render:
+revalidatePath("/");
+return { ok: true, data: updated };`
+        },
         phoenix: {
           metric: "1.1 min · 0 loops",
           summary: "One SQL LEFT OUTER JOIN + GROUP BY query feeds both sidebar and dashboard, and Phoenix.PubSub broadcasts every mutation to all open browser tabs.",
@@ -318,6 +423,29 @@ dashboard snap =
       title: "Challenge C5 — Server-Authoritative Authorization (alice vs bob)",
       subtitle: "Preventing a crafted client request from reading, editing, moving, or deleting another owner's records.",
       items: {
+        fastapi: {
+          metric: "2.7 min · 2 loops · 22 files",
+          summary: "FastAPI dependency resolves HttpOnly session cookie against PostgreSQL demo_sessions and rejects cross-owner REST calls with 403/401 — touching 22 files across Python + React.",
+          file: "backend/schemas.py + backend/routers/",
+          code: `class SessionSelect(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    username: DemoUser
+
+# Every /api/projects & /api/tasks handler depends on
+# require_demo_user(cookie) and scopes SQL WHERE owner = user.`
+        },
+        nextjs: {
+          metric: "5.1 min · 1 loop · 19 files",
+          summary: "Server Actions verify SHA-256 hashed opaque HttpOnly cookies via Next.js cookies() against PostgreSQL demo_sessions before every mutation — never trusting client owner args.",
+          file: "src/app/actions.ts",
+          code: `async function requireDemoAccount(): Promise<
+  { ok: true; account: DemoAccount } | { ok: false; error: string }
+> {
+  const account = await getActiveDemoAccount(getDb());
+  if (!account) return { ok: false, error: UNAUTHENTICATED_ERROR };
+  return { ok: true, account };
+}`
+        },
         prolog: {
           metric: "4.1 min · 1 loop",
           summary: "Authorization becomes three readable logical axioms — and moving a task requires owning BOTH the source task's project and the target project.",
@@ -392,6 +520,21 @@ end`
       title: "Challenge C1 — Schema Evolution Without Wiping User Data",
       subtitle: "Adding optional due_date to tasks when an existing database already holds live user projects.",
       items: {
+        fastapi: {
+          metric: "3.7 min · 2 loops · 17 files",
+          summary: "Alembic 0002 adds nullable PG date column, then ripples manually across SQLAlchemy model, Pydantic schemas, FastAPI query params, TS types, API client, and 4 React components.",
+          file: "alembic/versions/0002_add_task_due_date.py",
+          code: `def upgrade() -> None:
+    op.add_column("tasks", sa.Column("due_date", sa.Date(), nullable=True))
+    op.create_index("ix_tasks_due_date", "tasks", ["due_date"])`
+        },
+        nextjs: {
+          metric: "4.5 min · 1 loop · 15 files",
+          summary: "Drizzle SQL migration 0001 adds nullable PG date column; shared TS types propagate from Drizzle schema into Server Components and client forms (15 files).",
+          file: "drizzle/0001_add_task_due_date.sql",
+          code: `ALTER TABLE "tasks" ADD COLUMN "due_date" date;
+CREATE INDEX "tasks_due_date_idx" ON "tasks" USING btree ("due_date");`
+        },
         lamdera: {
           metric: "4.0 min · 0 loops",
           summary: "Lamdera's Evergreen pattern models schema migration as a pure typed function V1BackendModel -> V2BackendModel — if you forget to map a field, it won't compile.",

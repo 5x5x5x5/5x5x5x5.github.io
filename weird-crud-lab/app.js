@@ -77,7 +77,7 @@
           <div class="bar-row" role="button" tabindex="0" data-jump="paradigm-${p.id}" title="${esc(title)} — click to read walkthrough">
             <div class="bar-label">
               <span class="swatch" style="background:${p.color}"></span>
-              <span>${esc(p.name)}</span>
+              <span>${esc(p.name)}${p.isControl ? `<span class="control-tag">${esc(p.controlLabel)}</span>` : ""}</span>
             </div>
             <div class="bar-track" aria-hidden="true">
               ${base > 0 ? `<div class="bar-seg-base" style="width:${basePct.toFixed(2)}%;background:${p.color}"></div>` : ""}
@@ -170,7 +170,7 @@
   }
 
   if (heatmapBody) {
-    const order = ["phoenix", "lamdera", "prolog", "postgrest", "gleam", "electric"];
+    const order = ["fastapi", "phoenix", "nextjs", "lamdera", "prolog", "postgrest", "gleam", "electric"];
     heatmapBody.innerHTML = order
       .map((id) => {
         const p = DATA.paradigms.find((x) => x.id === id);
@@ -190,7 +190,7 @@
         return `
           <tr>
             <th scope="row" class="row-head">
-              <span class="swatch" style="background:${p.color};display:inline-block;vertical-align:middle;margin-right:0.45rem"></span>${esc(p.name)}
+              <span class="swatch" style="background:${p.color};display:inline-block;vertical-align:middle;margin-right:0.45rem"></span>${esc(p.name)}${p.isControl ? `<span class="control-tag">${esc(p.controlLabel)}</span>` : ""}
             </th>
             ${cells}
           </tr>
@@ -202,7 +202,7 @@
       btn.addEventListener("click", () => showCellDetail(btn.dataset.p, btn.dataset.c));
     });
 
-    showCellDetail("phoenix", "C2");
+    showCellDetail("fastapi", "C5");
   }
 
   /* -------------------------------------------------------------

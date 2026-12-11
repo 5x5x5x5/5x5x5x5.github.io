@@ -29,6 +29,8 @@
   --c-prolog: #3b4699;
   --c-postgrest: #1a5d8a;
   --c-gleam: #8b2c68;
+  --c-fastapi: #0f766e;
+  --c-nextjs: #2c3447;
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -583,13 +585,28 @@ section.band > .sub {
 
 .bar-row {
   display: grid;
-  grid-template-columns: 185px 1fr 120px;
+  grid-template-columns: 235px 1fr 120px;
   align-items: center;
   gap: 0.9rem;
   padding: 0.45rem 0.5rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background 0.15s;
+}
+
+.control-tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.08rem 0.35rem;
+  margin-left: 0.25rem;
+  vertical-align: middle;
 }
 
 .bar-row:hover {
