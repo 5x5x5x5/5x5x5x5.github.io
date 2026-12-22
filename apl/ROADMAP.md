@@ -14,6 +14,13 @@ one-argument `↑` and `⊃`, negative bases (`¯2*2`), number display
 unclosed quotes. Run button no longer covers code on phones, voice survives a
 quick stop and restart, Run results are announced to screen readers, the dock
 is a labelled region, the embedded font covers `∞ ⍝ λ …`.
+Shipped (v4): a sibling page, "APL, off the chain" (`../apl-off-the-chain/`),
+which types the same tutorial by whole-body pose. It is built from this page:
+its build script copies the engine, the typeface, the tutorial text and the
+regions of script marked `@share:` … `@end:` from `index.html`, so fix those
+here and rebuild there. Two more engine fixes came out of it: a function used
+without its left argument (`∧5`) and an operator with no function to work on
+(`/5`, `2¨3`) are plain syntax errors instead of internal ones.
 
 Not yet built, roughly in priority order, with who each one is for:
 
@@ -48,7 +55,8 @@ Not yet built, roughly in priority order, with who each one is for:
    rho have not been collected from a real recogniser.
 8. **Keep the checks.** The review ran about a dozen Playwright scripts and a
    comparison against TryAPL; they are not in the repository. Commit them as a
-   small suite if the page keeps changing.
+   small suite if the page keeps changing. (The sibling page keeps its own in
+   `../apl-off-the-chain/tools/`.)
 
 Engine differences from Dyalog that were left alone: `0÷0` is an error here
 (Dyalog gives 1); `x+←1` and unparenthesised `a b←1 2` are not supported; only

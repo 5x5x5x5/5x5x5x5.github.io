@@ -546,7 +546,9 @@ symbol means. The round keys in the dock (⌨ symbols) insert these too. Single 
 Dyalog where a beginner would notice: counting from 1, <code>↑</code> and <code>⊃</code>, indexing a list,
 number display. Type: <a href="https://dzaima.github.io/BQN386/">BQN386</a> (dzaima's extension of Adrian
 Smith's APL385). Keep going at <a href="https://tryapl.org">TryAPL</a>, the
-<a href="https://aplwiki.com">APL Wiki</a>, and Bernard Legrand's <em>Mastering Dyalog APL</em>.</p>
+<a href="https://aplwiki.com">APL Wiki</a>, and Bernard Legrand's <em>Mastering Dyalog APL</em>.
+Rather move than talk? <a href="../apl-off-the-chain/">APL, off the chain</a> is this tutorial typed
+with your whole body.</p>
 <p>Claude mode calls the Anthropic API directly from your browser; the key is stored only in this
 browser's local storage. Don't embed a shared key if you host this page publicly.</p>
 </footer>
@@ -1753,7 +1755,10 @@ window.APL = (function () {
         }
         return r;
       }
-    } : nonceError;
+    } : function() {
+      /* page patch: ∧5 or =5 used to fail inside the engine with an assertion about its own error message */
+      return syntaxError('The function requires a left argument');
+    };
     pervadeDyadic = dyad ? function(x, y) {
       var axis, r, tx, ty, xi, yi, _i, _ref1;
       tx = x instanceof APLArray ? (x.isSingleton() ? 1 : 2) : 0;
@@ -1801,7 +1806,9 @@ window.APL = (function () {
             throw Error("\"else assert 0\" at src/vocabulary/vhelpers.coffee:40");
           }
       }
-    } : nonceError;
+    } : function() {
+      return syntaxError('The function does not take a left argument');      /* page patch, as above */
+    };
     return function(omega, alpha) {
       if (!(omega instanceof APLArray)) {
         throw Error("\"assert ⍵ instanceof APLArray\" at src/vocabulary/vhelpers.coffee:44");
@@ -5006,6 +5013,12 @@ window.APL = (function () {
                 i++;
               }
             }
+            /* page patch: an operator with nothing on its left to work on, as in /5, is a syntax
+               error. It used to surface as an INTERNAL ERROR from deep inside the engine. (An operator
+               between two arrays is left alone: 1 0 1/4 5 6 is compress.) */
+            if (h.length > 1 && h[0] === ADVERB) {
+              err(a[0], 'An operator needs a function to work on');
+            }
             if (h.length === 2 && h[0] !== NOUN && h[1] !== NOUN) {
               a = [['H'].concat(a)];
               h = [VERB];
@@ -5474,6 +5487,7 @@ var store = {
   set: function (k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 };
 
+/* @share:vocab (../apl-off-the-chain/tools/build.py copies this region into that page; keep the two marker lines) */
 /* ---------- vocabulary: single source of truth ---------- */
 /* g: glyph inserted/emitted · key: backtick shortcut · say: spoken phrases ·
    out: emission override for say-phrases · name/hint: for tooltips + table */
@@ -5540,6 +5554,7 @@ VOCAB.forEach(function (v) {
   if (v.g) { BYGLYPH[v.g] = v; }
   if (v.key && v.g) { PREFIX[v.key] = v.g; }
 });
+/* @end:vocab */
 var PHRASES = [];
 VOCAB.forEach(function (v) {
   (v.say || []).forEach(function (p) {
@@ -5654,6 +5669,7 @@ function glossAPL(s) {
   return parts.join(' ');
 }
 
+/* @share:engine (../apl-off-the-chain/tools/build.py copies this region into that page; keep the two marker lines) */
 /* ---------- engine ---------- */
 var ws = null, engineOK = false;
 try { ws = window.APL.ws(); engineOK = true; } catch (e) { /* engine failed to load */ }
@@ -5662,6 +5678,8 @@ var demoWs = null;
 /* shared with the worker (injected via toString) */
 function errText(e) {
   if (e && /ERROR$/.test(e.name || '')) { return String(e).split('\n')[0]; }
+  /* the engine's own complaint when an operator such as ¨ or ∘ is handed an array where it wants a function */
+  if (/assert typeof [fg] is 'function'/.test(String(e && e.message))) { return 'SYNTAX ERROR: An operator needs a function to work on'; }
   if (e instanceof RangeError || /call stack/i.test(String(e))) {
     return 'LIMIT ERROR: recursion too deep or array too large';
   }
@@ -5782,6 +5800,7 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/* @end:engine */
 /* ---------- dock behaviour ---------- */
 var mode = store.get('apl_mode') || 'names';
 
@@ -6006,6 +6025,7 @@ function stopMic() {
   if (r) { try { r.stop(); } catch (e) {} }
 }
 
+/* @share:keys (../apl-off-the-chain/tools/build.py copies this region into that page; keep the two marker lines) */
 /* ---------- backtick prefix on the APL line ---------- */
 function prefixSetup(el) {
   var pending = false;
@@ -6047,6 +6067,7 @@ function buildBar() {
     bar.appendChild(b);
   });
 }
+/* @end:keys */
 function buildTable() {
   var rows = VOCAB.map(function (v) {
     return '<tr><td class="apl">' + esc(v.out || v.g || '') + '</td><td>' + esc(v.name) + '</td>' +
@@ -6060,6 +6081,7 @@ function buildTable() {
 }
 
 /* ---------- tutorial code blocks: Run buttons ---------- */
+/* @share:deps (../apl-off-the-chain/tools/build.py copies this region into that page; keep the two marker lines) */
 /* name → [{ b: block index, src }] for every `name ← …` line in the tutorial */
 var DEFS = {};
 function findDef(name, b) {
@@ -6080,6 +6102,7 @@ async function runWithDeps(src, b, show, depth) {
   return r;
 }
 
+/* @end:deps */
 function enhanceBlocks() {
   var pres = document.querySelectorAll('#tutorial pre');
   var blocks = [];
@@ -6154,6 +6177,7 @@ function fitRunButtons() {
   });
 }
 
+/* @share:life (../apl-off-the-chain/tools/build.py copies this region into that page; keep the two marker lines) */
 /* ---------- Game of Life demo ---------- */
 var lifeTimer = null;
 function buildLifeDemo() {
@@ -6212,6 +6236,7 @@ function buildLifeDemo() {
   reset();
 }
 
+/* @end:life */
 /* ---------- wire up ---------- */
 document.addEventListener('DOMContentLoaded', function () {
   logEl = document.getElementById('log');
