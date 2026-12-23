@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- What this page may reach: nothing but the pose library (jsDelivr) and its model (Google's model
+     store), and only once the camera is turned on. The camera picture has nowhere else to go.
+     The library (MediaPipe Tasks) also tries to post usage statistics to odml.pa.googleapis.com
+     about once a minute; connect-src below refuses that, and the library then stops trying. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' blob: mediastream:; base-uri 'none'; form-action 'none'">
+<title>APL, off the chain — a beginner's tutorial you type with your whole body</title>
+<meta name="description" content="The beginner APL tutorial with a live interpreter, typed by pose: a camera reads your arms as symbols and a jump runs the line. Pose detection runs in the browser; the picture never leaves the page.">
+<link rel="canonical" href="https://danielsiegle.com/apl-off-the-chain/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://danielsiegle.com/apl-off-the-chain/">
+<meta property="og:title" content="APL, off the chain — a beginner's tutorial you type with your whole body">
+<meta property="og:description" content="Learn APL with a live interpreter on the page, and type it by pose: arms make the symbols, a jump runs the line. All the way to Conway's Game of Life in 38 moves.">
+<meta property="og:image" content="https://danielsiegle.com/images/og-apl-off-the-chain.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="APL, off the chain — stick figures striking the poses for + / ⍳ 1 0">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/*@FONT@*/
+/*@STYLE@*/
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <span class="mark">⍎</span>
+  <span>APL, off the chain</span>
+  <span class="hint">pose · strike · jump — your body is the keyboard</span>
+</header>
+
+<main>
+<div class="callout">
+This is the tutorial from <a href="../apl/">APL, out loud</a> with the microphone swapped for a camera.
+Every example still has a <b>Run</b> button. <b>Perform</b> opens a stage where you type the example
+with your body: your arms make the symbols and a jump runs the line.
+The camera picture is read in your browser and is not sent anywhere. The page's security policy lets
+it reach two hosts only, jsDelivr and Google's model store, and it does that only to download the pose
+model when you turn the camera on.
+No camera, or no room to swing your arms? The stage has a mannequin you can work by tapping the moves.
+The engine is <a href="https://github.com/ngn/apl">ngn/apl</a>, adjusted to follow Dyalog as on the
+original page; a few edge cases differ (<code>1÷0</code> gives <code>∞</code> here).
+</div>
+
+<section class="howto" aria-labelledby="howto-h">
+<h2 id="howto-h">How to type with your body</h2>
+<ol>
+<li><strong>Stand back</strong> until the camera sees you from the waist up with your arms stretched
+out. Head to toe is better: then your feet count too.</li>
+<li><strong>Hold a pose for a beat</strong> and it strikes. Right arm low, level, high, up is
+<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>. Left arm straight up is <code>5</code>.
+Both arms out level is <code>+</code>, because then you are one. The <a href="#chart">chart</a> has
+every pose, and the stage always shows you the next.</li>
+<li><strong>Lower your arms to move on.</strong> Keep them up and the next stroke lands in the same
+place: <code>1</code> then <code>0</code> is <code>10</code>, and <code>/</code> then <code>\</code>
+is <code>×</code>, the way an APL typeball struck one character over another. Hold a pose for a
+second beat and it strikes again.</li>
+<li><strong>Jump</strong> to run the line. <strong>Lean to your left</strong> to rub out.
+<strong>Duck</strong> to clear.</li>
+</ol>
+<p><button id="open-free" class="big-btn" type="button">Open the stage</button>
+&nbsp; or press <strong>Perform</strong> on any example below.</p>
+</section>
+
+<div id="tutorial"><!--@TUTORIAL@-->
+</div>
+
+<h2 id="chart">Posing &amp; typing reference</h2>
+<p>Every pose the stage reads, drawn as you see yourself on screen: your left arm is on the left.
+Arms spell the symbols. The rest of you runs the machine.</p>
+<div id="pose-chart"></div>
+
+<h3>Two strokes, one symbol</h3>
+<p>APL grew up on typewriter terminals, and several of its symbols were made by striking one
+character on top of another: <code>⌽</code> is a circle with an upright through it, <code>⍋</code>
+a triangle with one. The stage keeps the trick. Strike the first pose, and without lowering your
+arms strike the second.</p>
+<div id="over-chart" class="scroller" role="region" aria-label="two-stroke symbols" tabindex="0"></div>
+
+<h3>Running the machine</h3>
+<div class="scroller">
+<table>
+<thead><tr><th>move</th><th>does</th><th>or press</th></tr></thead>
+<tbody>
+<tr><td>jump</td><td>runs the line</td><td>Enter, or <b>Run</b></td></tr>
+<tr><td>lean to your left, arms down</td><td>rubs out the last stroke; hold the lean to keep rubbing</td><td>Backspace, or <b>Rub out</b></td></tr>
+<tr><td>duck and stay down a moment</td><td>clears the line</td><td><b>Clear</b></td></tr>
+<tr><td>lower both arms</td><td>moves on to the next number or symbol</td><td></td></tr>
+<tr><td>hold a pose for a second beat</td><td>strikes it again (<code>88</code>, <code>100</code>)</td><td></td></tr>
+<tr><td>both hands on your chest</td><td>writes a name: the one the example needs, or the last one you gave a value</td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Typing</h3>
+<p>The APL line in the dock still takes a keyboard: the backtick shortcuts, and the round keys
+under ⌨ symbols.</p>
+<div id="vocab-table" class="scroller" role="region" aria-label="typing reference table" tabindex="0"></div>
+
+<footer>
+<p>Engine: <a href="https://github.com/ngn/apl">ngn/apl</a> by Nick Nickolov, with the page patches
+from <a href="../apl/">APL, out loud</a>. Type: <a href="https://dzaima.github.io/BQN386/">BQN386</a>
+(dzaima's extension of Adrian Smith's APL385). Poses are found by the
+<a href="https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/web_js">MediaPipe Pose Landmarker</a>
+(Google, Apache 2.0), which the page downloads from jsDelivr and Google's model store when you
+turn the camera on. Keep going at <a href="https://tryapl.org">TryAPL</a> and the
+<a href="https://aplwiki.com">APL Wiki</a>.</p>
+<p>Nothing is recorded. The picture is read frame by frame in this tab and thrown away; turning the
+camera off, closing the stage or leaving the page stops it. The pose library also tries to
+send usage statistics to Google about once a minute; this page's security policy refuses that.</p>
+</footer>
+</main>
+
+<div id="dock" role="region" aria-label="APL console">
+  <div id="log"><div id="log-body" role="group" aria-label="session log" tabindex="0"></div></div>
+  <div id="sr-result" class="sr-only" aria-live="polite"></div>
+  <div id="keys"></div>
+  <div class="inner">
+    <div class="dock-row">
+      <input id="apl-input" type="text" autocomplete="off" spellcheck="false"
+        aria-label="APL expression (backtick prefix works here)" placeholder="type APL here, or open the stage and move">
+      <button id="apl-run" class="dock-btn" type="button">Run</button>
+      <button id="apl-copy" class="dock-btn ghost" type="button" aria-label="copy expression">Copy</button>
+      <button id="apl-back" class="dock-btn ghost" type="button" aria-label="delete one character">⌫</button>
+    </div>
+    <div class="dock-row dock-tabs">
+      <button id="stage-toggle" type="button">⍎ the stage</button>
+      <button id="keys-toggle" type="button" aria-expanded="false">⌨ symbols</button>
+      <button id="log-toggle" type="button" aria-expanded="false">session log</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="stage" aria-labelledby="st-title">
+  <div class="st-bar">
+    <span class="mark" aria-hidden="true">⍎</span>
+    <strong id="st-title">Freestyle</strong>
+    <span id="st-sub"></span>
+    <span class="st-bar-btns">
+      <label><span class="word">tempo</span>
+        <select id="st-tempo" aria-label="tempo: how long a pose is held before it strikes">
+          <option value="900">easy</option>
+          <option value="650" selected>steady</option>
+          <option value="450">quick</option>
+        </select>
+      </label>
+      <button id="st-cam" class="dock-btn hot" type="button">Turn on the camera</button>
+      <button id="st-close" class="dock-btn ghost" type="button">Close ✕</button>
+    </span>
+  </div>
+  <div class="st-main">
+    <div class="st-view" id="st-view">
+      <video id="cam" playsinline muted></video>
+      <canvas id="hud" role="img" aria-label="you, or the mannequin, with the pose being read"></canvas>
+      <div id="hud-glyph" aria-hidden="true"><span id="hud-g"></span></div>
+      <div id="hud-note" aria-hidden="true"></div>
+      <div id="hud-arms" aria-hidden="true"><span id="hud-l"></span><span id="hud-r"></span></div>
+      <div id="hud-flash" aria-hidden="true"></div>
+      <div id="st-msg" role="status"></div>
+    </div>
+    <div class="st-paper">
+      <div class="st-label" id="st-target-label">type this</div>
+      <div id="st-target" role="group" aria-labelledby="st-target-label"></div>
+      <div class="st-label" id="st-line-label">your line</div>
+      <div id="st-line" role="group" aria-live="polite" aria-labelledby="st-line-label"></div>
+      <div id="st-hint" role="status"></div>
+      <pre id="st-result" aria-live="polite" aria-label="result"></pre>
+      <div id="st-verdict"></div>
+      <div class="st-label" id="st-next-label">next move</div>
+      <div id="st-next" role="group" aria-labelledby="st-next-label"></div>
+      <div id="st-steps" role="group" aria-label="the whole line, move by move"></div>
+      <div class="st-btns">
+        <button id="st-run" type="button">Run <small>(jump)</small></button>
+        <button id="st-bs" type="button">Rub out <small>(lean left)</small></button>
+        <button id="st-clear" type="button">Clear <small>(duck)</small></button>
+        <button id="st-rest" class="light" type="button">Arms down</button>
+        <button id="st-watch" class="light" type="button">Watch it done</button>
+        <button id="st-skip" class="light" type="button">Next ▸</button>
+      </div>
+      <details id="st-moves">
+        <summary>Every move — tap one and the mannequin makes it</summary>
+        <div id="st-palette"></div>
+      </details>
+    </div>
+  </div>
+</dialog>
+
+<script id="apl-engine">/*@ENGINE@*/</script>
+<script>
+/*@POSES@*/
+</script>
+<script>
+/*@APP@*/
+</script>
+</body>
+</html>
