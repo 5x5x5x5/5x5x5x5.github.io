@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 3 of 9</span>
+      <span>Stop 3</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,7 +25,7 @@
 
   <section class="hero">
     <h1>M.S. Graduate Researcher (Pharmaceutical Sciences)</h1>
-    <p class="meta">North Carolina Central University (2015 Thesis + 2026 Revisit) · <code>CYP-thesis-edits</code> · Build time: ~3.5 hrs wall-clock (2026 Tiers 1–4 revisit)</p>
+    <p class="meta">North Carolina Central University (2015 Thesis + 2026 Revisit) · <code>CYP-thesis-edits</code></p>
     <p class="lead">Early ADMET screening must predict cytochrome P450 (CYP) drug-metabolism inhibition across 5 isozymes (1A2, 2C9, 2C19, 2D6, 3A4) without relying on expensive proprietary descriptor suites.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/CYP-thesis-edits" rel="noopener">Code on GitHub</a>
@@ -36,8 +36,8 @@
     <h2>What the machine does, and what stays human</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>CYP-thesis-edits</code></h3>
-        <ul><li>Zero-leakage 5-fold CV and multi-task firewall across 16,725 PubChem AID1851 compounds on exact 2015 held-out splits.</li><li>30+ models spanning GBDTs, Tanimoto/Hybrid kernel SVMs, 5-head Multi-Task ResMLPs, GINE GNNs, ChemBERTa-77M, MoLFormer-XL, and 3D ETKDGv3 conformers.</li><li>Targeted all-atom Boltz-2 Protein–Heme–Ligand co-folding on the 100 hardest CYP 1A2 compounds.</li></ul>
+        <h3>What the software does</h3>
+        <ul><li>Compare models on the original 2015 held-out splits from 16,725 PubChem AID1851 compounds.</li><li>30+ models spanning GBDTs, Tanimoto/Hybrid kernel SVMs, 5-head Multi-Task ResMLPs, GINE GNNs, ChemBERTa-77M, MoLFormer-XL, and 3D ETKDGv3 conformers.</li><li>Use Boltz-2 to examine 100 high-uncertainty CYP 1A2 compounds.</li></ul>
       </div>
       <div>
         <h3>Stays human</h3>
@@ -49,13 +49,13 @@
   <section class="band">
     <h2>Results</h2>
     <table class="scorecard">
-      <tbody><tr><th scope="row">2015 Baseline (MOE SVM)</th><td>Mean Test ROC-AUC 0.8416 · Accuracy 76.40% · Brier 0.1601</td></tr><tr><th scope="row">2026 Tier 4 Open-Source (0 MOE)</th><td>Mean Test ROC-AUC 0.8777 · Accuracy 80.47% (beats MOE-only p ≤ 0.0033 on 5/5 isozymes)</td></tr><tr><th scope="row">2026 Tier 5 All-Modal Stack</th><td>Mean Test ROC-AUC 0.8810 · Accuracy 80.98% · Brier 0.1376</td></tr><tr><th scope="row">Boltz-2 Hard Novel Scaffolds (1A2)</th><td>ROC-AUC 0.6144 → 0.7104 (+0.0960) via zero-fit rank fusion with ligand_ipTM &amp; Fe distance</td></tr></tbody>
-    </table>
+      <tbody><tr><th scope="row">2015 Baseline (MOE SVM)</th><td>Mean Test ROC-AUC 0.8416 · Accuracy 76.40% · Brier 0.1601</td></tr><tr><th scope="row">2026 Tier 4 Open-Source (0 MOE)</th><td>Mean Test ROC-AUC 0.8777 · Accuracy 80.47% (beats MOE-only p ≤ 0.0033 on 5/5 isozymes)</td></tr><tr><th scope="row">2026 Tier 5 open source</th><td>Mean test ROC-AUC 0.8799 without proprietary MOE descriptors.</td></tr><tr><th scope="row">Boltz-2 stress test</th><td>Of 100 selected high-uncertainty CYP 1A2 compounds, 50 had novel scaffolds. On that subset, adding structural information raised ROC-AUC from 0.6144 to 0.7104 (+0.096).</td></tr></tbody>
+    </table><figure class="shot"><a href="../assets/cyp/fig8_tier5_and_boltz2.png"><img src="../assets/cyp/fig8_tier5_and_boltz2.png" width="4080" height="1560" alt="Two bar charts. Panel A: mean held-out test ROC-AUC across five isozymes for eight model tiers, from the 2015 baseline to the 2026 stacks. Panel B: ROC-AUC for four methods on 100 selected CYP 1A2 compounds, split into 50 novel-scaffold and 50 seen-scaffold compounds." loading="lazy"></a><figcaption>Panel A shows mean held-out test ROC-AUC across five isozymes for each model tier. It includes both 0.8799 for the open-source Tier 5 stack, which is the result this page reports, and 0.8810 for the all-modal stack that also uses licensed MOE descriptors. Panel B covers 100 selected high-uncertainty CYP 1A2 compounds. On the 50 with novel scaffolds, adding Boltz-2 structural information raised ROC-AUC from 0.614 to 0.710 (+0.096).</figcaption></figure>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>2D QSAR degrades sharply on unseen Bemis–Murcko scaffolds (AUC ~0.61–0.65 on the hardest slice).</li><li>Boltz-2 co-folding (~30s–4min/complex) is too slow to train on 52k pairs, limiting it to surgical deployment on hard/novel test compounds.</li><li>Binarizing ActivityScore ≥ 40 discards potency gradation unless paired with continuous regression heads (addressed in Tier 5).</li></ul>
+    <ul class="limits"><li>2D QSAR degrades sharply on unseen Bemis–Murcko scaffolds (AUC ~0.61–0.65 on the hardest slice).</li><li>The cost of co-folding limits this structural analysis to a selected subset.</li><li>Binarizing ActivityScore ≥ 40 discards potency gradation unless paired with continuous regression heads (addressed in Tier 5).</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
@@ -64,7 +64,7 @@
   </nav>
 
   <footer>
-    <span>Field report · Stop 3 of 9 · Skills: life-sciences, measurement, post-training</span>
+    <span>Field report · Stop 3 · Skills: life-sciences, measurement</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>

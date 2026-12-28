@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 2 of 9</span>
+      <span>Stop 2</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,7 +25,7 @@
 
   <section class="hero">
     <h1>Manufacturing Associate / Associate Scientist</h1>
-    <p class="meta">Biogen (Biomanufacturing) · <code>batchlens</code> · Build time: Iterative (97 commits / 42 PRs)</p>
+    <p class="meta">Biogen (Biomanufacturing) · <code>batchlens</code></p>
     <p class="lead">When a 2,000 L monoclonal antibody batch yields less recoverable drug substance than comparable batches, the clues sit scattered across batch phases, online bioreactor signals, offline assays, and purification pool records.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/batchlens" rel="noopener">Code on GitHub</a>
@@ -36,8 +36,8 @@
     <h2>What the machine does, and what stays human</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>batchlens</code></h3>
-        <ul><li>Join upstream culture signals (VCD, IVCD, specific productivity, harvest titer) with downstream purification steps (Protein A through UF/DF).</li><li>Quantify exactly where a batch diverged from the reference batch and what that divergence cost in grams.</li><li>Detect incomplete/invalid batch records (<code>BL-0005</code>) and refuse to fabricate a yield number.</li></ul>
+        <h3>What the software does</h3>
+        <ul><li>Join upstream culture signals (VCD, IVCD, specific productivity, harvest titer) with downstream purification steps (Protein A through UF/DF).</li><li>Compare recovery at each step with a reference batch and report the difference in grams.</li><li>Detect incomplete/invalid batch records (<code>BL-0005</code>) and refuse to fabricate a yield number.</li></ul>
       </div>
       <div>
         <h3>Stays human</h3>
@@ -49,8 +49,8 @@
   <section class="band">
     <h2>Results</h2>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Campaign Scope</th><td>7 synthetic 2,000 L mAb batches (BL-0001..BL-0007) + 3 prior-campaign reference batches</td></tr><tr><th scope="row">Upstream Divergence</th><td>BL-0003 flagged at culture day 7.9 (7,317 g vs 10,170 g reference harvest)</td></tr><tr><th scope="row">Downstream Step Fault</th><td>BL-0004 Protein A recovery −20 pts (elution buffer pH 3.94 vs 3.49 reference)</td></tr><tr><th scope="row">Bad-Record Abstention</th><td>BL-0005 marked invalid/insufficient with exact offending records cited (zero hallucinated numbers)</td></tr></tbody>
-    </table>
+      <tbody><tr><th scope="row">BL-0004 · Investigate</th><td>BatchLens flags a 20-point drop in Protein A recovery alongside an elution buffer pH of 3.94 versus 3.49. It attributes no cause.</td></tr><tr><th scope="row">BL-0005 · Check records</th><td>BatchLens identifies the offending records and withholds unsupported culture and harvest estimates.</td></tr><tr><th scope="row">Synthetic verification</th><td>The same generator as the demo produced 380 batches. Two overlapping groups of 40 account for 60 badly recorded batches. BatchLens withheld the affected estimates while still reporting Protein A recovery for 60/60.</td></tr><tr><th scope="row">Detection tradeoff</th><td>At 15% titer tolerance, there were 0/700 false alarms in unchanged cultures. The test detected 297/300 declines at 55% of nominal productivity but only 52/300 at 85%. These counts are comparisons against reference batches.</td></tr></tbody>
+    </table><p><a href="https://github.com/5x5x5x5/batchlens/blob/ffbdec5/docs/verification-report.md">Read the synthetic verification report</a></p><figure class="shot"><a href="../assets/batchlens/downstream.png"><img src="../assets/batchlens/downstream.png" width="1440" height="900" alt="BatchLens downstream recovery table for synthetic batch BL-0004: mass in, mass out and step yield for six purification steps beside a reference batch." loading="lazy"></a><figcaption>Synthetic batch BL-0004 compared with a reference batch at each purification step. Protein A capture recovered 73.4% against 93.6% for the reference, a difference of 20.2 points. BatchLens reports the difference and attributes no cause.</figcaption></figure><figure class="shot"><a href="../assets/batchlens/bad-records.png"><img src="../assets/batchlens/bad-records.png" width="1440" height="900" alt="BatchLens metrics table for synthetic batch BL-0005: four metrics show no value with the reason, and three show values marked usable." loading="lazy"></a><figcaption>Synthetic batch BL-0005 has broken records. BatchLens gives no value for the culture and harvest estimates those records cannot support and names the records at fault. It still reports the Protein A recovery (91.5%) that the remaining records do support.</figcaption></figure><figure class="shot"><a href="../assets/batchlens/titer-divergence.png"><img src="../assets/batchlens/titer-divergence.png" width="1440" height="900" alt="BatchLens findings page for synthetic batch BL-0003: titer left the reference batch at culture day 7.9, with analyte tables at that sample and at the last compared sample." loading="lazy"></a><figcaption>Synthetic batch BL-0003: the first sample where titer fell outside the tolerance set against the reference batch (culture day 7.9, 16% below against a 15% tolerance). The screen states that no cause is attributed and that the first visible gap comes after whatever began it.</figcaption></figure>
   </section>
 
   <section class="band">
@@ -59,12 +59,12 @@
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
-    <div><a href="01-fisheries-observer.html">Previous: Stop 1, Fisheries Observer</a></div>
+    <div><a href="../index.html">Back to all stops</a></div>
     <div><a href="03-grad-school-qsar.html">Next: Stop 3, M.S. Graduate Researcher (Pharmaceutical Sciences)</a></div>
   </nav>
 
   <footer>
-    <span>Field report · Stop 2 of 9 · Skills: life-sciences, measurement, tabular</span>
+    <span>Field report · Stop 2 · Skills: life-sciences, measurement, tabular</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>

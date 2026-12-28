@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stop 6: AI Instructor (Health &amp; Life Sciences) (taihls-feedback) — Daniel Siegle</title>
-<meta name="description" content="Giving timely, Socratic formative feedback on high-school biomedical ML exercises (base rates, data leakage, thresholds, Clever Hans shortcuts, proxy bias) without handing out the answer or missing struggling students.">
+<title>Stop 6: AI Instructor (Health &amp; Life Sciences) (taihls) — Daniel Siegle</title>
+<meta name="description" content="How can students explore the consequences of a classification threshold or spot a shortcut in a biomedical model?">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/06-teaching-ncssm.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stop 6: AI Instructor (Health &amp; Life Sciences) (taihls-feedback) — Daniel Siegle">
-<meta property="og:description" content="Giving timely, Socratic formative feedback on high-school biomedical ML exercises (base rates, data leakage, thresholds, Clever Hans shortcuts, proxy bias) without handing out the answer or missing struggling students.">
+<meta property="og:title" content="Stop 6: AI Instructor (Health &amp; Life Sciences) (taihls) — Daniel Siegle">
+<meta property="og:description" content="How can students explore the consequences of a classification threshold or spot a shortcut in a biomedical model?">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/06-teaching-ncssm.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 6 of 9</span>
+      <span>Stop 6</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,10 +25,10 @@
 
   <section class="hero">
     <h1>AI Instructor (Health &amp; Life Sciences)</h1>
-    <p class="meta">North Carolina School of Science &amp; Mathematics (NCSSM) · <code>taihls-feedback</code> · Build time: 1.0 hr (feedback engine) + full semester textbook</p>
-    <p class="lead">Giving timely, Socratic formative feedback on high-school biomedical ML exercises (base rates, data leakage, thresholds, Clever Hans shortcuts, proxy bias) without handing out the answer or missing struggling students.</p>
+    <p class="meta">North Carolina School of Science &amp; Mathematics (NCSSM) · <code>taihls</code></p>
+    <p class="lead">How can students explore the consequences of a classification threshold or spot a shortcut in a biomedical model?</p>
     <div class="actions">
-      <a href="https://github.com/5x5x5x5/taihls-feedback" rel="noopener">Code on GitHub</a><a href="https://taihls.com" rel="noopener">taihls.com</a><a href="../demos/explainers/gradient-descent.html">Explainer: Gradient Descent</a><a href="../demos/explainers/kmeans.html">Explainer: k-means by Hand</a><a href="../demos/explainers/spaced-repetition.html">Explainer: Spaced Repetition</a>
+      <a href="https://github.com/5x5x5x5/taihls" rel="noopener">Code on GitHub</a><a href="https://taihls.com" rel="noopener">taihls.com</a><a href="../demos/explainers/gradient-descent.html">Explainer: Gradient Descent</a><a href="../demos/explainers/kmeans.html">Explainer: k-means by Hand</a><a href="../demos/explainers/spaced-repetition.html">Explainer: Spaced Repetition</a>
     </div>
   </section>
 
@@ -36,26 +36,26 @@
     <h2>What the machine does, and what stays human</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>taihls-feedback</code></h3>
-        <ul><li>BM25 retrieval over all 28 chapters of the open TAIHLS textbook (taihls.com).</li><li>Misconception detection paired with Socratic revision hints and a strict anti-answer-leak guard.</li><li>Automatic teacher escalation for confused, off-rubric, or help-seeking submissions — paired with interactive static webpage explainers (gradient descent, k-means, spaced repetition) and the <code>duck</code> voice sparring partner.</li></ul>
+        <h3>What the software does</h3>
+        <ul><li>Let learners change parameters and inspect how gradient descent and clustering respond.</li><li>Use the duck voice tutor to practice explaining a choice aloud.</li></ul>
       </div>
       <div>
         <h3>Stays human</h3>
-        <ul><li>Final grading, nuanced partial credit, and classroom facilitation.</li><li>Mentoring and spotting quiet disengagement.</li><li>Instructor review of all escalated submissions and editorial review of TAIHLS chapters.</li></ul>
+        <ul><li>Choose examples appropriate to the class and review teaching materials.</li><li>Assess student reasoning, mentor learners and assign grades.</li></ul>
       </div>
     </div>
   </section>
 
   <section class="band">
-    <h2>Results</h2>
+    <h2>Teaching materials</h2>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Curriculum Grounding</th><td>All 28 real TAIHLS chapters indexed · 100.0% chapter citation recall</td></tr><tr><th scope="row">20-Submission Pedagogy Eval</th><td>100.0% decision accuracy vs. 40.0% naive keyword grader</td></tr><tr><th scope="row">Anti-Answer-Leak Guard</th><td>0/20 answer leaks (0.0%) vs. 14/20 (70.0%) on naive baseline</td></tr><tr><th scope="row">Teacher Escalation Recall</th><td>100.0% on help/distress/minimal-response submissions (vs. 0.0% naive)</td></tr></tbody>
+      <tbody><tr><th scope="row">Course</th><td>The 28 chapters of taihls await Daniel’s editorial pass. Six companion notebooks support hands-on exercises.</td></tr><tr><th scope="row">Interactive explainers</th><td>Explore gradient descent, k-means and spaced repetition in the browser.</td></tr><tr><th scope="row">Conversation</th><td>The duck tutor offers different roles for spoken practice.</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Rule-based misconception matching misses novel wrong phrasings (pairing with a calibrated LLM judge improves recall if guarded against answer leakage).</li><li>Text rubric grading does not execute arbitrary student Colab code (requires sandboxed unit tests).</li><li>Escalation catches explicit help signals, not quiet disengagement.</li></ul>
+    <ul class="limits"><li>A worked example cannot establish how well students transfer an idea to a new dataset.</li><li>Students who quietly disengage need an instructor to notice and follow up.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
@@ -64,7 +64,7 @@
   </nav>
 
   <footer>
-    <span>Field report · Stop 6 of 9 · Skills: life-sciences, rag, measurement</span>
+    <span>Field report · Stop 6 · Skills: life-sciences, teaching</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>

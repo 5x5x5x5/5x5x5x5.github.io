@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stop 4: Bioinformatics Software Engineer (ngs-qc-triage) — Daniel Siegle</title>
-<meta name="description" content="Before transferring Illumina sequencing runs from a satellite lab in Beijing to the central repository, a bioinformatician must audit Stats.json and FastQC metrics against SOPs, catch lane-wide defects and biological exceptions, and emit clean transfer manifests.">
+<meta name="description" content="Which sequencing samples need human review before a transfer from a satellite lab? The browser demo runs the same rules as the Python pipeline, and automated tests compare the two engines. Try four presets or one Stats.json or fastqc_data.txt file of your own. NovaSeq BCL Convert directories go through the command-line tool.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/04-bioinformatics-ngs-qc.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stop 4: Bioinformatics Software Engineer (ngs-qc-triage) — Daniel Siegle">
-<meta property="og:description" content="Before transferring Illumina sequencing runs from a satellite lab in Beijing to the central repository, a bioinformatician must audit Stats.json and FastQC metrics against SOPs, catch lane-wide defects and biological exceptions, and emit clean transfer manifests.">
+<meta property="og:description" content="Which sequencing samples need human review before a transfer from a satellite lab? The browser demo runs the same rules as the Python pipeline, and automated tests compare the two engines. Try four presets or one Stats.json or fastqc_data.txt file of your own. NovaSeq BCL Convert directories go through the command-line tool.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/04-bioinformatics-ngs-qc.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 4 of 9</span>
+      <span>Stop 4</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,8 +25,8 @@
 
   <section class="hero">
     <h1>Bioinformatics Software Engineer</h1>
-    <p class="meta">Q² Solutions / Q² Genomics (4 Years · Beijing Satellite Lab) · <code>ngs-qc-triage</code> · Build time: 1.5 hrs (v0.1 + web demo)</p>
-    <p class="lead">Before transferring Illumina sequencing runs from a satellite lab in Beijing to the central repository, a bioinformatician must audit Stats.json and FastQC metrics against SOPs, catch lane-wide defects and biological exceptions, and emit clean transfer manifests.</p>
+    <p class="meta">Q² Solutions / Q² Genomics (4 Years · Beijing Satellite Lab) · <code>ngs-qc-triage</code></p>
+    <p class="lead">Which sequencing samples need human review before a transfer from a satellite lab? The browser demo runs the same rules as the Python pipeline, and automated tests compare the two engines. Try four presets or one Stats.json or fastqc_data.txt file of your own. NovaSeq BCL Convert directories go through the command-line tool.</p>
     <div class="actions">
       <a class="btn" href="../demos/qc-triage.html">Launch the live demo</a><a href="https://github.com/5x5x5x5/ngs-qc-triage" rel="noopener">Code on GitHub</a>
     </div>
@@ -36,8 +36,8 @@
     <h2>What the machine does, and what stays human</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>ngs-qc-triage</code></h3>
-        <ul><li>Deterministic parsing of real Illumina bcl2fastq Stats.json and FastQC archives (zero LLM arithmetic).</li><li>Assay-aware rules (exempting expected duplication in targeted panels/amplicons while escalating WGS GC contamination, Read 2 phasing drops, and lane-wide defects).</li><li>Hybrid BM25 + char n-gram SOP-NGS-042 retrieval with verbatim clause citations, MCP server, and split transfer/quarantine CSV manifests.</li></ul>
+        <h3>What the software does</h3>
+        <ul><li>Deterministic parsing of real Illumina bcl2fastq Stats.json and FastQC archives (zero LLM arithmetic).</li><li>Assay-aware rules (exempting expected duplication in targeted panels/amplicons while escalating WGS GC contamination, Read 2 phasing drops, and lane-wide defects).</li><li>Look up SOP-NGS-042 clauses, cite reasons for each decision and separate transfer and quarantine records.</li></ul>
       </div>
       <div>
         <h3>Stays human</h3>
@@ -49,7 +49,7 @@
   <section class="band">
     <h2>Results</h2>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Benchmark Scope</th><td>12 scenarios / 45 samples (real MIT MultiQC Illumina runs + clinical edge cases)</td></tr><tr><th scope="row">Exact Triage Accuracy</th><td>100.0% vs. 82.2% naive threshold script</td></tr><tr><th scope="row">Critical False-PASS Count</th><td>0 (0.0%) vs. 6 (13.3%) naive (zero contaminated or truncated runs released)</td></tr><tr><th scope="row">SOP Citation Recall &amp; Latency</th><td>100.0% verbatim SOP-NGS-042 citations · 0.52 ms p50 / 3.98 ms p95 (offline)</td></tr></tbody>
+      <tbody><tr><th scope="row">Python benchmark</th><td>45 samples across public Illumina runs and constructed edge cases. 8/12 scenarios were synthetic and written alongside the rules. This is not an independent accuracy estimate.</td></tr><tr><th scope="row">Triage decisions</th><td>45/45 matched the expected decisions. The same engine with procedure-specific checks switched off matched 82.2% and incorrectly cleared six samples.</td></tr><tr><th scope="row">Procedure references</th><td>Rules supply fallback clauses. Citation checks verify those links, so they cannot independently measure search quality.</td></tr></tbody>
     </table>
   </section>
 
@@ -64,7 +64,7 @@
   </nav>
 
   <footer>
-    <span>Field report · Stop 4 of 9 · Skills: life-sciences, agents, rag, ops, measurement</span>
+    <span>Field report · Stop 4 · Skills: life-sciences, rag, ops, measurement</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>

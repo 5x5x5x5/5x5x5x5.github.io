@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stop 7: Principal Consultant (LLM_tuning_demonstration + llm-eval-gate) — Daniel Siegle</title>
-<meta name="description" content="Clients want proof before investing in fine-tuning: does LoRA actually move the needle on domain tasks, can we trust the eval gate, and at what volume does self-hosting beat an API?">
+<title>Stop 7: Principal Consultant (LLM_tuning_demonstration) — Daniel Siegle</title>
+<meta name="description" content="Does fine-tuning improve biomedical question answering enough to justify further investment? A small experiment shows what to check before committing.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/07-consulting-eval-gates.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stop 7: Principal Consultant (LLM_tuning_demonstration + llm-eval-gate) — Daniel Siegle">
-<meta property="og:description" content="Clients want proof before investing in fine-tuning: does LoRA actually move the needle on domain tasks, can we trust the eval gate, and at what volume does self-hosting beat an API?">
+<meta property="og:title" content="Stop 7: Principal Consultant (LLM_tuning_demonstration) — Daniel Siegle">
+<meta property="og:description" content="Does fine-tuning improve biomedical question answering enough to justify further investment? A small experiment shows what to check before committing.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/07-consulting-eval-gates.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 7 of 9</span>
+      <span>Stop 7</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,8 +25,8 @@
 
   <section class="hero">
     <h1>Principal Consultant</h1>
-    <p class="meta">Possible Futures, LLC · <code>LLM_tuning_demonstration + llm-eval-gate</code> · Build time: 1.2 hrs (Colab T4 run + eval gate)</p>
-    <p class="lead">Clients want proof before investing in fine-tuning: does LoRA actually move the needle on domain tasks, can we trust the eval gate, and at what volume does self-hosting beat an API?</p>
+    <p class="meta">Possible Futures, LLC · <code>LLM_tuning_demonstration</code></p>
+    <p class="lead">Does fine-tuning improve biomedical question answering enough to justify further investment? A small experiment shows what to check before committing.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/LLM_tuning_demonstration" rel="noopener">Code on GitHub</a><a href="https://possiblefutures.bio" rel="noopener">possiblefutures.bio</a>
     </div>
@@ -36,12 +36,12 @@
     <h2>What the machine does, and what stays human</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>LLM_tuning_demonstration + llm-eval-gate</code></h3>
-        <ul><li>Real Colab Tesla T4 4-bit NF4 QLoRA run (<code>Qwen/Qwen2.5-1.5B-Instruct</code>, 600 train / 100 val / 100 held-out PubMedQA test, 6.64 GB VRAM, 10.3 min) with full JSON results committed.</li><li>Paired CI regression gates (<code>llm-eval-gate</code>): Cohen&#x27;s κ judge calibration, exact McNemar + bootstrap 95% CIs, hard safety/schema gates.</li><li>Monthly-volume build-vs-buy TCO modeling across frontier API, mid-tier API+RAG, and amortized self-hosted 8B fine-tune.</li></ul>
+        <h3>What the software does</h3>
+        <ul><li>Fine-tune Qwen2.5-1.5B on a Colab T4 using 600 training and 100 validation examples.</li><li>Compare the original and tuned models on the same 100 held-out questions.</li></ul>
       </div>
       <div>
         <h3>Stays human</h3>
-        <ul><li>Labeling the initial human gold set and defining business error-cost asymmetry.</li><li>Schema design calls (e.g., ordering rationale before verdict after error analysis) and class-imbalance strategy.</li><li>Compliance (HIPAA/GxP), data-residency, and final go/no-go capital allocation with the client.</li></ul>
+        <ul><li>Decide which errors matter most and inspect contradictory answers.</li><li>Choose follow-up experiments before committing a budget.</li></ul>
       </div>
     </div>
   </section>
@@ -49,22 +49,22 @@
   <section class="band">
     <h2>Results</h2>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Colab T4 QLoRA (PubMedQA, N=100)</th><td>Strict JSON verdict acc 58.0% → 68.0% (+10.0 pp) · Macro-F1 0.389 → 0.477 · JSON validity 98% → 100% · Val loss 2.037 → 1.522</td></tr><tr><th scope="row">Paired McNemar &amp; Throughput</th><td>17 improved vs. 7 regressed (exact McNemar p=0.0639 at N=100) · 96.3 → 44.9 tok/s unmerged PEFT (proving merge necessity)</td></tr><tr><th scope="row">Judge Calibration Audit (llm-eval-gate)</th><td>Rejects lenient judge (κ=0.500, +15 pp bias); approves calibrated judge (κ=0.867, 0 pp bias)</td></tr><tr><th scope="row">Build-vs-Buy Crossover</th><td>Mid-tier API wins 10k–250k req/mo ($10–$260/mo); self-hosted fine-tune wins ≥1M req/mo ($950 vs $1,040–$5,200/mo)</td></tr></tbody>
+      <tbody><tr><th scope="row">PubMedQA strict verdict accuracy</th><td>58% → 68% on 100 held-out items. 17 improved and seven regressed (exact paired McNemar p = 0.0639).</td></tr><tr><th scope="row">Uncertainty</th><td>Both models predicted “maybe” for 0/12 questions with that gold label.</td></tr><tr><th scope="row">Throughput</th><td>Throughput fell from 96.3 to 44.9 tokens per second on the T4 with unmerged PEFT adapters.</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Minority-class collapse on PubMedQA: neither base nor 2-epoch SFT predicted <code>maybe</code> (0/12 gold items) without class weighting/oversampling.</li><li>Autoregressive contradiction (<code>pubid 12068831</code>): emitted <code>verdict: yes</code> before writing a rationale concluding no evidence existed — solved by generating <code>rationale</code> before <code>verdict</code>.</li><li>Unmerged 4-bit LoRA adapters halved T4 throughput (96.3 → 44.9 tok/s), and N=100 yielded borderline p=0.064 (proving larger eval sets + adapter merging are required before production).</li></ul>
+    <ul class="limits"><li>The sample is too small to establish a reliable improvement. Neither model learned when to withhold a definite answer.</li><li>For PubMedQA item 12068831, the model answered yes and then gave a rationale that contradicted its verdict.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
     <div><a href="06-teaching-ncssm.html">Previous: Stop 6, AI Instructor (Health &amp; Life Sciences)</a></div>
-    <div><a href="08-clinical-doc-reconcile.html">Next: Stop 8, Scientific Programmer</a></div>
+    <div><a href="01-fisheries-observer.html">Next: Stop 1, Fisheries Observer</a></div>
   </nav>
 
   <footer>
-    <span>Field report · Stop 7 of 9 · Skills: post-training, measurement, ops, life-sciences</span>
+    <span>Field report · Stop 7 · Skills: post-training, measurement, life-sciences</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>

@@ -35,14 +35,11 @@ Triangle with 400+ past events focused on deep learning and AI.
 
 ## Key Projects
 
-- **Automate My Old Jobs (Portfolio Tour)**: Nine-stop tour automating one aspect
-  of each past role (fisheries observer, biomanufacturing, pharma QSAR, NGS
+- **Automate My Old Jobs (Portfolio Tour)**: Seven-stop tour revisiting one
+  recurring decision from each past role (biomanufacturing, pharma QSAR, NGS
   bioinformatics, Deep Learning RTP ops, NCSSM teaching, Possible Futures
-  consulting, plus clinical lab reconciliation and wet-lab voice safety),
-  benchmarked honestly with explicit human boundaries
-  (https://danielsiegle.com/old-jobs/)
-- **Applied ML Portfolio**: Applied ML and pharma projects — AWS MLOps, RAG,
-  CNNs, drug discovery (https://danielsiegle.com/applied-ml-portfolio/)
+  consulting, and fisheries observer), naming what software checks, what stays
+  human, and where it fails (https://danielsiegle.com/old-jobs/)
 - **dear-reader-bench**: LLM benchmark for translating comedic narration —
   do humor, voice, and running gags survive the trip into another language?
 - **GRPO Fine-Tuning on Modal**: LoRA-tunes small Qwen models on Countdown
