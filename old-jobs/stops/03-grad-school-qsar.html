@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stop 3: M.S. Graduate Researcher (Pharmaceutical Sciences) (CYP-thesis-edits) — Daniel Siegle</title>
-<meta name="description" content="Early ADMET screening must predict cytochrome P450 (CYP) drug-metabolism inhibition across 5 isozymes (1A2, 2C9, 2C19, 2D6, 3A4) without relying on expensive proprietary descriptor suites.">
+<meta name="description" content="My 2015 thesis classified inhibitors of five cytochrome P450 enzymes (1A2, 2C9, 2C19, 2D6, 3A4) among 16,725 PubChem AID1851 compounds, using descriptors from licensed software. In 2026 I reran it with open-source tools on the same held-out splits.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/03-grad-school-qsar.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stop 3: M.S. Graduate Researcher (Pharmaceutical Sciences) (CYP-thesis-edits) — Daniel Siegle">
-<meta property="og:description" content="Early ADMET screening must predict cytochrome P450 (CYP) drug-metabolism inhibition across 5 isozymes (1A2, 2C9, 2C19, 2D6, 3A4) without relying on expensive proprietary descriptor suites.">
+<meta property="og:description" content="My 2015 thesis classified inhibitors of five cytochrome P450 enzymes (1A2, 2C9, 2C19, 2D6, 3A4) among 16,725 PubChem AID1851 compounds, using descriptors from licensed software. In 2026 I reran it with open-source tools on the same held-out splits.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/03-grad-school-qsar.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -26,7 +26,7 @@
   <section class="hero">
     <h1>M.S. Graduate Researcher (Pharmaceutical Sciences)</h1>
     <p class="meta">North Carolina Central University (2015 Thesis + 2026 Revisit) · <code>CYP-thesis-edits</code></p>
-    <p class="lead">Early ADMET screening must predict cytochrome P450 (CYP) drug-metabolism inhibition across 5 isozymes (1A2, 2C9, 2C19, 2D6, 3A4) without relying on expensive proprietary descriptor suites.</p>
+    <p class="lead">My 2015 thesis classified inhibitors of five cytochrome P450 enzymes (1A2, 2C9, 2C19, 2D6, 3A4) among 16,725 PubChem AID1851 compounds, using descriptors from licensed software. In 2026 I reran it with open-source tools on the same held-out splits.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/CYP-thesis-edits" rel="noopener">Code on GitHub</a>
     </div>
@@ -47,10 +47,28 @@
   </section>
 
   <section class="band">
-    <h2>Results</h2>
+    <h2>Results</h2><figure class="case-chart"><svg viewBox="0 0 600 588" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Ranking scores for five enzymes under three models</title>
+<desc id="chart-desc">Six rows on an axis from 0.80 to 0.93: five cytochrome P450 enzymes and their mean. In every row the 2026 open-source model scores well above the 2015 model built on licensed descriptors, and the 2026 model with licensed descriptors added sits almost on top of the open-source one. The means are 0.8416 for 2015, 0.8799 open-source and 0.8810 with licensed descriptors.</desc>
+<text class="head" x="0" y="24">Ranking score by enzyme</text>
+<circle class="ref" cx="8" cy="49" r="7"/><text x="24" y="56">2015, licensed descriptors</text>
+<circle class="batch" cx="8" cy="77" r="7"/><text x="24" y="84">2026, open-source</text>
+<line class="tick" x1="8" y1="92" x2="8" y2="118"/><text x="24" y="112">2026 with licensed descriptors (in brackets)</text>
+<line class="grid" x1="0.0" y1="124" x2="0.0" y2="524"/><line class="grid" x1="230.8" y1="124" x2="230.8" y2="524"/><line class="grid" x1="461.5" y1="124" x2="461.5" y2="524"/>
+<g class="step jump"><text x="0" y="150">CYP 1A2</text><text class="soft" x="600" y="150" text-anchor="end">0.886 → 0.914 (0.915)</text><line class="gap" x1="397.8" y1="170" x2="526.6" y2="170"/><circle class="ref" cx="397.8" cy="170" r="7"/><circle class="batch" cx="526.6" cy="170" r="7"/><line class="tick" x1="530.3" y1="157" x2="530.3" y2="183"/></g>
+<g class="step jump"><text x="0" y="212">CYP 2C9</text><text class="soft" x="600" y="212" text-anchor="end">0.816 → 0.857 (0.858)</text><line class="gap" x1="72.5" y1="232" x2="264.9" y2="232"/><circle class="ref" cx="72.5" cy="232" r="7"/><circle class="batch" cx="264.9" cy="232" r="7"/><line class="tick" x1="268.6" y1="219" x2="268.6" y2="245"/></g>
+<g class="step jump"><text x="0" y="274">CYP 2C19</text><text class="soft" x="600" y="274" text-anchor="end">0.845 → 0.878 (0.880)</text><line class="gap" x1="209.1" y1="294" x2="361.4" y2="294"/><circle class="ref" cx="209.1" cy="294" r="7"/><circle class="batch" cx="361.4" cy="294" r="7"/><line class="tick" x1="369.2" y1="281" x2="369.2" y2="307"/></g>
+<g class="step jump"><text x="0" y="336">CYP 2D6</text><text class="soft" x="600" y="336" text-anchor="end">0.830 → 0.863 (0.865)</text><line class="gap" x1="140.3" y1="356" x2="292.2" y2="356"/><circle class="ref" cx="140.3" cy="356" r="7"/><circle class="batch" cx="292.2" cy="356" r="7"/><line class="tick" x1="297.7" y1="343" x2="297.7" y2="369"/></g>
+<g class="step jump"><text x="0" y="398">CYP 3A4</text><text class="soft" x="600" y="398" text-anchor="end">0.831 → 0.886 (0.888)</text><line class="gap" x1="140.8" y1="418" x2="398.3" y2="418"/><circle class="ref" cx="140.8" cy="418" r="7"/><circle class="batch" cx="398.3" cy="418" r="7"/><line class="tick" x1="404.3" y1="405" x2="404.3" y2="431"/></g>
+<line class="grid" x1="0" y1="446" x2="600" y2="446"/>
+<g class="step jump mean"><text class="value" x="0" y="474">Mean</text><text class="value" x="600" y="474" text-anchor="end">0.8416 → 0.8799 (0.8810)</text><line class="gap" x1="192.0" y1="494" x2="368.8" y2="494"/><circle class="ref" cx="192.0" cy="494" r="7"/><circle class="batch" cx="368.8" cy="494" r="7"/><line class="tick" x1="373.8" y1="481" x2="373.8" y2="507"/></g>
+<text class="soft" x="0.0" y="550" text-anchor="start">0.80</text><text class="soft" x="230.8" y="550" text-anchor="middle">0.85</text><text class="soft" x="461.5" y="550" text-anchor="middle">0.90</text>
+<text class="soft" x="0" y="578">Ranking score (higher is better)</text>
+</svg>
+<p><a href="../assets/cyp/fig8_tier5_and_boltz2.png">Open the full Tier 5 and Boltz-2 figure (PNG)</a>.</p></figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">2015 Baseline (MOE SVM)</th><td>Mean Test ROC-AUC 0.8416 · Accuracy 76.40% · Brier 0.1601</td></tr><tr><th scope="row">2026 Tier 4 Open-Source (0 MOE)</th><td>Mean Test ROC-AUC 0.8777 · Accuracy 80.47% (beats MOE-only p ≤ 0.0033 on 5/5 isozymes)</td></tr><tr><th scope="row">2026 Tier 5 open source</th><td>Mean test ROC-AUC 0.8799 without proprietary MOE descriptors.</td></tr><tr><th scope="row">Boltz-2 stress test</th><td>Of 100 selected high-uncertainty CYP 1A2 compounds, 50 had novel scaffolds. On that subset, adding structural information raised ROC-AUC from 0.6144 to 0.7104 (+0.096).</td></tr></tbody>
-    </table><figure class="shot"><a href="../assets/cyp/fig8_tier5_and_boltz2.png"><img src="../assets/cyp/fig8_tier5_and_boltz2.png" width="4080" height="1560" alt="Two bar charts. Panel A: mean held-out test ROC-AUC across five isozymes for eight model tiers, from the 2015 baseline to the 2026 stacks. Panel B: ROC-AUC for four methods on 100 selected CYP 1A2 compounds, split into 50 novel-scaffold and 50 seen-scaffold compounds." loading="lazy"></a><figcaption>Panel A shows mean held-out test ROC-AUC across five isozymes for each model tier. It includes both 0.8799 for the open-source Tier 5 stack, which is the result this page reports, and 0.8810 for the all-modal stack that also uses licensed MOE descriptors. Panel B covers 100 selected high-uncertainty CYP 1A2 compounds. On the 50 with novel scaffolds, adding Boltz-2 structural information raised ROC-AUC from 0.614 to 0.710 (+0.096).</figcaption></figure>
+      <tbody><tr><th scope="row">2015 Baseline (MOE SVM)</th><td>Mean Test ROC-AUC 0.8416 · Accuracy 76.40% · Brier 0.1601</td></tr><tr><th scope="row">2026 Tier 4 Open-Source (0 MOE)</th><td>Mean Test ROC-AUC 0.8777 · Accuracy 80.47% (beats MOE-only p ≤ 0.0033 on 5/5 isozymes)</td></tr><tr><th scope="row">2026 Tier 5</th><td>Mean test ROC-AUC 0.8799 for the open-source stack, and 0.8810 when licensed MOE descriptors are added to it.</td></tr><tr><th scope="row">Boltz-2 stress test</th><td>Of 100 selected high-uncertainty CYP 1A2 compounds, 50 had novel scaffolds. On that subset, adding structural information raised ROC-AUC from 0.6144 to 0.7104 (+0.096).</td></tr></tbody>
+    </table>
   </section>
 
   <section class="band">

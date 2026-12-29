@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automate My Old Jobs — Daniel Siegle</title>
-<meta name="description" content="From biomanufacturing to genomics and teaching, these projects revisit decisions I used to make at work. Each shows what software can check and where people still need to step in.">
+<meta name="description" content="Seven tools built around decisions from my past jobs: biomanufacturing, drug screening, a sequencing lab in Beijing, community organizing, teaching, consulting and commercial fishing.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Automate My Old Jobs — Daniel Siegle">
-<meta property="og:description" content="From biomanufacturing to genomics and teaching, these projects revisit decisions I used to make at work. Each shows what software can check and where people still need to step in.">
+<meta property="og:description" content="Seven tools built around decisions from my past jobs: biomanufacturing, drug screening, a sequencing lab in Beijing, community organizing, teaching, consulting and commercial fishing.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,7 +26,7 @@
 
   <section class="hero">
     <h1>Automate My Old Jobs.</h1>
-    <p class="lead">From biomanufacturing to genomics and teaching, these projects revisit decisions I used to make at work. Each shows what software can check and where people still need to step in.</p>
+    <p class="lead">Seven tools built around decisions from my past jobs: biomanufacturing, drug screening, a sequencing lab in Beijing, community organizing, teaching, consulting and commercial fishing.</p>
     <div class="actions">
       <a class="btn" href="demos/qc-triage.html">Try the live demo (Stop 4)</a>
       <a href="stops/04-bioinformatics-ngs-qc.html">Read its field report</a>
@@ -38,7 +38,7 @@
 
   <section class="band" id="tour">
     <h2>The 7 stops</h2>
-    <p class="sub">Start with batch investigations and finish with a fisheries coda. The numbers identify the original jobs, so you can follow a project across its field report and demo.</p>
+    <p class="sub">Each number stays with its job across the card, the field report and the demo. Stop 1 comes last because it is still in progress.</p>
     <div class="filters" role="group" aria-label="Filter stops by skill">
       <button class="filter-btn" aria-pressed="true" data-filter="all">All stops</button>
       <button class="filter-btn" aria-pressed="false" data-filter="life-sciences">Life sciences</button><button class="filter-btn" aria-pressed="false" data-filter="agents">Agents and tool use</button><button class="filter-btn" aria-pressed="false" data-filter="rag">Retrieval</button><button class="filter-btn" aria-pressed="false" data-filter="measurement">Evals</button><button class="filter-btn" aria-pressed="false" data-filter="ops">Production ops</button><button class="filter-btn" aria-pressed="false" data-filter="vision">Vision</button><button class="filter-btn" aria-pressed="false" data-filter="post-training">Fine-tuning</button><button class="filter-btn" aria-pressed="false" data-filter="teaching">Teaching</button>
@@ -50,8 +50,8 @@
         <div>
           <h3><a href="stops/02-biomanufacturing.html">Manufacturing Associate / Associate Scientist</a></h3>
           <p class="meta">Biogen (Biomanufacturing) · <code>batchlens</code></p>
-          <p class="problem">When a 2,000 L monoclonal antibody batch yields less recoverable drug substance than comparable batches, the clues sit scattered across batch phases, online bioreactor signals, offline assays, and purification pool records.</p>
-          <p class="proof"><strong>Result:</strong> In a synthetic campaign, BatchLens flags a 20-point drop in Protein A recovery for BL-0004 alongside an unusual buffer pH. For BL-0005, BatchLens withholds estimates that broken records cannot support.</p>
+          <p class="problem">I started out in drug manufacturing at Biogen. When a 2,000 L monoclonal antibody batch comes in short, the evidence for where product was lost is spread across culture data, offline assays and purification pool records.</p>
+          <p class="proof"><strong>Result:</strong> On a synthetic batch, BatchLens put the loss at Protein A capture: 73.4% recovered against 93.6% in the reference, 20.2 points lower. On BL-0005, whose records are broken, it withheld the estimates those records could not support.</p>
         </div>
         <div class="stop-links"><a href="stops/02-biomanufacturing.html">Field report</a><a href="https://github.com/5x5x5x5/batchlens" rel="noopener">Code on GitHub</a></div>
       </li>
@@ -60,8 +60,8 @@
         <div>
           <h3><a href="stops/03-grad-school-qsar.html">M.S. Graduate Researcher (Pharmaceutical Sciences)</a></h3>
           <p class="meta">North Carolina Central University (2015 Thesis + 2026 Revisit) · <code>CYP-thesis-edits</code></p>
-          <p class="problem">Early ADMET screening must predict cytochrome P450 (CYP) drug-metabolism inhibition across 5 isozymes (1A2, 2C9, 2C19, 2D6, 3A4) without relying on expensive proprietary descriptor suites.</p>
-          <p class="proof"><strong>Result:</strong> The open-source model outperformed my 2015 model with licensed descriptors across five isozymes on average (mean test ROC-AUC 0.8416 → 0.8799).</p>
+          <p class="problem">My 2015 thesis classified inhibitors of five cytochrome P450 enzymes (1A2, 2C9, 2C19, 2D6, 3A4) among 16,725 PubChem AID1851 compounds, using descriptors from licensed software. In 2026 I reran it with open-source tools on the same held-out splits.</p>
+          <p class="proof"><strong>Result:</strong> The open-source model raised mean test ROC-AUC across the five enzymes from 0.8416 to 0.8799. On 50 compounds with novel scaffolds, adding Boltz-2 structures raised ROC-AUC from 0.614 to 0.710 (+0.096).</p>
         </div>
         <div class="stop-links"><a href="stops/03-grad-school-qsar.html">Field report</a><a href="https://github.com/5x5x5x5/CYP-thesis-edits" rel="noopener">Code on GitHub</a></div>
       </li>
@@ -70,8 +70,8 @@
         <div>
           <h3><a href="stops/04-bioinformatics-ngs-qc.html">Bioinformatics Software Engineer</a></h3>
           <p class="meta">Q² Solutions / Q² Genomics (4 Years · Beijing Satellite Lab) · <code>ngs-qc-triage</code></p>
-          <p class="problem">Which sequencing samples need human review before a transfer from a satellite lab? The browser demo runs the same rules as the Python pipeline, and automated tests compare the two engines. Try four presets or one Stats.json or fastqc_data.txt file of your own. NovaSeq BCL Convert directories go through the command-line tool.</p>
-          <p class="proof"><strong>Result:</strong> The Python rules flagged six samples the simplified baseline would have cleared. 8/12 scenarios were synthetic and written alongside the rules. This is not an independent accuracy estimate.</p>
+          <p class="problem">I spent four years at Q² Solutions, where I built sequencing analysis, QC and data-transfer pipelines for a satellite lab in Beijing. Each transfer depended on knowing which samples were fit to send and which needed review.</p>
+          <p class="proof"><strong>Result:</strong> On a 45-sample benchmark the rules matched every expected decision and flagged six samples that the same engine cleared with its procedure-specific checks switched off. 8/12 of the scenarios are synthetic and were written alongside the rules, so this is a self-test.</p>
         </div>
         <div class="stop-links"><a href="stops/04-bioinformatics-ngs-qc.html">Field report</a><a href="demos/qc-triage.html">Live demo</a><a href="https://github.com/5x5x5x5/ngs-qc-triage" rel="noopener">Code on GitHub</a></div>
       </li>
@@ -80,8 +80,8 @@
         <div>
           <h3><a href="stops/05-community-agent-ops.html">Founder &amp; Organizer</a></h3>
           <p class="meta">Deep Learning RTP (1,700+ Members · 400+ Events) · <code>dlrtp-ops-demo</code></p>
-          <p class="problem">How can organizers publish a weekly reading group across several channels while keeping invitations, moderation and member relationships personal?</p>
-          <p class="proof"><strong>Architecture:</strong> The private dlrtp-ops workflow separates public event preparation from personal correspondence. The linked sandbox illustrates those boundaries with synthetic examples.</p>
+          <p class="problem">I run Deep Learning RTP, which holds a weekly reading group. Each event has to be published across several channels, while invitations, moderation and member relationships stay personal.</p>
+          <p class="proof"><strong>Architecture:</strong> My private <code>dlrtp-ops</code> workflow keeps public event preparation apart from personal correspondence. The linked sandbox shows the same boundaries with synthetic examples.</p>
         </div>
         <div class="stop-links"><a href="stops/05-community-agent-ops.html">Field report</a><a href="https://github.com/5x5x5x5/dlrtp-ops-demo" rel="noopener">Code on GitHub</a></div>
       </li>
@@ -90,8 +90,8 @@
         <div>
           <h3><a href="stops/06-teaching-ncssm.html">AI Instructor (Health &amp; Life Sciences)</a></h3>
           <p class="meta">North Carolina School of Science &amp; Mathematics (NCSSM) · <code>taihls</code></p>
-          <p class="problem">How can students explore the consequences of a classification threshold or spot a shortcut in a biomedical model?</p>
-          <p class="proof"><strong>Teaching materials:</strong> The 28 chapters of taihls await editorial review. Interactive explainers and the duck voice tutor give learners ways to test and explain their reasoning.</p>
+          <p class="problem">I taught AI for Health and Life Sciences at NCSSM. The course needed ways for students to move a classification threshold and see what follows, and to catch a biomedical model taking a shortcut.</p>
+          <p class="proof"><strong>Teaching materials:</strong> The 28 chapters of taihls are waiting for my editorial pass. Interactive explainers and the duck voice tutor let learners test their reasoning and explain it aloud.</p>
         </div>
         <div class="stop-links"><a href="stops/06-teaching-ncssm.html">Field report</a><a href="https://github.com/5x5x5x5/taihls" rel="noopener">Code on GitHub</a><a href="https://taihls.com" rel="noopener">taihls.com</a></div>
       </li>
@@ -100,8 +100,8 @@
         <div>
           <h3><a href="stops/07-consulting-eval-gates.html">Principal Consultant</a></h3>
           <p class="meta">Possible Futures, LLC · <code>LLM_tuning_demonstration</code></p>
-          <p class="problem">Does fine-tuning improve biomedical question answering enough to justify further investment? A small experiment shows what to check before committing.</p>
-          <p class="proof"><strong>Result:</strong> On 100 held-out PubMedQA questions, fine-tuning improved strict accuracy from 58% to 68% (p = 0.0639). Both models missed every “maybe” answer.</p>
+          <p class="problem">Before a client commits budget to fine-tuning, a small run can show what to look for. I fine-tuned a 1.5B-parameter model with QLoRA on PubMedQA and compared it with the original on 100 held-out questions.</p>
+          <p class="proof"><strong>Result:</strong> Strict accuracy rose from 58% to 68% (p = 0.0639). Both models scored 0/12 on the questions whose answer was “maybe”, and output slowed from 96.3 to 44.9 tok/s.</p>
         </div>
         <div class="stop-links"><a href="stops/07-consulting-eval-gates.html">Field report</a><a href="https://github.com/5x5x5x5/LLM_tuning_demonstration" rel="noopener">Code on GitHub</a><a href="https://possiblefutures.bio" rel="noopener">possiblefutures.bio</a></div>
       </li>
@@ -110,8 +110,8 @@
         <div>
           <h3><a href="stops/01-fisheries-observer.html">Fisheries Observer</a></h3>
           <p class="meta">North Pacific &amp; Gulf of Alaska (Commercial Longline) · <code>deck-observer</code> · In Progress</p>
-          <p class="problem">Human fisheries observers cannot provide 100% haul coverage across commercial longline vessels at sea, yet catch accounting and protected-species bycatch depend on species-level tallies as fish come over the rail.</p>
-          <p class="proof"><strong>So far:</strong> End to end on held-out conveyor frames, the pipeline names 92.1% of all fish correctly and measures length to within 1.09 cm on average. On the longline, species accuracy on the fish it finds falls from 94.7% on sequences seen in training to 63.0% on cameras it has never seen (41.6% of all fish), and there the calibrated threshold sends every call to a person.</p>
+          <p class="problem">On a commercial longliner I couldn’t watch every fish come over the rail, even though catch accounting and protected bycatch depend on species counts.</p>
+          <p class="proof"><strong>So far:</strong> Conveyor belt: 92.1% of all fish named correctly, with a mean length error of 1.09 cm. Longline cameras it has not seen: 63.0% of the fish it finds (41.6% of all 599), and every call goes to a person for review.</p>
         </div>
         <div class="stop-links"><a href="stops/01-fisheries-observer.html">Field report</a><span>Repo not public yet</span></div>
       </li>
@@ -154,7 +154,7 @@
       </div>
       <div>
         <h3>How does this translate to consulting engagements?</h3>
-        <p>Through <a href="https://possiblefutures.bio">Possible Futures, LLC</a>, I design, build, and evaluate applied AI systems, especially for biotech, clinical labs, and life-sciences teams. A useful starting point is one recurring decision, the records behind it and the exceptions that need a human reviewer.</p>
+        <p>Through <a href="https://possiblefutures.bio">Possible Futures, LLC</a>, I design, build, and evaluate applied AI systems, especially for biotech, clinical labs, and life-sciences teams. I like to start from one recurring decision, the records behind it and the exceptions that need a person.</p>
       </div>
       <div>
         <h3>Where is the rest of the work?</h3>

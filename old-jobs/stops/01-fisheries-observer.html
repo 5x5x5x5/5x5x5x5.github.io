@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stop 1: Fisheries Observer (deck-observer) — Daniel Siegle</title>
-<meta name="description" content="Human fisheries observers cannot provide 100% haul coverage across commercial longline vessels at sea, yet catch accounting and protected-species bycatch depend on species-level tallies as fish come over the rail.">
+<meta name="description" content="On a commercial longliner I couldn’t watch every fish come over the rail, even though catch accounting and protected bycatch depend on species counts.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/01-fisheries-observer.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stop 1: Fisheries Observer (deck-observer) — Daniel Siegle">
-<meta property="og:description" content="Human fisheries observers cannot provide 100% haul coverage across commercial longline vessels at sea, yet catch accounting and protected-species bycatch depend on species-level tallies as fish come over the rail.">
+<meta property="og:description" content="On a commercial longliner I couldn’t watch every fish come over the rail, even though catch accounting and protected bycatch depend on species counts.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/01-fisheries-observer.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -26,7 +26,7 @@
   <section class="hero">
     <h1>Fisheries Observer</h1>
     <p class="meta">North Pacific &amp; Gulf of Alaska (Commercial Longline) · <code>deck-observer</code> · In Progress</p>
-    <p class="lead">Human fisheries observers cannot provide 100% haul coverage across commercial longline vessels at sea, yet catch accounting and protected-species bycatch depend on species-level tallies as fish come over the rail.</p>
+    <p class="lead">On a commercial longliner I couldn’t watch every fish come over the rail, even though catch accounting and protected bycatch depend on species counts.</p>
     <div class="actions">
       <span>Repo not public yet</span>
     </div>
@@ -37,25 +37,25 @@
     <div class="ruled">
       <div>
         <h3>What the software does</h3>
-        <ul><li>Detect each fish in a camera frame.</li><li>Classify each cropped fish to a species, or to a broader group when the species is uncertain.</li><li>Calibrate the confidence scores on validation frames, rank the calls and show the least confident to an observer first.</li><li>On the conveyor, measure each fish&#x27;s length from its outline.</li></ul>
+        <ul><li>Find each fish in a camera frame.</li><li>Name its species, or a broader group when the species is uncertain.</li><li>Calibrate the confidence scores and show an observer the least certain calls first.</li><li>On the conveyor, measure length from the fish&#x27;s outline.</li></ul>
       </div>
       <div>
         <h3>Stays human</h3>
-        <ul><li>Final species verification on occluded, rare, or protected bycatch (e.g., seabirds/rockfish).</li><li>Biological sampling: otolith extraction, length/sex measurements, and physical deck inspection.</li><li>Regulatory compliance judgment and vessel debriefing.</li></ul>
+        <ul><li>Confirming the species of hidden, rare or protected animals, such as seabirds and rockfish.</li><li>Biological sampling: taking otoliths, measuring length and sex, and inspecting the catch on deck.</li><li>Compliance judgments and the debrief with the vessel.</li></ul>
       </div>
     </div>
   </section>
 
   <section class="band">
-    <h2>Results</h2>
+    <h2>Results</h2><figure class="strip"><svg viewBox="0 0 600 198" role="img" aria-labelledby="strip-title strip-desc"><title id="strip-title">599 fish on new cameras</title><desc id="strip-desc">One bar for the 599 fish in test frames from longline cameras absent from training. 249 were found and named correctly, 146 were found and named wrongly, and 204 were missed. Of the 395 found, 63.0% were named correctly, against 94.7% on sequences seen in training.</desc><defs><pattern id="strip-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="7"/></pattern></defs><text class="head" x="0" y="20">599 fish on new cameras</text><text x="0" y="52">395 found · 63.0% right</text><text class="share" x="0" y="78">vs. 94.7% on training sequences</text><rect class="solid" x="1.0" y="98" width="246.4" height="38"/><text class="count" x="0.0" y="163">249 right</text><text class="share" x="0.0" y="190">41.6%</text><rect class="hatch" fill="url(#strip-hatch)" x="250.4" y="98" width="143.2" height="38"/><text class="count" x="249.4" y="163">146 wrong</text><text class="share" x="249.4" y="190">24.4%</text><path class="bracket" d="M0.5,92v-6H393.7v6"/><rect class="hollow" x="396.7" y="98" width="201.3" height="38"/><text class="count" x="395.7" y="163">204 missed</text><text class="share" x="395.7" y="190">34.1%</text></svg><figcaption>249 of 599 named right overall (41.6%). The calibrated threshold sent every new-camera call to review.</figcaption><p><a href="../assets/deck-observer/evaluation_summary.svg">Open the full calibration and generalization chart (SVG)</a></p></figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Conveyor belt (180 test frames, 2,040 fish)</th><td>94.1% of fish found. Species accuracy is 97.9% on the fish found, which is 92.1% of all fish. A temperature of <code>T = 1.735</code> cuts calibration error (ECE) from 0.010 to 0.006. At a 95% accuracy target, 99.9% of calls on found fish are accepted without review; counting stage 1&#x27;s false detections as errors, those accepted calls are 89.4% right. Length error averages 1.09 cm (median 0.50 cm, bias −0.46 cm).</td></tr><tr><th scope="row">Longline generalization (1,500 test frames, 2,401 fish)</th><td>44.1% of the usable Fishnet test frames share a sequence with training, so the test frames are scored in three groups. Species accuracy on the fish found drops from 94.7% on seen sequences (67.0% of all fish) to 75.9% on seen cameras (54.4%) to 63.0% on unseen cameras (41.6% of all fish, with 34.1% of fish missed).</td></tr><tr><th scope="row">New-camera calibration</th><td><code>T = 2.807</code>, fitted on validation frames from unseen cameras, cuts ECE on unseen-camera test fish from 0.213 to 0.093 and NLL from 1.867 to 1.314. At both the 90% and 95% targets, 0% of calls are accepted without review. Thresholds fitted on all validation frames, leaked sequences included, accept 89.1% and 49.4% of calls at 67.3% and 84.6% accuracy, leaving 115 and 30 errors unreviewed.</td></tr><tr><th scope="row">Stage 2 comparison (recorded L4 runs, uncalibrated)</th><td>Clef-flash, used without training, named 35.4% of found conveyor fish to the right species and 84.4% to the right group; the 5M-parameter classifier scored 97.3% and 97.8%. On the longline Clef-flash scored 32.2% overall and 22.9% on unseen cameras, against 82.2% and 58.6%.</td></tr></tbody>
-    </table><figure class="shot"><a href="../assets/deck-observer/evaluation_summary.svg"><img src="../assets/deck-observer/evaluation_summary.svg" width="1120" height="640" alt="Bar chart of species accuracy falling from the conveyor to longline frames from seen sequences, seen cameras and unseen cameras, beside a line chart of stated confidence against accuracy on unseen cameras before and after calibration." loading="lazy"></a><figcaption>Left: species named correctly on held-out test frames, among the fish found and among all fish. Right: on unseen longline cameras the classifier is more sure than it is right, and calibration brings the two closer. Below: thresholds chosen on leaked validation frames miss their 90% and 95% targets on unseen cameras.</figcaption></figure>
+      <tbody><tr><th scope="row">Conveyor belt (180 test frames, 2,040 fish)</th><td>The pipeline finds 94.1% of fish and names 97.9% of those correctly, which is 92.1% of all fish. Mean absolute length error is 1.09 cm (median 0.50 cm, bias −0.46 cm). Calibration (<code>T = 1.735</code>) cuts ECE from 0.010 to 0.006.</td></tr><tr><th scope="row">Longline, new cameras (500 test frames, 599 fish)</th><td>Of the 395 fish found, 63.0% are named correctly, against 94.7% on sequences seen in training. Counting the 204 missed, 41.6% of all fish are named correctly. 44.1% of the usable Fishnet test frames share a sequence with training, so one overall score would flatter the model.</td></tr><tr><th scope="row">Confidence on new cameras</th><td>Calibration (<code>T = 2.807</code>, fitted on validation frames from unseen cameras) cuts ECE from 0.213 to 0.093. At accuracy targets of 90% and 95%, no call is accepted without review.</td></tr><tr><th scope="row">Stage 2 comparison (recorded runs, uncalibrated)</th><td>Clef-flash, used without training, named 35.4% of found conveyor fish correctly and 22.9% on unseen longline cameras. The small trained classifier scored 97.3% and 58.6%.</td></tr></tbody>
+    </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Fishnet longline images favor yellowfin and albacore. Alaska groundfish and protected species are untested.</li><li>On unseen longline cameras, stage 1 misses 34.1% of fish and no confidence threshold is safe enough to skip review.</li><li>Clef-flash has no validation calls, so its confidence is uncalibrated. Collecting them needs a GPU with 18 GB or more.</li></ul>
+    <ul class="limits"><li>Fishnet&#x27;s longline images are mostly yellowfin and albacore. Alaska groundfish and protected species are untested.</li><li>On unseen longline cameras the detector misses 204 of 599 fish, and no confidence threshold is safe enough to skip review.</li><li>Clef-flash&#x27;s confidence is uncalibrated. Fitting it needs a GPU with 18 GB or more.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
