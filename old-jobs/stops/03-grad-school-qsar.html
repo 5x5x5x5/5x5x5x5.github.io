@@ -33,15 +33,15 @@
   </section>
 
   <section class="band">
-    <h2>What the machine does, and what stays human</h2>
+    <h2>Who does what</h2>
     <div class="ruled">
       <div>
-        <h3>What the software does</h3>
-        <ul><li>Compare models on the original 2015 held-out splits from 16,725 PubChem AID1851 compounds.</li><li>30+ models spanning GBDTs, Tanimoto/Hybrid kernel SVMs, 5-head Multi-Task ResMLPs, GINE GNNs, ChemBERTa-77M, MoLFormer-XL, and 3D ETKDGv3 conformers.</li><li>Use Boltz-2 to examine 100 high-uncertainty CYP 1A2 compounds.</li></ul>
+        <h3>Software</h3>
+        <ul><li>Score every model on the 2015 thesis&#x27;s own held-out splits of 16,725 PubChem AID1851 compounds.</li><li>Train more than 30 models, from gradient-boosted trees and kernel SVMs to graph networks, pretrained chemistry transformers (ChemBERTa, MoLFormer) and 3D conformers.</li><li>Run Boltz-2 on 100 CYP 1A2 compounds the other models were least sure about.</li></ul>
       </div>
       <div>
-        <h3>Stays human</h3>
-        <ul><li>Medicinal-chemistry series prioritization and structural redesign.</li><li>Wet-lab IC50 confirmation and clinical drug-drug interaction (DDI) risk assessment.</li><li>Selecting which 2026 bio-AI tools fit the physics (ruling out protein-design models that don&#x27;t model small molecules).</li></ul>
+        <h3>People</h3>
+        <ul><li>Choosing which chemical series to pursue and how to redesign a structure.</li><li>Confirming IC50 in the lab and judging clinical drug–drug interaction risk.</li><li>Ruling out protein-design tools that do not model small molecules.</li></ul>
       </div>
     </div>
   </section>
@@ -67,13 +67,13 @@
 </svg>
 <p><a href="../assets/cyp/fig8_tier5_and_boltz2.png">Open the full Tier 5 and Boltz-2 figure (PNG)</a>.</p></figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">2015 Baseline (MOE SVM)</th><td>Mean Test ROC-AUC 0.8416 · Accuracy 76.40% · Brier 0.1601</td></tr><tr><th scope="row">2026 Tier 4 Open-Source (0 MOE)</th><td>Mean Test ROC-AUC 0.8777 · Accuracy 80.47% (beats MOE-only p ≤ 0.0033 on 5/5 isozymes)</td></tr><tr><th scope="row">2026 Tier 5</th><td>Mean test ROC-AUC 0.8799 for the open-source stack, and 0.8810 when licensed MOE descriptors are added to it.</td></tr><tr><th scope="row">Boltz-2 stress test</th><td>Of 100 selected high-uncertainty CYP 1A2 compounds, 50 had novel scaffolds. On that subset, adding structural information raised ROC-AUC from 0.6144 to 0.7104 (+0.096).</td></tr></tbody>
+      <tbody><tr><th scope="row">2015 baseline (SVM on MOE descriptors)</th><td>Mean test ROC-AUC 0.8416, accuracy 76.40%, Brier score 0.1601.</td></tr><tr><th scope="row">2026 Tier 4, open-source only</th><td>Mean test ROC-AUC 0.8777, accuracy 80.47%. It beats the MOE-only model on all five enzymes (p ≤ 0.0033).</td></tr><tr><th scope="row">2026 Tier 5</th><td>Mean test ROC-AUC 0.8799 for the open-source stack, and 0.8810 when licensed MOE descriptors are added to it.</td></tr><tr><th scope="row">Boltz-2 stress test</th><td>Of 100 selected high-uncertainty CYP 1A2 compounds, 50 had novel scaffolds. On that subset, adding structural information raised ROC-AUC from 0.6144 to 0.7104 (+0.096).</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>2D QSAR degrades sharply on unseen Bemis–Murcko scaffolds (AUC ~0.61–0.65 on the hardest slice).</li><li>The cost of co-folding limits this structural analysis to a selected subset.</li><li>Binarizing ActivityScore ≥ 40 discards potency gradation unless paired with continuous regression heads (addressed in Tier 5).</li></ul>
+    <ul class="limits"><li>On the hardest slice, scaffolds the models have not seen, those built on 2D structure fall to an AUC of about 0.61–0.65.</li><li>Co-folding is expensive, so the structural analysis covers a selected subset.</li><li>Calling a compound an inhibitor at ActivityScore ≥ 40 throws away how potent it is. Tier 5 adds regression heads to recover that.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">

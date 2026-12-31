@@ -33,15 +33,15 @@
   </section>
 
   <section class="band">
-    <h2>What the machine does, and what stays human</h2>
+    <h2>Who does what</h2>
     <div class="ruled">
       <div>
-        <h3>What the software does</h3>
+        <h3>Software</h3>
         <ul><li>Prepare calendar entries, Discord messages and event listings from one approved event.</li><li>Route incoming messages for review without giving the reader permission to send email.</li><li>Flag potential sales pitches, draft recaps from organizer notes and check for missed scheduled runs.</li></ul>
       </div>
       <div>
-        <h3>Stays human</h3>
-        <ul><li>Running the room and picking the three surprising takeaways (Scribe refuses empty human seeds).</li><li>Personal invitations, check-ins and thank-you messages.</li><li>Moderation, consent and approval of each publication.</li></ul>
+        <h3>People</h3>
+        <ul><li>Running the room and choosing the three takeaways. Scribe will not draft a recap without them.</li><li>Personal invitations, check-ins and thank-you messages.</li><li>Moderation, consent and approval of each publication.</li></ul>
       </div>
     </div>
   </section>
@@ -49,13 +49,13 @@
   <section class="band">
     <h2>Architecture</h2>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Publication</th><td>Herald prepares event listings after approval. Organizers handle the final manual posts.</td></tr><tr><th scope="row">Incoming messages</th><td>Funnel sorts untrusted messages without credentials to send replies.</td></tr><tr><th scope="row">Recaps</th><td>Scribe needs an organizer’s takeaways before drafting a summary.</td></tr></tbody>
+      <tbody><tr><th scope="row">Publication</th><td>Herald prepares event listings after approval. Organizers handle the final manual posts.</td></tr><tr><th scope="row">Incoming messages</th><td>Funnel sorts incoming messages and has no credentials to reply.</td></tr><tr><th scope="row">Recaps</th><td>Scribe needs an organizer’s takeaways before drafting a summary.</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Subtle vendor pitches disguised as technical talks still need human review in the weekly Radar PR.</li><li>Meetup and personal LinkedIn resist APIs; last-mile delivery intentionally stops at clipboard paste rather than brittle browser automation.</li><li>Production <code>dlrtp-ops</code> remains private to protect real member emails and attendance; this public repo runs on 100% synthetic fixtures.</li></ul>
+    <ul class="limits"><li>A vendor pitch dressed up as a technical talk can get past the filter, so a person reviews the weekly Radar pull request.</li><li>I paste the prepared posts into Meetup and my personal LinkedIn myself instead of running browser automation.</li><li>The production <code>dlrtp-ops</code> repository is private because it holds member emails and attendance. The public one runs only on synthetic fixtures.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">

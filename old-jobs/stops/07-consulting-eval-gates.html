@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stop 7: Principal Consultant (LLM_tuning_demonstration) — Daniel Siegle</title>
-<meta name="description" content="Before a client commits budget to fine-tuning, a small run can show what to look for. I fine-tuned a 1.5B-parameter model with QLoRA on PubMedQA and compared it with the original on 100 held-out questions.">
+<meta name="description" content="I fine-tuned a 1.5B-parameter model with QLoRA on 600 PubMedQA examples and compared it with the original on 100 held-out questions.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/07-consulting-eval-gates.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stop 7: Principal Consultant (LLM_tuning_demonstration) — Daniel Siegle">
-<meta property="og:description" content="Before a client commits budget to fine-tuning, a small run can show what to look for. I fine-tuned a 1.5B-parameter model with QLoRA on PubMedQA and compared it with the original on 100 held-out questions.">
+<meta property="og:description" content="I fine-tuned a 1.5B-parameter model with QLoRA on 600 PubMedQA examples and compared it with the original on 100 held-out questions.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/07-consulting-eval-gates.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -26,22 +26,22 @@
   <section class="hero">
     <h1>Principal Consultant</h1>
     <p class="meta">Possible Futures, LLC · <code>LLM_tuning_demonstration</code></p>
-    <p class="lead">Before a client commits budget to fine-tuning, a small run can show what to look for. I fine-tuned a 1.5B-parameter model with QLoRA on PubMedQA and compared it with the original on 100 held-out questions.</p>
+    <p class="lead">I fine-tuned a 1.5B-parameter model with QLoRA on 600 PubMedQA examples and compared it with the original on 100 held-out questions.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/LLM_tuning_demonstration" rel="noopener">Code on GitHub</a><a href="https://possiblefutures.bio" rel="noopener">possiblefutures.bio</a>
     </div>
   </section>
 
   <section class="band">
-    <h2>What the machine does, and what stays human</h2>
+    <h2>Who does what</h2>
     <div class="ruled">
       <div>
-        <h3>What the software does</h3>
+        <h3>Software</h3>
         <ul><li>Fine-tune Qwen2.5-1.5B on a Colab T4 using 600 training and 100 validation examples.</li><li>Compare the original and tuned models on the same 100 held-out questions.</li></ul>
       </div>
       <div>
-        <h3>Stays human</h3>
-        <ul><li>Decide which errors matter most and inspect contradictory answers.</li><li>Choose follow-up experiments before committing a budget.</li></ul>
+        <h3>People</h3>
+        <ul><li>Deciding which errors matter and reading the answers that contradict themselves.</li><li>Choosing the next experiment and whether to spend more.</li></ul>
       </div>
     </div>
   </section>
@@ -60,18 +60,18 @@
 </svg>
 </figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">PubMedQA strict verdict accuracy</th><td>58% → 68% on 100 held-out items. 17 improved and seven regressed (exact paired McNemar p = 0.0639).</td></tr><tr><th scope="row">Uncertainty</th><td>Both models predicted “maybe” for 0/12 questions with that gold label.</td></tr><tr><th scope="row">Throughput</th><td>Throughput fell from 96.3 to 44.9 tokens per second on the T4 with unmerged PEFT adapters.</td></tr></tbody>
+      <tbody><tr><th scope="row">Accuracy (strict)</th><td>58% → 68% on 100 held-out questions: 17 fixed, 7 broken (exact McNemar p = 0.0639).</td></tr><tr><th scope="row">“Maybe” answers</th><td>12 questions had “maybe” as the right answer. Neither model said “maybe” for any of them (0/12).</td></tr><tr><th scope="row">Speed</th><td>96.3 → 44.9 tokens per second on the T4, with unmerged PEFT adapters.</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>The sample is too small to establish a reliable improvement. Neither model learned when to withhold a definite answer.</li><li>For PubMedQA item 12068831, the model answered yes and then gave a rationale that contradicted its verdict.</li></ul>
+    <ul class="limits"><li>A hundred questions is too few to call the improvement reliable, and neither model learned to say “maybe”.</li><li>For PubMedQA item 12068831, the model answered yes and then gave a rationale that contradicted its verdict.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
     <div><a href="06-teaching-ncssm.html">Previous: Stop 6, AI Instructor (Health &amp; Life Sciences)</a></div>
-    <div><a href="01-fisheries-observer.html">Next: Stop 1, Fisheries Observer</a></div>
+    <div><a href="../index.html">Back to all stops</a></div>
   </nav>
 
   <footer>

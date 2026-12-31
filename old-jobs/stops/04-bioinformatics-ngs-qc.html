@@ -33,15 +33,15 @@
   </section>
 
   <section class="band">
-    <h2>What the machine does, and what stays human</h2>
+    <h2>Who does what</h2>
     <div class="ruled">
       <div>
-        <h3>What the software does</h3>
-        <ul><li>Deterministic parsing of real Illumina bcl2fastq Stats.json and FastQC archives (zero LLM arithmetic).</li><li>Assay-aware rules (exempting expected duplication in targeted panels/amplicons while escalating WGS GC contamination, Read 2 phasing drops, and lane-wide defects).</li><li>Look up SOP-NGS-042 clauses, cite reasons for each decision and separate transfer and quarantine records.</li></ul>
+        <h3>Software</h3>
+        <ul><li>Parse Illumina bcl2fastq <code>Stats.json</code> and FastQC output in code. No language model does the arithmetic.</li><li>Apply rules that know the assay: duplication is expected in targeted panels and amplicons, while GC contamination in whole-genome runs, a Read 2 quality drop or a lane-wide defect is escalated.</li><li>Cite the SOP-NGS-042 clause behind each decision and write separate transfer and quarantine records.</li></ul>
       </div>
       <div>
-        <h3>Stays human</h3>
-        <ul><li>Resolving every ESCALATE flag (GC contamination, Read 2 phasing drops, &gt;20% undetermined reads, corrupted files).</li><li>Authorizing wet-lab re-sequencing or library-prep repeats.</li><li>Sponsor waivers and external communication with the satellite lab.</li></ul>
+        <h3>People</h3>
+        <ul><li>Resolving every escalated sample: GC contamination, Read 2 drops, more than 20% undetermined reads, corrupted files.</li><li>Authorizing re-sequencing or a repeat library prep.</li><li>Sponsor waivers and communication with the satellite lab.</li></ul>
       </div>
     </div>
   </section>
@@ -63,15 +63,15 @@
 <g class="lane lane-held"><rect x="141" y="446" width="26" height="26"/></g><text x="176" y="466">held for review</text>
 <g class="lane lane-failed"><rect x="361" y="446" width="26" height="26"/><path class="x" d="M367,452l14,14m0,-14l-14,14"/></g><text x="396" y="466">failed</text>
 </svg>
-</figure>
+<figcaption>The chart shows 68 samples across two flowcells (Runs A, B and C). The 45-sample benchmark below uses Runs A and B, two FastQC examples and synthetic cases.</figcaption></figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Python benchmark</th><td>45 samples across public Illumina runs and constructed edge cases. 8/12 scenarios were synthetic and written alongside the rules, so the result is a self-test.</td></tr><tr><th scope="row">Triage decisions</th><td>45/45 matched the expected decisions. The same engine with procedure-specific checks switched off matched 82.2% and incorrectly cleared six samples.</td></tr><tr><th scope="row">Procedure references</th><td>Rules supply fallback clauses. Citation checks verify those links, so they cannot independently measure search quality.</td></tr><tr><th scope="row">Browser demo</th><td>The browser demo runs the same rules as the Python pipeline, and automated tests compare the two engines. Try four presets or one <code>Stats.json</code> or <code>fastqc_data.txt</code> file of your own. NovaSeq BCL Convert directories go through the command-line tool.</td></tr></tbody>
+      <tbody><tr><th scope="row">Python benchmark</th><td>45 samples across public Illumina runs and constructed edge cases. 8/12 scenarios were synthetic and written alongside the rules, so the result is a self-test.</td></tr><tr><th scope="row">Triage decisions</th><td>45/45 matched the expected decisions. The same engine with procedure-specific checks switched off matched 82.2% and incorrectly cleared six samples.</td></tr><tr><th scope="row">Procedure references</th><td>Each rule carries a fallback clause, and the citation check verifies those same links, so it is not an independent measure of search quality.</td></tr><tr><th scope="row">Browser demo</th><td>The browser demo runs the same rules as the Python pipeline, and automated tests compare the two engines. Try four presets or one <code>Stats.json</code> or <code>fastqc_data.txt</code> file of your own. NovaSeq BCL Convert directories go through the command-line tool.</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Upstream LIMS metadata errors: if a PCR-overamplified WGS library is mislabeled <code>targeted_panel</code>, the §4.2 exemption fires incorrectly.</li><li>QC-invisible sample swaps between two clean human libraries cannot be detected without downstream alignment/SNP fingerprinting.</li><li>Novel optical artifacts outside SOP-NGS-042 still require human visual inspection.</li></ul>
+    <ul class="limits"><li>Wrong metadata upstream: if an over-amplified whole-genome library is labelled <code>targeted_panel</code>, the §4.2 duplication exemption applies when it should not.</li><li>A swap between two clean human libraries looks fine to QC. Catching it takes alignment or SNP fingerprinting.</li><li>Optical artifacts that SOP-NGS-042 does not describe still need a person to look.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
