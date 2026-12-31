@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stop 2: Manufacturing Associate / Associate Scientist (batchlens) — Daniel Siegle</title>
-<meta name="description" content="When a 2,000 L monoclonal antibody batch yields less recoverable drug substance than comparable batches, the clues sit scattered across batch phases, online bioreactor signals, offline assays, and purification pool records.">
+<meta name="description" content="I started out in drug manufacturing at Biogen. When a 2,000 L monoclonal antibody batch comes in short, the evidence for where product was lost is spread across culture data, offline assays and purification pool records.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/02-biomanufacturing.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stop 2: Manufacturing Associate / Associate Scientist (batchlens) — Daniel Siegle">
-<meta property="og:description" content="When a 2,000 L monoclonal antibody batch yields less recoverable drug substance than comparable batches, the clues sit scattered across batch phases, online bioreactor signals, offline assays, and purification pool records.">
+<meta property="og:description" content="I started out in drug manufacturing at Biogen. When a 2,000 L monoclonal antibody batch comes in short, the evidence for where product was lost is spread across culture data, offline assays and purification pool records.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/02-biomanufacturing.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 2 of 9</span>
+      <span>Stop 2</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,37 +25,52 @@
 
   <section class="hero">
     <h1>Manufacturing Associate / Associate Scientist</h1>
-    <p class="meta">Biogen (Biomanufacturing) · <code>batchlens</code> · Build time: Iterative (97 commits / 42 PRs)</p>
-    <p class="lead">When a 2,000 L monoclonal antibody batch yields less recoverable drug substance than comparable batches, the clues sit scattered across batch phases, online bioreactor signals, offline assays, and purification pool records.</p>
+    <p class="meta">Biogen (Biomanufacturing) · <code>batchlens</code></p>
+    <p class="lead">I started out in drug manufacturing at Biogen. When a 2,000 L monoclonal antibody batch comes in short, the evidence for where product was lost is spread across culture data, offline assays and purification pool records.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/batchlens" rel="noopener">Code on GitHub</a>
     </div>
   </section>
 
   <section class="band">
-    <h2>What the machine does, and what stays human</h2>
+    <h2>Who does what</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>batchlens</code></h3>
-        <ul><li>Join upstream culture signals (VCD, IVCD, specific productivity, harvest titer) with downstream purification steps (Protein A through UF/DF).</li><li>Quantify exactly where a batch diverged from the reference batch and what that divergence cost in grams.</li><li>Detect incomplete/invalid batch records (<code>BL-0005</code>) and refuse to fabricate a yield number.</li></ul>
+        <h3>Software</h3>
+        <ul><li>Line up the culture record (viable cell density, specific productivity, harvest titer) with each purification step from Protein A to UF/DF.</li><li>Compare recovery at each step with a reference batch and report the difference in grams.</li><li>Detect incomplete or invalid batch records (<code>BL-0005</code>) and leave the affected yield blank.</li></ul>
       </div>
       <div>
-        <h3>Stays human</h3>
-        <ul><li>Causal root-cause attribution and GMP deviation / CAPA sign-off.</li><li>Batch disposition and release decisions.</li><li>Bioreactor or chromatography floor intervention.</li></ul>
+        <h3>People</h3>
+        <ul><li>Root-cause investigation and GMP deviation or CAPA sign-off.</li><li>Deciding whether a batch is released.</li><li>Anything done at the bioreactor or the chromatography skid.</li></ul>
       </div>
     </div>
   </section>
 
   <section class="band">
-    <h2>Results</h2>
+    <h2>Results</h2><figure class="case-chart"><svg viewBox="0 0 600 496" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Recovery at six purification steps, BL-0004 against its reference</title>
+<desc id="chart-desc">Six rows, one per purification step, on an axis from 70% to 100% recovery. At Protein A capture BL-0004 recovered 73.4% against 93.6% in the reference batch BL-0001, 20.2 points lower. At the other five steps the two batches are within 1.5 points of each other.</desc>
+<text class="head" x="0" y="24">Recovery at each purification step</text>
+<circle class="batch" cx="8" cy="50" r="7"/><text x="24" y="57">BL-0004</text>
+<circle class="ref" cx="148" cy="50" r="7"/><text x="164" y="57">Reference (BL-0001)</text>
+<line class="grid" x1="0" y1="80" x2="0" y2="462"/><line class="grid" x1="200" y1="80" x2="200" y2="462"/><line class="grid" x1="400" y1="80" x2="400" y2="462"/><line class="grid" x1="600" y1="80" x2="600" y2="462"/>
+<g class="step lead-step"><text x="0" y="106">Protein A capture</text><text class="value" x="600" y="106" text-anchor="end">73.4% vs 93.6% (−20.2 pts)</text><line class="gap" x1="67.8" y1="126" x2="471.0" y2="126"/><circle class="ref" cx="471.0" cy="126" r="7"/><circle class="batch" cx="67.8" cy="126" r="7"/></g>
+<g class="step"><text x="0" y="168">Viral inactivation</text><text class="soft" x="600" y="168" text-anchor="end">97.9% vs 98.3% (−0.4 pts)</text><line class="gap" x1="558.2" y1="188" x2="566.4" y2="188"/><circle class="ref" cx="566.4" cy="188" r="7"/><circle class="batch" cx="558.2" cy="188" r="7"/></g>
+<g class="step"><text x="0" y="230">Cation exchange</text><text class="soft" x="600" y="230" text-anchor="end">91.1% vs 91.7% (−0.5 pts)</text><line class="gap" x1="422.8" y1="250" x2="433.4" y2="250"/><circle class="ref" cx="433.4" cy="250" r="7"/><circle class="batch" cx="422.8" cy="250" r="7"/></g>
+<g class="step"><text x="0" y="292">Anion exchange</text><text class="soft" x="600" y="292" text-anchor="end">94.7% vs 95.7% (−1.0 pts)</text><line class="gap" x1="494.4" y1="312" x2="514.4" y2="312"/><circle class="ref" cx="514.4" cy="312" r="7"/><circle class="batch" cx="494.4" cy="312" r="7"/></g>
+<g class="step"><text x="0" y="354">Viral filtration</text><text class="soft" x="600" y="354" text-anchor="end">98.5% vs 97.4% (+1.1 pts)</text><line class="gap" x1="547.2" y1="374" x2="569.2" y2="374"/><circle class="ref" cx="547.2" cy="374" r="7"/><circle class="batch" cx="569.2" cy="374" r="7"/></g>
+<g class="step"><text x="0" y="416">UF/DF</text><text class="soft" x="600" y="416" text-anchor="end">93.9% vs 95.4% (−1.4 pts)</text><line class="gap" x1="479.0" y1="436" x2="507.8" y2="436"/><circle class="ref" cx="507.8" cy="436" r="7"/><circle class="batch" cx="479.0" cy="436" r="7"/></g>
+<text class="soft" x="0" y="488" text-anchor="start">70%</text><text class="soft" x="200" y="488" text-anchor="middle">80%</text><text class="soft" x="400" y="488" text-anchor="middle">90%</text><text class="soft" x="600" y="488" text-anchor="end">100%</text>
+</svg>
+<p>Full interface screenshots: <a href="../assets/batchlens/downstream.png">BL-0004 downstream table</a>, <a href="../assets/batchlens/bad-records.png">BL-0005 withheld metrics</a>, <a href="../assets/batchlens/titer-divergence.png">BL-0003 titer divergence</a>.</p></figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Campaign Scope</th><td>7 synthetic 2,000 L mAb batches (BL-0001..BL-0007) + 3 prior-campaign reference batches</td></tr><tr><th scope="row">Upstream Divergence</th><td>BL-0003 flagged at culture day 7.9 (7,317 g vs 10,170 g reference harvest)</td></tr><tr><th scope="row">Downstream Step Fault</th><td>BL-0004 Protein A recovery −20 pts (elution buffer pH 3.94 vs 3.49 reference)</td></tr><tr><th scope="row">Bad-Record Abstention</th><td>BL-0005 marked invalid/insufficient with exact offending records cited (zero hallucinated numbers)</td></tr></tbody>
-    </table>
+      <tbody><tr><th scope="row">BL-0004 · Investigate</th><td>Protein A capture recovered 73.4% against 93.6% in the reference, alongside an elution buffer pH of 3.94 versus 3.49. BatchLens attributes no cause.</td></tr><tr><th scope="row">BL-0005 · Check records</th><td>BatchLens identifies the offending records and withholds unsupported culture and harvest estimates. It still reports 91.5% Protein A recovery from the pool weights.</td></tr><tr><th scope="row">BL-0003 · First visible gap</th><td>Titer was 16% below the reference at culture day 7.9, past a 15% tolerance. The gap may have begun earlier.</td></tr><tr><th scope="row">Synthetic verification</th><td>The demo&#x27;s generator produced 380 batches. 60 of them had bad records (two overlapping groups of 40). BatchLens withheld the affected estimates and still reported Protein A recovery for 60/60.</td></tr><tr><th scope="row">What the tolerance catches</th><td>With a 15% titer tolerance there were 0/700 false alarms in unchanged cultures. Against a reference batch, it caught 297/300 declines at 55% of nominal productivity and 52/300 at 85%.</td></tr></tbody>
+    </table><p><a href="https://github.com/5x5x5x5/batchlens/blob/ffbdec5/docs/verification-report.md">Read the synthetic verification report</a></p>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Uses synthetic simulated campaign data—explicitly not validated for GMP process control or batch disposition.</li><li>Surfaces statistical divergence and adjacent lot anomalies, never proving mechanistic causality on its own.</li></ul>
+    <ul class="limits"><li>The campaign data are synthetic. Nothing here is validated for GMP process control or batch disposition.</li><li>BatchLens reports a difference and nearby lot anomalies. It cannot show what caused them.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
@@ -64,7 +79,7 @@
   </nav>
 
   <footer>
-    <span>Field report · Stop 2 of 9 · Skills: life-sciences, measurement, tabular</span>
+    <span>Field report · Stop 2 · Skills: life-sciences, measurement, tabular</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>

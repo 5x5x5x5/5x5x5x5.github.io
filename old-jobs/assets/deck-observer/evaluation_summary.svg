@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Species accuracy by distance from training, and calibration on new cameras">
+<rect width="1120" height="640" fill="#ffffff"/>
+<text x="40.0" y="44.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Species named correctly, by distance from training</text>
+<text x="40.0" y="66.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Held-out test frames, small crop classifier. Bars fall as frames get less familiar.</text>
+<rect x="70" y="86" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="88.0" y="96.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">of the fish stage 1 found</text>
+<rect x="260" y="86" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="278.0" y="96.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">of all fish in the frame (end to end)</text>
+<line x1="70.0" y1="420.0" x2="510.0" y2="420.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="62.0" y="424.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0%</text>
+<line x1="70.0" y1="345.0" x2="510.0" y2="345.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="349.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">25%</text>
+<line x1="70.0" y1="270.0" x2="510.0" y2="270.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="274.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">50%</text>
+<line x1="70.0" y1="195.0" x2="510.0" y2="195.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="199.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">75%</text>
+<line x1="70.0" y1="120.0" x2="510.0" y2="120.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="124.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">100%</text>
+<path d="M89.0,420.0 V130.4 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#257de0"/>
+<text x="106.0" y="120.4" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">97.9%</text>
+<path d="M127.0,420.0 V147.7 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#f47230"/>
+<text x="144.0" y="137.7" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">92.1%</text>
+<text x="125.0" y="440.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">Conveyor</text>
+<text x="125.0" y="455.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">all test frames</text>
+<path d="M199.0,420.0 V140.0 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#257de0"/>
+<text x="216.0" y="130.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">94.7%</text>
+<path d="M237.0,420.0 V222.9 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#f47230"/>
+<text x="254.0" y="212.9" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">67.0%</text>
+<text x="235.0" y="440.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">Longline</text>
+<text x="235.0" y="455.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">sequence seen</text>
+<text x="235.0" y="470.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">in training</text>
+<path d="M309.0,420.0 V196.4 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#257de0"/>
+<text x="326.0" y="186.4" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">75.9%</text>
+<path d="M347.0,420.0 V260.7 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#f47230"/>
+<text x="364.0" y="250.7" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">54.4%</text>
+<text x="345.0" y="440.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">Longline</text>
+<text x="345.0" y="455.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">camera seen,</text>
+<text x="345.0" y="470.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">new sequence</text>
+<path d="M419.0,420.0 V234.9 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#257de0"/>
+<text x="436.0" y="224.9" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">63.0%</text>
+<path d="M457.0,420.0 V299.3 q0,-4 4,-4 h26 q4,0 4,4 V420.0 Z" fill="#f47230"/>
+<text x="474.0" y="289.3" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">41.6%</text>
+<text x="455.0" y="440.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">Longline</text>
+<text x="455.0" y="455.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">new camera</text>
+<text x="600.0" y="44.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Longline, new cameras: is the confidence earned?</text>
+<text x="600.0" y="66.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">One point per tenth of the confidence scale. On the dashed line, 80% sure is 80% right.</text>
+<rect x="650" y="86" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="668.0" y="96.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">as trained (ECE 0.213)</text>
+<rect x="830" y="86" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="848.0" y="96.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">calibrated, T = 2.807 (ECE 0.093)</text>
+<line x1="650.0" y1="420.0" x2="950.0" y2="420.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="650.0" y1="120.0" x2="650.0" y2="420.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="642.0" y="424.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0%</text>
+<text x="650.0" y="438.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="650.0" y1="345.0" x2="950.0" y2="345.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="725.0" y1="120.0" x2="725.0" y2="420.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="642.0" y="349.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">25%</text>
+<text x="725.0" y="438.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">25%</text>
+<line x1="650.0" y1="270.0" x2="950.0" y2="270.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="800.0" y1="120.0" x2="800.0" y2="420.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="642.0" y="274.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">50%</text>
+<text x="800.0" y="438.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="650.0" y1="195.0" x2="950.0" y2="195.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="875.0" y1="120.0" x2="875.0" y2="420.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="642.0" y="199.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">75%</text>
+<text x="875.0" y="438.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="650.0" y1="120.0" x2="950.0" y2="120.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="950.0" y1="120.0" x2="950.0" y2="420.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="642.0" y="124.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">100%</text>
+<text x="950.0" y="438.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">100%</text>
+<line x1="650.0" y1="420.0" x2="950.0" y2="120.0" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="800.0" y="460.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">confidence the model stated</text>
+<text x="606" y="270.0" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 606 270.0)">share it got right</text>
+<polyline points="734.2,420.0 759.4,320.0 785.6,384.7 815.2,317.1 847.9,280.0 874.4,287.4 908.1,263.2 944.0,176.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="734.2" cy="420.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="759.4" cy="320.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="785.6" cy="384.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="815.2" cy="317.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="847.9" cy="280.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="874.4" cy="287.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="908.1" cy="263.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="944.0" cy="176.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="700.8,384.7 723.3,331.4 755.6,270.0 786.5,261.8 817.5,224.7 843.9,175.3 874.5,156.4 904.3,148.6 933.2,135.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="700.8" cy="384.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="723.3" cy="331.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="755.6" cy="270.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="786.5" cy="261.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="817.5" cy="224.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="843.9" cy="175.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="874.5" cy="156.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="904.3" cy="148.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="933.2" cy="135.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="964.0" y="270.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">below the line:</text>
+<text x="964.0" y="285.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">more sure than right</text>
+<line x1="40.0" y1="492.0" x2="1080.0" y2="492.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="40.0" y="520.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">Auto-accept threshold, judged on new-camera test fish</text>
+<text x="450.0" y="520.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">target 90% accuracy</text>
+<text x="780.0" y="520.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">target 95% accuracy</text>
+<text x="40.0" y="550.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Chosen on validation frames from new cameras only</text>
+<text x="450.0" y="550.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">accepts 0%: all reviewed, 0 errors</text>
+<text x="780.0" y="550.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">no threshold qualifies: all reviewed</text>
+<text x="40.0" y="578.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Chosen on all validation frames, leaked sequences included</text>
+<text x="450.0" y="578.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">accepts 89.1%, 67.3% right, 115 errors unreviewed</text>
+<text x="780.0" y="578.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">accepts 49.4%, 84.6% right, 30 errors unreviewed</text>
+<text x="40.0" y="616.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">A threshold tuned on frames that resemble training promises 90% and 95%, and delivers neither on a camera it has not seen.</text>
+</svg>

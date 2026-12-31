@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stop 7: Principal Consultant (LLM_tuning_demonstration + llm-eval-gate) — Daniel Siegle</title>
-<meta name="description" content="Clients want proof before investing in fine-tuning: does LoRA actually move the needle on domain tasks, can we trust the eval gate, and at what volume does self-hosting beat an API?">
+<title>Stop 7: Principal Consultant (LLM_tuning_demonstration) — Daniel Siegle</title>
+<meta name="description" content="I fine-tuned a 1.5B-parameter model with QLoRA on 600 PubMedQA examples and compared it with the original on 100 held-out questions.">
 <link rel="canonical" href="https://danielsiegle.com/old-jobs/stops/07-consulting-eval-gates.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stop 7: Principal Consultant (LLM_tuning_demonstration + llm-eval-gate) — Daniel Siegle">
-<meta property="og:description" content="Clients want proof before investing in fine-tuning: does LoRA actually move the needle on domain tasks, can we trust the eval gate, and at what volume does self-hosting beat an API?">
+<meta property="og:title" content="Stop 7: Principal Consultant (LLM_tuning_demonstration) — Daniel Siegle">
+<meta property="og:description" content="I fine-tuned a 1.5B-parameter model with QLoRA on 600 PubMedQA examples and compared it with the original on 100 held-out questions.">
 <meta property="og:url" content="https://danielsiegle.com/old-jobs/stops/07-consulting-eval-gates.html">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -17,7 +17,7 @@
   <header class="masthead">
     <a class="brand" href="../index.html">Automate My Old Jobs</a>
     <nav>
-      <span>Stop 7 of 9</span>
+      <span>Stop 7</span>
       <a href="../index.html#tour">All stops</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -25,46 +25,57 @@
 
   <section class="hero">
     <h1>Principal Consultant</h1>
-    <p class="meta">Possible Futures, LLC · <code>LLM_tuning_demonstration + llm-eval-gate</code> · Build time: 1.2 hrs (Colab T4 run + eval gate)</p>
-    <p class="lead">Clients want proof before investing in fine-tuning: does LoRA actually move the needle on domain tasks, can we trust the eval gate, and at what volume does self-hosting beat an API?</p>
+    <p class="meta">Possible Futures, LLC · <code>LLM_tuning_demonstration</code></p>
+    <p class="lead">I fine-tuned a 1.5B-parameter model with QLoRA on 600 PubMedQA examples and compared it with the original on 100 held-out questions.</p>
     <div class="actions">
       <a href="https://github.com/5x5x5x5/LLM_tuning_demonstration" rel="noopener">Code on GitHub</a><a href="https://possiblefutures.bio" rel="noopener">possiblefutures.bio</a>
     </div>
   </section>
 
   <section class="band">
-    <h2>What the machine does, and what stays human</h2>
+    <h2>Who does what</h2>
     <div class="ruled">
       <div>
-        <h3>Automated by <code>LLM_tuning_demonstration + llm-eval-gate</code></h3>
-        <ul><li>Real Colab Tesla T4 4-bit NF4 QLoRA run (<code>Qwen/Qwen2.5-1.5B-Instruct</code>, 600 train / 100 val / 100 held-out PubMedQA test, 6.64 GB VRAM, 10.3 min) with full JSON results committed.</li><li>Paired CI regression gates (<code>llm-eval-gate</code>): Cohen&#x27;s κ judge calibration, exact McNemar + bootstrap 95% CIs, hard safety/schema gates.</li><li>Monthly-volume build-vs-buy TCO modeling across frontier API, mid-tier API+RAG, and amortized self-hosted 8B fine-tune.</li></ul>
+        <h3>Software</h3>
+        <ul><li>Fine-tune Qwen2.5-1.5B on a Colab T4 using 600 training and 100 validation examples.</li><li>Compare the original and tuned models on the same 100 held-out questions.</li></ul>
       </div>
       <div>
-        <h3>Stays human</h3>
-        <ul><li>Labeling the initial human gold set and defining business error-cost asymmetry.</li><li>Schema design calls (e.g., ordering rationale before verdict after error analysis) and class-imbalance strategy.</li><li>Compliance (HIPAA/GxP), data-residency, and final go/no-go capital allocation with the client.</li></ul>
+        <h3>People</h3>
+        <ul><li>Deciding which errors matter and reading the answers that contradict themselves.</li><li>Choosing the next experiment and whether to spend more.</li></ul>
       </div>
     </div>
   </section>
 
   <section class="band">
-    <h2>Results</h2>
+    <h2>Results</h2><figure class="case-chart"><svg viewBox="0 0 600 470" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">100 held-out questions before and after fine-tuning</title>
+<desc id="chart-desc">A ten by ten grid of the 100 test questions. 51 were answered correctly both times, 17 were corrected by fine-tuning, 7 that had been right were reversed and 25 were wrong both times. Those 25 include all 12 questions whose correct answer was “maybe”. Below the grid, output speed fell from 96.3 to 44.9 tokens per second, a drop of 53%.</desc>
+<text class="head" x="0" y="24">58 → 68 right of 100</text>
+<rect class="q q-both" x="1" y="44" width="26" height="26"/><rect class="q q-both" x="31" y="44" width="26" height="26"/><rect class="q q-both" x="61" y="44" width="26" height="26"/><rect class="q q-both" x="91" y="44" width="26" height="26"/><rect class="q q-both" x="121" y="44" width="26" height="26"/><rect class="q q-both" x="151" y="44" width="26" height="26"/><rect class="q q-both" x="181" y="44" width="26" height="26"/><rect class="q q-both" x="211" y="44" width="26" height="26"/><rect class="q q-both" x="241" y="44" width="26" height="26"/><rect class="q q-both" x="271" y="44" width="26" height="26"/><rect class="q q-both" x="1" y="74" width="26" height="26"/><rect class="q q-both" x="31" y="74" width="26" height="26"/><rect class="q q-both" x="61" y="74" width="26" height="26"/><rect class="q q-both" x="91" y="74" width="26" height="26"/><rect class="q q-both" x="121" y="74" width="26" height="26"/><rect class="q q-both" x="151" y="74" width="26" height="26"/><rect class="q q-both" x="181" y="74" width="26" height="26"/><rect class="q q-both" x="211" y="74" width="26" height="26"/><rect class="q q-both" x="241" y="74" width="26" height="26"/><rect class="q q-both" x="271" y="74" width="26" height="26"/><rect class="q q-both" x="1" y="104" width="26" height="26"/><rect class="q q-both" x="31" y="104" width="26" height="26"/><rect class="q q-both" x="61" y="104" width="26" height="26"/><rect class="q q-both" x="91" y="104" width="26" height="26"/><rect class="q q-both" x="121" y="104" width="26" height="26"/><rect class="q q-both" x="151" y="104" width="26" height="26"/><rect class="q q-both" x="181" y="104" width="26" height="26"/><rect class="q q-both" x="211" y="104" width="26" height="26"/><rect class="q q-both" x="241" y="104" width="26" height="26"/><rect class="q q-both" x="271" y="104" width="26" height="26"/><rect class="q q-both" x="1" y="134" width="26" height="26"/><rect class="q q-both" x="31" y="134" width="26" height="26"/><rect class="q q-both" x="61" y="134" width="26" height="26"/><rect class="q q-both" x="91" y="134" width="26" height="26"/><rect class="q q-both" x="121" y="134" width="26" height="26"/><rect class="q q-both" x="151" y="134" width="26" height="26"/><rect class="q q-both" x="181" y="134" width="26" height="26"/><rect class="q q-both" x="211" y="134" width="26" height="26"/><rect class="q q-both" x="241" y="134" width="26" height="26"/><rect class="q q-both" x="271" y="134" width="26" height="26"/><rect class="q q-both" x="1" y="164" width="26" height="26"/><rect class="q q-both" x="31" y="164" width="26" height="26"/><rect class="q q-both" x="61" y="164" width="26" height="26"/><rect class="q q-both" x="91" y="164" width="26" height="26"/><rect class="q q-both" x="121" y="164" width="26" height="26"/><rect class="q q-both" x="151" y="164" width="26" height="26"/><rect class="q q-both" x="181" y="164" width="26" height="26"/><rect class="q q-both" x="211" y="164" width="26" height="26"/><rect class="q q-both" x="241" y="164" width="26" height="26"/><rect class="q q-both" x="271" y="164" width="26" height="26"/><rect class="q q-both" x="1" y="194" width="26" height="26"/><rect class="q q-fixed" x="31" y="194" width="26" height="26"/><rect class="q q-fixed" x="61" y="194" width="26" height="26"/><rect class="q q-fixed" x="91" y="194" width="26" height="26"/><rect class="q q-fixed" x="121" y="194" width="26" height="26"/><rect class="q q-fixed" x="151" y="194" width="26" height="26"/><rect class="q q-fixed" x="181" y="194" width="26" height="26"/><rect class="q q-fixed" x="211" y="194" width="26" height="26"/><rect class="q q-fixed" x="241" y="194" width="26" height="26"/><rect class="q q-fixed" x="271" y="194" width="26" height="26"/><rect class="q q-fixed" x="1" y="224" width="26" height="26"/><rect class="q q-fixed" x="31" y="224" width="26" height="26"/><rect class="q q-fixed" x="61" y="224" width="26" height="26"/><rect class="q q-fixed" x="91" y="224" width="26" height="26"/><rect class="q q-fixed" x="121" y="224" width="26" height="26"/><rect class="q q-fixed" x="151" y="224" width="26" height="26"/><rect class="q q-fixed" x="181" y="224" width="26" height="26"/><rect class="q q-fixed" x="211" y="224" width="26" height="26"/><rect class="q q-lost" x="241" y="224" width="26" height="26"/><rect class="q q-lost" x="271" y="224" width="26" height="26"/><rect class="q q-lost" x="1" y="254" width="26" height="26"/><rect class="q q-lost" x="31" y="254" width="26" height="26"/><rect class="q q-lost" x="61" y="254" width="26" height="26"/><rect class="q q-lost" x="91" y="254" width="26" height="26"/><rect class="q q-lost" x="121" y="254" width="26" height="26"/><rect class="q q-wrong" x="151" y="254" width="26" height="26"/><rect class="q q-wrong" x="181" y="254" width="26" height="26"/><rect class="q q-wrong" x="211" y="254" width="26" height="26"/><rect class="q q-wrong" x="241" y="254" width="26" height="26"/><rect class="q q-wrong" x="271" y="254" width="26" height="26"/><rect class="q q-wrong" x="1" y="284" width="26" height="26"/><rect class="q q-wrong" x="31" y="284" width="26" height="26"/><rect class="q q-wrong" x="61" y="284" width="26" height="26"/><rect class="q q-wrong" x="91" y="284" width="26" height="26"/><rect class="q q-wrong" x="121" y="284" width="26" height="26"/><rect class="q q-wrong" x="151" y="284" width="26" height="26"/><rect class="q q-wrong" x="181" y="284" width="26" height="26"/><rect class="q q-wrong" x="211" y="284" width="26" height="26"/><rect class="q q-wrong q-maybe" x="241" y="284" width="26" height="26"/><circle class="dot" cx="254" cy="297" r="4"/><rect class="q q-wrong q-maybe" x="271" y="284" width="26" height="26"/><circle class="dot" cx="284" cy="297" r="4"/><rect class="q q-wrong q-maybe" x="1" y="314" width="26" height="26"/><circle class="dot" cx="14" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="31" y="314" width="26" height="26"/><circle class="dot" cx="44" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="61" y="314" width="26" height="26"/><circle class="dot" cx="74" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="91" y="314" width="26" height="26"/><circle class="dot" cx="104" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="121" y="314" width="26" height="26"/><circle class="dot" cx="134" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="151" y="314" width="26" height="26"/><circle class="dot" cx="164" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="181" y="314" width="26" height="26"/><circle class="dot" cx="194" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="211" y="314" width="26" height="26"/><circle class="dot" cx="224" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="241" y="314" width="26" height="26"/><circle class="dot" cx="254" cy="327" r="4"/><rect class="q q-wrong q-maybe" x="271" y="314" width="26" height="26"/><circle class="dot" cx="284" cy="327" r="4"/>
+<path class="x" d="M247,230l14,14m0,-14l-14,14 M277,230l14,14m0,-14l-14,14 M7,260l14,14m0,-14l-14,14 M37,260l14,14m0,-14l-14,14 M67,260l14,14m0,-14l-14,14 M97,260l14,14m0,-14l-14,14 M127,260l14,14m0,-14l-14,14"/>
+<rect class="q q-both" x="332" y="76" width="26" height="26"/><text x="370" y="96">51 right both times</text><rect class="q q-fixed" x="332" y="118" width="26" height="26"/><text x="370" y="138">17 corrected</text><rect class="q q-lost" x="332" y="160" width="26" height="26"/><path class="x" d="M338,166l14,14m0,-14l-14,14"/><text x="370" y="180">7 reversed</text><rect class="q q-wrong" x="332" y="202" width="26" height="26"/><text x="370" y="222">25 wrong both times</text><circle class="dot" cx="345" cy="257" r="4"/><text x="370" y="264">12 of them “maybe”:</text><text x="370" y="292">0 right either time</text>
+<text class="soft" x="0" y="388">Output speed, tokens per second</text>
+<rect class="q q-both" x="1" y="402" width="380" height="20"/><text x="392" y="419">96.3 before</text>
+<rect class="q q-fixed" x="1" y="434" width="177.2" height="20"/><text x="189.2" y="451">44.9 after (−53%)</text>
+</svg>
+</figure>
     <table class="scorecard">
-      <tbody><tr><th scope="row">Colab T4 QLoRA (PubMedQA, N=100)</th><td>Strict JSON verdict acc 58.0% → 68.0% (+10.0 pp) · Macro-F1 0.389 → 0.477 · JSON validity 98% → 100% · Val loss 2.037 → 1.522</td></tr><tr><th scope="row">Paired McNemar &amp; Throughput</th><td>17 improved vs. 7 regressed (exact McNemar p=0.0639 at N=100) · 96.3 → 44.9 tok/s unmerged PEFT (proving merge necessity)</td></tr><tr><th scope="row">Judge Calibration Audit (llm-eval-gate)</th><td>Rejects lenient judge (κ=0.500, +15 pp bias); approves calibrated judge (κ=0.867, 0 pp bias)</td></tr><tr><th scope="row">Build-vs-Buy Crossover</th><td>Mid-tier API wins 10k–250k req/mo ($10–$260/mo); self-hosted fine-tune wins ≥1M req/mo ($950 vs $1,040–$5,200/mo)</td></tr></tbody>
+      <tbody><tr><th scope="row">Accuracy (strict)</th><td>58% → 68% on 100 held-out questions: 17 fixed, 7 broken (exact McNemar p = 0.0639).</td></tr><tr><th scope="row">“Maybe” answers</th><td>12 questions had “maybe” as the right answer. Neither model said “maybe” for any of them (0/12).</td></tr><tr><th scope="row">Speed</th><td>96.3 → 44.9 tokens per second on the T4, with unmerged PEFT adapters.</td></tr></tbody>
     </table>
   </section>
 
   <section class="band">
     <h2>Where it fails</h2>
-    <ul class="limits"><li>Minority-class collapse on PubMedQA: neither base nor 2-epoch SFT predicted <code>maybe</code> (0/12 gold items) without class weighting/oversampling.</li><li>Autoregressive contradiction (<code>pubid 12068831</code>): emitted <code>verdict: yes</code> before writing a rationale concluding no evidence existed — solved by generating <code>rationale</code> before <code>verdict</code>.</li><li>Unmerged 4-bit LoRA adapters halved T4 throughput (96.3 → 44.9 tok/s), and N=100 yielded borderline p=0.064 (proving larger eval sets + adapter merging are required before production).</li></ul>
+    <ul class="limits"><li>A hundred questions is too few to call the improvement reliable, and neither model learned to say “maybe”.</li><li>For PubMedQA item 12068831, the model answered yes and then gave a rationale that contradicted its verdict.</li></ul>
   </section>
 
   <nav class="pager" aria-label="Tour pagination">
     <div><a href="06-teaching-ncssm.html">Previous: Stop 6, AI Instructor (Health &amp; Life Sciences)</a></div>
-    <div><a href="08-clinical-doc-reconcile.html">Next: Stop 8, Scientific Programmer</a></div>
+    <div><a href="../index.html">Back to all stops</a></div>
   </nav>
 
   <footer>
-    <span>Field report · Stop 7 of 9 · Skills: post-training, measurement, ops, life-sciences</span>
+    <span>Field report · Stop 7 · Skills: post-training, measurement, life-sciences</span>
     <span><a href="mailto:daniel.siegle@gmail.com">daniel.siegle@gmail.com</a></span>
   </footer>
 </div>
